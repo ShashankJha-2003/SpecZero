@@ -1,6 +1,13 @@
 # SpecZero — Pre-Owned Computer Hardware E-Commerce Storefront
 
+[![Deploy SpecZero to GitHub Pages](https://github.com/ShashankJha-2003/SpecZero/actions/workflows/deploy.yml/badge.svg)](https://github.com/ShashankJha-2003/SpecZero/actions/workflows/deploy.yml)
+
+**Live Demo (GitHub Pages):** https://shashankjha-2003.github.io/SpecZero/  
+**Repository:** https://github.com/ShashankJha-2003/SpecZero
+
 A modern, responsive customer-facing e-commerce web application built with **React**, **Vite**, and **Tailwind CSS** for selling bench-tested second-hand and refurbished computers, components, and accessories in India (`INR ₹`).
+
+> **Deployment Mode Notice:** The current GitHub Pages deployment runs with `VITE_USE_MOCK_API=true` (isolated frontend demo mode) while the central Node.js + Express + MongoDB backend is hosted separately. See [Current Limitations](#14-current-limitations) and [Backend Integration Requirements](#13-backend-integration-requirements).
 
 ---
 
@@ -140,8 +147,8 @@ second-hand-computer-store/
 
 ### Setup
 ```bash
-git clone <your-repository-url>
-cd <your-repository-name>
+git clone https://github.com/ShashankJha-2003/SpecZero.git
+cd SpecZero
 npm install
 ```
 
@@ -263,7 +270,17 @@ GitHub Pages hosts **static frontend assets only** and cannot execute Node.js, E
 
 ---
 
-## 14. Contributors
+## 14. Current Limitations
+
+- **Static Hosting Only:** GitHub Pages serves static HTML/CSS/JS/media assets and cannot run Node.js, Express, or MongoDB server processes.
+- **Mock API Mode Active (`VITE_USE_MOCK_API=true`):** Until the external backend API is deployed and linked via GitHub Actions repository variables (`VITE_API_BASE_URL` and `VITE_USE_MOCK_API=false`), catalogue data, demo sign-in (`demo@speczero.in`), cart/wishlist persistence, saved addresses, and preview orders run locally in the browser rather than synchronizing with a live database.
+- **No Live Payment Gateway:** Online card/UPI payment processing is not connected; demo checkout records local preview orders only and does not process real financial transactions.
+- **No Server-Side Email Delivery:** Password reset and contact/newsletter confirmations operate in preview mode until connected to live backend endpoints.
+- **Admin CRM Out of Scope:** Inventory management, CRM lead tracking, and order fulfillment dashboards belong to separate team modules.
+
+---
+
+## 15. Contributors
 
 This project is part of a six-member collaborative system:
 
@@ -272,7 +289,7 @@ This project is part of a six-member collaborative system:
 
 ---
 
-## 15. Future Scope
+## 16. Future Scope
 
 - Connect live production Express + MongoDB REST APIs (`VITE_USE_MOCK_API=false`) once backend hosting is provisioned.
 - Integrate backend-verified online payment gateways (Razorpay / UPI / Cards) once payment endpoints and webhooks are implemented.
