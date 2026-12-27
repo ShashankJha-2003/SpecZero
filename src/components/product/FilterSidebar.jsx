@@ -108,7 +108,7 @@ function FilterAccordion({
         aria-expanded={open}
         className="flex w-full items-center justify-between gap-2 text-left cursor-pointer group"
       >
-        <span className="flex items-center gap-2 font-[var(--font-display)] text-sm font-bold uppercase tracking-wider text-white group-hover:text-brand-cyan transition-colors">
+        <span className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-white group-hover:text-brand-cyan transition-colors">
           {IconComponent ? (
             <IconComponent className="h-4 w-4 text-brand-cobalt-light" aria-hidden="true" />
           ) : null}
@@ -305,7 +305,7 @@ export function FilterSidebar({
         <div className="mb-3 flex items-center justify-between gap-2 border-b border-white/12 pb-3.5">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-4.5 w-4.5 text-brand-cyan" aria-hidden="true" />
-            <h2 className="font-[var(--font-display)] text-base font-bold text-white">
+            <h2 className="font-display text-base font-bold text-white">
               Filters
             </h2>
             {draftFilterCount > 0 ? (
@@ -343,7 +343,7 @@ export function FilterSidebar({
               className={cn(
                 'flex w-full items-center justify-between rounded-[var(--radius-control)] px-3 py-2 text-left text-sm font-medium transition-all cursor-pointer',
                 !draft.category
-                  ? 'border border-brand-cobalt-border bg-brand-cobalt-soft text-white'
+                  ? 'border border-white/28 bg-[#24262b] font-semibold text-white'
                   : 'border border-transparent text-ink-secondary hover:bg-white/[0.05] hover:text-white'
               )}
             >
@@ -360,7 +360,7 @@ export function FilterSidebar({
                     className={cn(
                       'flex w-full items-center justify-between rounded-[var(--radius-control)] px-3 py-2 text-left text-sm font-medium transition-all cursor-pointer',
                       active
-                        ? 'border border-brand-cobalt-border bg-brand-cobalt-soft text-white'
+                        ? 'border border-white/28 bg-[#24262b] font-semibold text-white'
                         : 'border border-transparent text-ink-secondary hover:bg-white/[0.05] hover:text-white'
                     )}
                   >
@@ -371,14 +371,14 @@ export function FilterSidebar({
                   </button>
 
                   {active && cat.subcategories?.length ? (
-                    <div className="ml-3 space-y-1 border-l border-brand-violet-border/50 pl-3 pt-1 pb-1">
+                    <div className="ml-3 space-y-1 border-l border-white/16 pl-3 pt-1 pb-1">
                       <button
                         type="button"
                         onClick={() => handleSelectSubcategory('')}
                         className={cn(
                           'flex w-full items-center justify-between rounded-[var(--radius-badge)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors cursor-pointer',
                           !draft.subcategory
-                            ? 'bg-white/10 text-brand-cyan font-semibold'
+                            ? 'bg-white/12 text-white font-semibold'
                             : 'text-ink-muted hover:text-white'
                         )}
                       >
@@ -392,7 +392,7 @@ export function FilterSidebar({
                           className={cn(
                             'flex w-full items-center justify-between rounded-[var(--radius-badge)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors cursor-pointer',
                             draft.subcategory === sub.slug
-                              ? 'bg-white/10 text-brand-cyan font-semibold'
+                              ? 'bg-white/12 text-white font-semibold'
                               : 'text-ink-muted hover:text-white'
                           )}
                         >

@@ -75,7 +75,7 @@ export function ProfileSection({ customer, onUpdateProfile }) {
           <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-brand-cyan">
             Personal Details
           </p>
-          <h2 className="mt-1 font-[var(--font-display)] text-2xl font-bold text-white sm:text-3xl">
+          <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
             My Profile
           </h2>
         </div>

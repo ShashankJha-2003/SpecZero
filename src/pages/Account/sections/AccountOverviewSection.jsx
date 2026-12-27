@@ -66,18 +66,18 @@ export function AccountOverviewSection({
       <div className="glass-card relative overflow-hidden rounded-[var(--radius-card-lg)] border-brand-cobalt-border/50 p-6 sm:p-8">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(52,120,255,0.25),transparent_68%)]"
+          className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(36,38,43,0.45),transparent_68%)]"
         />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3478ff] to-[#7846e8] font-[var(--font-display)] text-xl font-extrabold text-white shadow-[0_0_24px_-4px_rgba(52,120,255,0.75)]">
+            <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3478ff] to-[#7846e8] font-display text-xl font-extrabold text-white shadow-[0_0_24px_-4px_rgba(52,120,255,0.75)]">
               {initials}
             </span>
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-brand-cyan">
                 Account Overview
               </p>
-              <h2 className="mt-1 font-[var(--font-display)] text-2xl font-bold text-white sm:text-3xl">
+              <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
                 Welcome back, {customer?.fullName || 'Customer'}
               </h2>
               <p className="mt-0.5 text-sm text-ink-secondary">{customer?.email}</p>
@@ -110,7 +110,7 @@ export function AccountOverviewSection({
                   aria-hidden="true"
                 />
               </div>
-              <p className="mt-4 font-[var(--font-display)] text-3xl font-extrabold text-white tabular-nums">
+              <p className="mt-4 font-display text-3xl font-extrabold text-white tabular-nums">
                 {card.value}
               </p>
               <p className="mt-1 font-mono text-xs uppercase tracking-wider text-ink-muted">
@@ -149,7 +149,7 @@ export function AccountOverviewSection({
         {/* Recent Orders Preview */}
         <section className="glass-card rounded-[var(--radius-card-lg)] p-6">
           <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <h3 className="font-[var(--font-display)] text-xl font-bold text-white">
+            <h3 className="font-display text-xl font-bold text-white">
               Recent Orders
             </h3>
             <button
@@ -200,7 +200,7 @@ export function AccountOverviewSection({
         {/* Wishlist Summary Preview */}
         <section className="glass-card rounded-[var(--radius-card-lg)] p-6">
           <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <h3 className="font-[var(--font-display)] text-xl font-bold text-white">
+            <h3 className="font-display text-xl font-bold text-white">
               Wishlist Summary
             </h3>
             <button
@@ -232,7 +232,7 @@ export function AccountOverviewSection({
                 >
                   <Link
                     to={`/products/${item.id}`}
-                    className="min-w-0 flex-1 truncate font-[var(--font-display)] text-sm font-semibold text-white hover:text-brand-cyan"
+                    className="min-w-0 flex-1 truncate font-display text-sm font-semibold text-white hover:text-brand-cyan"
                   >
                     {item.name}
                   </Link>

@@ -8,6 +8,12 @@ import {
   KeyRound,
 } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
+import {
+  REVERSIBLE_GREY_STYLE,
+  REVERSIBLE_WHITE_STYLE,
+  useReversibleButtonPair,
+} from '@/hooks/useReversibleButtonPair';
+import { cn } from '@/utils/cn';
 import { authService } from '@/services/authService';
 import { evaluatePasswordStrength } from '@/utils/authValidation';
 import { AuthShell } from '@/components/auth/AuthShell';
@@ -20,6 +26,7 @@ import { notify } from '@/components/feedback/toast';
 export function ResetPasswordPage() {
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token') || '';
+  const expiredCtaPair = useReversibleButtonPair('reset-expired-cta', 'first');
 
   const [tokenState, setTokenState] = useState({
     checking: true,
@@ -120,7 +127,7 @@ export function ResetPasswordPage() {
                 aria-hidden="true"
               />
               <div>
-                <h2 className="font-[var(--font-display)] text-xl font-bold text-white">
+                <h2 className="font-display text-xl font-bold text-white">
                   Password Updated Successfully
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-emerald-100">
@@ -133,7 +140,7 @@ export function ResetPasswordPage() {
 
           <Link
             to={ROUTES.LOGIN}
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-gradient-to-r from-[#3478ff] to-[#6842e8] font-[var(--font-display)] text-base font-semibold text-white shadow-[0_8px_24px_-6px_rgba(52,120,255,0.65)] transition-all hover:brightness-110"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-gradient-to-r from-[#ffffff] via-[#f0f2f5] to-[#dfe2e8] font-sans text-base font-bold text-[#08090b] shadow-[0_8px_24px_-6px_rgba(255,255,255,0.28)] transition-all hover:brightness-105"
           >
             <span>Proceed to Sign In</span>
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -151,7 +158,7 @@ export function ResetPasswordPage() {
                 aria-hidden="true"
               />
               <div>
-                <h2 className="font-[var(--font-display)] text-xl font-bold text-white">
+                <h2 className="font-display text-xl font-bold text-white">
                   Invalid or Expired Reset Link
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-rose-100">
@@ -162,17 +169,31 @@ export function ResetPasswordPage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div {...expiredCtaPair.groupProps} className="flex flex-col gap-3 sm:flex-row">
             <Link
               to={ROUTES.FORGOT_PASSWORD}
-              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-gradient-to-r from-[#3478ff] to-[#6842e8] px-5 font-[var(--font-display)] text-sm font-semibold text-white transition-all hover:brightness-110"
+              {...expiredCtaPair.getInteractionProps('first')}
+              onClick={() => expiredCtaPair.commitSelection('first')}
+              className={cn(
+                'inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-[var(--radius-control)] px-5 font-sans text-sm font-bold transition-all duration-200',
+                expiredCtaPair.isPrimary('first')
+                  ? REVERSIBLE_WHITE_STYLE
+                  : REVERSIBLE_GREY_STYLE
+              )}
             >
               <KeyRound className="h-4 w-4" aria-hidden="true" />
               <span>Request New Reset Link</span>
             </Link>
             <Link
               to={ROUTES.LOGIN}
-              className="inline-flex h-12 items-center justify-center rounded-[var(--radius-control)] border border-white/18 bg-white/[0.04] px-5 font-[var(--font-display)] text-sm font-semibold text-white transition-colors hover:border-brand-cobalt"
+              {...expiredCtaPair.getInteractionProps('second')}
+              onClick={() => expiredCtaPair.commitSelection('second')}
+              className={cn(
+                'inline-flex h-12 items-center justify-center rounded-[var(--radius-control)] px-5 font-sans text-sm font-bold transition-all duration-200',
+                expiredCtaPair.isPrimary('second')
+                  ? REVERSIBLE_WHITE_STYLE
+                  : REVERSIBLE_GREY_STYLE
+              )}
             >
               Sign In
             </Link>

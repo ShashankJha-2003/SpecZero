@@ -35,7 +35,7 @@ export function ProductShelfSection({
         />
       </Reveal>
 
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+      <div className="mt-10 grid grid-cols-2 gap-x-3.5 gap-y-9 sm:gap-x-6 sm:gap-y-11 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-12">
         {products.map((item, index) => (
           <Reveal key={item.id} delayMs={index * 75} className="h-full">
             <ProductCard

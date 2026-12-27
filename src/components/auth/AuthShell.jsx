@@ -39,18 +39,18 @@ export function AuthShell({
           <aside className="glass-card relative hidden flex-col justify-between overflow-hidden rounded-[var(--radius-card-lg)] border-brand-cobalt-border/45 p-9 lg:col-span-5 lg:flex xl:p-10">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(52,120,255,0.28),transparent_68%)]"
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(36,38,43,0.45),transparent_68%)]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(120,70,232,0.26),transparent_70%)]"
+              className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(36,38,43,0.4),transparent_70%)]"
             />
 
             <div className="relative space-y-6">
               <Logo size="md" theme="dark" animate={false} />
 
               <div>
-                <h2 className="font-[var(--font-display)] text-3xl font-bold leading-tight text-white">
+                <h2 className="font-display text-3xl font-bold leading-tight text-white">
                   Built for Smart Hardware Buyers.
                 </h2>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
@@ -71,7 +71,7 @@ export function AuthShell({
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="font-[var(--font-display)] text-base font-bold text-white">
+                        <p className="font-display text-base font-bold text-white">
                           {item.title}
                         </p>
                         <p className="mt-0.5 text-xs leading-relaxed text-ink-secondary">
@@ -106,7 +106,7 @@ export function AuthShell({
                   <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-brand-cyan">
                     {eyebrow}
                   </p>
-                  <h1 className="mt-2 font-[var(--font-display)] text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                  <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
                     {title}{' '}
                     {highlight ? <span className="text-gradient-sport">{highlight}</span> : null}
                   </h1>

@@ -6,14 +6,16 @@ import { ROUTES } from '@/constants/routes';
 import { Button } from '@/components/common/Button';
 import { Reveal } from '@/components/common/Reveal';
 import { AppleParallax } from '@/components/common/AppleParallax';
+import { useReversibleButtonPair } from '@/hooks/useReversibleButtonPair';
 
 export function PromotionalBanner() {
   const navigate = useNavigate();
+  const ctaPair = useReversibleButtonPair('promo-cta', 'first');
 
   return (
     <section
       aria-labelledby="promo-banner-heading"
-      className="band-promo-full relative overflow-hidden border-b border-sky-300/30 text-white"
+      className="band-promo-full relative overflow-hidden border-b border-white/10 text-white"
     >
       <div
         aria-hidden="true"
@@ -25,33 +27,44 @@ export function PromotionalBanner() {
           <Reveal variant="slide-left" className="lg:col-span-6">
             <h2
               id="promo-banner-heading"
-              className="text-section-heading font-bold text-white"
+              className="text-section-heading font-bold text-[#e8ecf4]"
             >
               Upgrade Your Setup Without Paying New Prices.
             </h2>
-            <p className="text-body-lead mt-5 max-w-2xl font-normal text-blue-100">
+            <p className="text-body-lead mt-5 max-w-2xl font-normal text-[#b8c0cc]">
               Shop tested ThinkPads, OptiPlex desktops, IPS monitors, graphics cards, RAM, and
               NVMe drives ready to ship across India.
             </p>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+            <div
+              {...ctaPair.groupProps}
+              className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
+            >
               <Button
-                variant="outline"
+                variant={ctaPair.getVariant('first', 'outline')}
                 size="lg"
                 magnetic
                 rightIcon={<ArrowRight className="h-5 w-5" />}
-                onClick={() => navigate(ROUTES.PRODUCTS)}
-                className="w-full border-white bg-white px-8 text-[17px] text-[#080d1b] shadow-xl hover:border-blue-100 hover:bg-blue-50 hover:text-[#080d1b] sm:w-auto"
+                {...ctaPair.getInteractionProps('first')}
+                onClick={() => {
+                  ctaPair.commitSelection('first');
+                  navigate(ROUTES.PRODUCTS);
+                }}
+                className="w-full px-8 text-[17px] shadow-xl sm:w-auto"
               >
                 Shop Collection
               </Button>
               <Button
-                variant="outline"
+                variant={ctaPair.getVariant('second', 'outline')}
                 size="lg"
                 magnetic
                 leftIcon={<MessageSquare className="h-5 w-5" />}
-                onClick={() => navigate(ROUTES.CONTACT)}
-                className="w-full border-white/45 bg-black/20 px-7 text-[17px] text-white hover:border-white hover:bg-white/15 sm:w-auto"
+                {...ctaPair.getInteractionProps('second')}
+                onClick={() => {
+                  ctaPair.commitSelection('second');
+                  navigate(ROUTES.CONTACT);
+                }}
+                className="w-full px-7 text-[17px] sm:w-auto"
               >
                 Ask About Stock
               </Button>
@@ -65,7 +78,7 @@ export function PromotionalBanner() {
               className="pointer-events-none absolute inset-6 rounded-full opacity-55 blur-3xl"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(39,215,255,0.45) 0%, rgba(12,24,78,0.1) 70%)',
+                  'radial-gradient(circle, rgba(36,38,43,0.58) 0%, rgba(8,9,11,0.08) 70%)',
               }}
             />
 

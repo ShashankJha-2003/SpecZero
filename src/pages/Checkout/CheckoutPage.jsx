@@ -19,6 +19,11 @@ import {
 import { ROUTES } from '@/constants/routes';
 import { useAuth } from '@/hooks/useAuth';
 import { isProductPurchasable, useCart } from '@/hooks/useCart';
+import {
+  REVERSIBLE_GREY_STYLE,
+  REVERSIBLE_WHITE_STYLE,
+  useReversibleButtonPair,
+} from '@/hooks/useReversibleButtonPair';
 import { accountService } from '@/services/accountService';
 import { cartService } from '@/services/cartService';
 import { orderService } from '@/services/orderService';
@@ -61,6 +66,7 @@ const PAYMENT_OPTIONS = [
 export function CheckoutPage() {
   const { customer } = useAuth();
   const { items, totalItems, clearCart } = useCart();
+  const confirmCtaPair = useReversibleButtonPair('checkout-confirm-cta', 'first');
 
   const [addresses, setAddresses] = useState([]);
   const [selectedAddressId, setSelectedAddressId] = useState('');
@@ -280,7 +286,7 @@ export function CheckoutPage() {
                 </p>
                 <h1
                   id="order-confirmed-heading"
-                  className="mt-1 font-[var(--font-display)] text-3xl font-bold text-white sm:text-4xl"
+                  className="mt-1 font-display text-3xl font-bold text-white sm:text-4xl"
                 >
                   Thank You, {customer?.fullName?.split(/\s+/)[0] || 'Customer'}!
                 </h1>
@@ -296,7 +302,7 @@ export function CheckoutPage() {
                 <p className="font-mono text-xs font-bold uppercase tracking-wider text-brand-cyan">
                   Delivery Destination
                 </p>
-                <p className="mt-2 font-[var(--font-display)] text-base font-bold text-white">
+                <p className="mt-2 font-display text-base font-bold text-white">
                   {confirmedOrder.shippingAddress.fullName}
                 </p>
                 <p className="mt-1 text-sm text-ink-secondary">
@@ -340,26 +346,43 @@ export function CheckoutPage() {
               </ul>
 
               <div className="mt-3 flex items-baseline justify-between border-t border-white/15 pt-4">
-                <span className="font-[var(--font-display)] text-base font-bold text-white">
+                <span className="font-display text-base font-bold text-white">
                   Order Total (INR)
                 </span>
-                <span className="font-[var(--font-display)] text-2xl font-extrabold text-brand-cyan tabular-nums">
+                <span className="font-display text-2xl font-extrabold text-brand-cyan tabular-nums">
                   {formatCurrency(confirmedOrder.total)}
                 </span>
               </div>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div
+              {...confirmCtaPair.groupProps}
+              className="mt-7 flex flex-wrap items-center gap-3.5"
+            >
               <Link
                 to={`${ROUTES.ACCOUNT}?tab=orders`}
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3478ff] to-[#6842e8] px-6 font-[var(--font-display)] text-sm font-semibold text-white transition-all hover:brightness-110"
+                {...confirmCtaPair.getInteractionProps('first')}
+                onClick={() => confirmCtaPair.commitSelection('first')}
+                className={cn(
+                  'inline-flex h-12 items-center gap-2 rounded-full px-6 font-sans text-sm font-bold transition-all duration-200',
+                  confirmCtaPair.isPrimary('first')
+                    ? REVERSIBLE_WHITE_STYLE
+                    : REVERSIBLE_GREY_STYLE
+                )}
               >
                 <Package className="h-4.5 w-4.5" aria-hidden="true" />
                 <span>View Order History</span>
               </Link>
               <Link
                 to={ROUTES.PRODUCTS}
-                className="inline-flex h-12 items-center justify-center rounded-full border border-white/18 bg-white/[0.04] px-6 font-[var(--font-display)] text-sm font-semibold text-white transition-colors hover:border-brand-cobalt hover:bg-brand-cobalt/15"
+                {...confirmCtaPair.getInteractionProps('second')}
+                onClick={() => confirmCtaPair.commitSelection('second')}
+                className={cn(
+                  'inline-flex h-12 items-center justify-center rounded-full px-6 font-sans text-sm font-bold transition-all duration-200',
+                  confirmCtaPair.isPrimary('second')
+                    ? REVERSIBLE_WHITE_STYLE
+                    : REVERSIBLE_GREY_STYLE
+                )}
               >
                 Continue Shopping
               </Link>
@@ -388,7 +411,7 @@ export function CheckoutPage() {
             <header className="glass-card rounded-[var(--radius-card-lg)] p-6 sm:p-8">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <h1 className="text-section-heading font-extrabold text-white">
+                  <h1 className="text-section-heading font-bold text-white">
                     Complete Your <span className="text-gradient-sport">Order</span>
                   </h1>
                   <p className="text-body-copy mt-2 text-ink-secondary">
@@ -448,7 +471,7 @@ export function CheckoutPage() {
                         </p>
                         <h2
                           id="checkout-address-heading"
-                          className="font-[var(--font-display)] text-2xl font-bold text-white"
+                          className="font-display text-2xl font-bold text-white"
                         >
                           Delivery Address
                         </h2>
@@ -504,7 +527,7 @@ export function CheckoutPage() {
                                 </span>
                               ) : null}
                             </div>
-                            <p className="mt-2.5 font-[var(--font-display)] text-base font-bold text-white">
+                            <p className="mt-2.5 font-display text-base font-bold text-white">
                               {addr.fullName}
                             </p>
                             <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
@@ -528,7 +551,7 @@ export function CheckoutPage() {
                       noValidate
                       className="mt-5 space-y-4 rounded-[var(--radius-card)] border border-brand-cobalt-border/45 bg-white/[0.03] p-5"
                     >
-                      <h3 className="font-[var(--font-display)] text-lg font-bold text-white">
+                      <h3 className="font-display text-lg font-bold text-white">
                         Enter Delivery Address
                       </h3>
 
@@ -631,7 +654,7 @@ export function CheckoutPage() {
                       </p>
                       <h2
                         id="checkout-payment-heading"
-                        className="font-[var(--font-display)] text-2xl font-bold text-white"
+                        className="font-display text-2xl font-bold text-white"
                       >
                         Payment Method
                       </h2>
@@ -664,7 +687,7 @@ export function CheckoutPage() {
                           </span>
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-[var(--font-display)] text-base font-bold text-white">
+                              <span className="font-display text-base font-bold text-white">
                                 {option.label}
                               </span>
                               {!option.available ? (
@@ -716,7 +739,7 @@ export function CheckoutPage() {
                     </span>
                     <h2
                       id="checkout-summary-heading"
-                      className="font-[var(--font-display)] text-2xl font-bold text-white"
+                      className="font-display text-2xl font-bold text-white"
                     >
                       Order Summary
                     </h2>
@@ -768,10 +791,10 @@ export function CheckoutPage() {
                     </dd>
                   </div>
                   <div className="flex items-baseline justify-between border-t border-white/15 pt-4">
-                    <dt className="font-[var(--font-display)] text-lg font-bold text-white">
+                    <dt className="font-display text-lg font-bold text-white">
                       Grand Total
                     </dt>
-                    <dd className="font-[var(--font-display)] text-2xl font-extrabold text-brand-cyan">
+                    <dd className="font-display text-2xl font-extrabold text-brand-cyan">
                       {formatCurrency(pricing.grandTotal)}
                     </dd>
                   </div>

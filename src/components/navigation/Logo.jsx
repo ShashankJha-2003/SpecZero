@@ -117,7 +117,7 @@ export function Logo({
       {!isMarkOnly ? (
         <span
           className={cn(
-            'shrink-0 font-[var(--font-display)] font-extrabold leading-none tracking-[-0.03em] whitespace-nowrap transition-[filter] duration-300 group-hover/logo:drop-shadow-[0_0_16px_rgba(39,215,255,0.65)]',
+            'shrink-0 font-display font-extrabold leading-none tracking-[-0.03em] whitespace-nowrap transition-[filter] duration-300 group-hover/logo:drop-shadow-[0_0_16px_rgba(39,215,255,0.65)]',
             WORDMARK_SIZES[size] || WORDMARK_SIZES.md,
             animate && 'animate-logo-fade-in'
           )}

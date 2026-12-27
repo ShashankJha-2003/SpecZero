@@ -129,7 +129,7 @@ export function AddressesSection({ addresses = [], customer, onSaveAddresses }) 
           <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-brand-cyan">
             Delivery Locations
           </p>
-          <h2 className="mt-1 font-[var(--font-display)] text-2xl font-bold text-white sm:text-3xl">
+          <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
             Saved Addresses
           </h2>
         </div>
@@ -153,7 +153,7 @@ export function AddressesSection({ addresses = [], customer, onSaveAddresses }) 
           noValidate
           className="mt-6 space-y-4 rounded-[var(--radius-card)] border border-brand-cobalt-border/45 bg-white/[0.03] p-5 sm:p-6"
         >
-          <h3 className="font-[var(--font-display)] text-lg font-bold text-white">
+          <h3 className="font-display text-lg font-bold text-white">
             {editingId ? 'Edit Saved Address' : 'Add New Delivery Address'}
           </h3>
 
@@ -283,7 +283,7 @@ export function AddressesSection({ addresses = [], customer, onSaveAddresses }) 
                   ) : null}
                 </div>
 
-                <p className="mt-3 font-[var(--font-display)] text-lg font-bold text-white">
+                <p className="mt-3 font-display text-lg font-bold text-white">
                   {addr.fullName}
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-ink-secondary">

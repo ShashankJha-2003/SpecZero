@@ -36,12 +36,12 @@ export function CatalogueToolbar({
         <button
           type="button"
           onClick={onOpenMobileDrawer}
-          className="inline-flex h-10.5 items-center gap-2 rounded-[var(--radius-control)] border border-brand-cobalt-border bg-brand-cobalt-soft px-3.5 text-sm font-semibold text-white transition-all hover:bg-brand-cobalt lg:hidden cursor-pointer"
+          className="inline-flex h-10.5 items-center gap-2 rounded-[var(--radius-control)] border border-white/22 bg-[#1c1e24] px-3.5 text-sm font-semibold text-white transition-all hover:border-white/50 hover:bg-[#24262b] lg:hidden cursor-pointer"
         >
-          <SlidersHorizontal className="h-4 w-4 text-brand-cyan" aria-hidden="true" />
+          <SlidersHorizontal className="h-4 w-4 text-zinc-200" aria-hidden="true" />
           <span>Filters</span>
           {activeFilterCount > 0 ? (
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-cyan px-1.5 font-mono text-[11px] font-bold text-[#080d1b]">
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 font-mono text-[11px] font-bold text-[#08090b]">
               {activeFilterCount}
             </span>
           ) : null}
@@ -52,16 +52,16 @@ export function CatalogueToolbar({
           type="button"
           onClick={onToggleSidebar}
           aria-pressed={sidebarOpen}
-          className="hidden h-10.5 items-center gap-2 rounded-[var(--radius-control)] border border-white/15 bg-white/[0.05] px-3.5 text-sm font-semibold text-white transition-all hover:border-brand-cobalt hover:bg-brand-cobalt/15 lg:inline-flex cursor-pointer"
+          className="hidden h-10.5 items-center gap-2 rounded-[var(--radius-control)] border border-white/16 bg-[#181a1f]/85 px-3.5 text-sm font-semibold text-white transition-all hover:border-white/45 hover:bg-[#24262b] lg:inline-flex cursor-pointer"
         >
           {sidebarOpen ? (
-            <PanelLeftClose className="h-4 w-4 text-brand-cyan" aria-hidden="true" />
+            <PanelLeftClose className="h-4 w-4 text-zinc-200" aria-hidden="true" />
           ) : (
-            <PanelLeftOpen className="h-4 w-4 text-brand-cyan" aria-hidden="true" />
+            <PanelLeftOpen className="h-4 w-4 text-zinc-200" aria-hidden="true" />
           )}
           <span>{sidebarOpen ? 'Hide Filters' : 'Show Filters'}</span>
           {activeFilterCount > 0 ? (
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-cobalt/40 px-1.5 font-mono text-[11px] font-bold text-brand-cyan">
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 font-mono text-[11px] font-bold text-[#08090b]">
               {activeFilterCount}
             </span>
           ) : null}

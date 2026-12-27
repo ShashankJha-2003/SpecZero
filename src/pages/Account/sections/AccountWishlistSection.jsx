@@ -16,7 +16,7 @@ export function AccountWishlistSection({
           <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-brand-cyan">
             Saved Hardware
           </p>
-          <h2 className="mt-1 font-[var(--font-display)] text-2xl font-bold text-white sm:text-3xl">
+          <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
             My Wishlist
           </h2>
         </div>
@@ -48,7 +48,7 @@ export function AccountWishlistSection({
           </div>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
           {products.map((product) => (
             <WishlistItemCard
               key={product.id}

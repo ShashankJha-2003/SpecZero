@@ -12,7 +12,7 @@ export function EmptyCartState({ wishlistCount = 0 }) {
       <div className="glass-card relative mx-auto flex max-w-2xl flex-col items-center overflow-hidden rounded-[var(--radius-card-lg)] px-6 py-14 text-center sm:px-12 sm:py-18">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(52,120,255,0.28),rgba(120,70,232,0.16)_50%,transparent_72%)]"
+          className="pointer-events-none absolute -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(36,38,43,0.48),transparent_72%)]"
         />
 
         {/* Futuristic Glowing Cart Visual */}
@@ -30,7 +30,7 @@ export function EmptyCartState({ wishlistCount = 0 }) {
           Shopping Cart · 0 Items
         </p>
 
-        <h1 className="mt-2.5 font-[var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <h1 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Your Cart is Waiting for Something Good!
         </h1>
 

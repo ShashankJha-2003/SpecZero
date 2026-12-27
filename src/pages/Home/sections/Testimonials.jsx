@@ -1,37 +1,60 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Headphones, MessageSquareQuote, ShieldCheck } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { CONDITION_CONFIG, PRODUCT_CONDITIONS } from '@/constants/conditions';
 import { SectionHeading } from '@/components/common/SectionHeading';
-import { ConditionBadge } from '@/components/product/ConditionBadge';
 import { Reveal } from '@/components/common/Reveal';
+import { cn } from '@/utils/cn';
 
 const CONDITION_GUIDE_ITEMS = [
   {
     key: PRODUCT_CONDITIONS.EXCELLENT,
+    letter: 'A',
     param: 'excellent',
     expectation: 'Clean body and screen with minimal visible wear — ideal for client-facing work.',
+    accentText: 'text-[#4ade80]',
+    accentBar: 'from-[#22c55e] to-[#4ade80]',
+    accentLink: 'text-[#4ade80] hover:text-white',
+    glowBg:
+      'radial-gradient(ellipse 85% 65% at 50% 0%, rgba(34, 197, 94, 0.16) 0%, rgba(34, 197, 94, 0.04) 48%, transparent 78%)',
+    dotColor: 'bg-[#22c55e] shadow-[0_0_12px_rgba(34,197,94,0.85)]',
   },
   {
     key: PRODUCT_CONDITIONS.GOOD,
+    letter: 'B',
     param: 'good',
     expectation: 'Light cosmetic marks from normal office use; display, ports, and internals tested.',
+    accentText: 'text-[#3984ff]',
+    accentBar: 'from-[#2457d6] to-[#3984ff]',
+    accentLink: 'text-[#3984ff] hover:text-white',
+    glowBg:
+      'radial-gradient(ellipse 85% 65% at 50% 0%, rgba(57, 132, 255, 0.18) 0%, rgba(32, 197, 232, 0.05) 48%, transparent 78%)',
+    dotColor: 'bg-[#3984ff] shadow-[0_0_12px_rgba(57,132,255,0.85)]',
   },
   {
     key: PRODUCT_CONDITIONS.FAIR,
+    letter: 'C',
     param: 'fair',
     expectation: 'Visible exterior scuffs or housing wear priced lower for maximum performance per rupee.',
+    accentText: 'text-[#fbbf24]',
+    accentBar: 'from-[#d97706] to-[#fbbf24]',
+    accentLink: 'text-[#fbbf24] hover:text-white',
+    glowBg:
+      'radial-gradient(ellipse 85% 65% at 50% 0%, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0.04) 48%, transparent 78%)',
+    dotColor: 'bg-[#f59e0b] shadow-[0_0_12px_rgba(245,158,11,0.85)]',
   },
 ];
 
 export function Testimonials({ testimonials = [] }) {
+  const [hoveredGrade, setHoveredGrade] = useState(null);
   const realReviews = testimonials.filter((item) => !item.isPlaceholder);
 
   if (realReviews.length > 0) {
     return (
       <section
         aria-labelledby="testimonials-heading"
-        className="band-testimonials overflow-x-clip border-b border-white/[0.05]"
+        className="band-testimonials overflow-x-clip border-b border-white/[0.06]"
       >
         <div className="container-ironspec py-20 lg:py-26">
           <Reveal>
@@ -61,7 +84,7 @@ export function Testimonials({ testimonials = [] }) {
                   </div>
 
                   <figcaption className="mt-7 border-t border-white/10 pl-3 pt-4">
-                    <p className="font-[var(--font-display)] text-lg font-bold text-white">
+                    <p className="font-display text-lg font-bold text-white">
                       {item.author}
                     </p>
                     <p className="mt-1 text-sm font-medium text-ink-muted">
@@ -81,7 +104,7 @@ export function Testimonials({ testimonials = [] }) {
   return (
     <section
       aria-labelledby="buying-guide-heading"
-      className="band-testimonials overflow-x-clip border-b border-white/[0.05]"
+      className="band-testimonials overflow-x-clip border-b border-white/[0.06]"
     >
       <div className="container-ironspec py-20 lg:py-26">
         <Reveal>
@@ -93,7 +116,7 @@ export function Testimonials({ testimonials = [] }) {
             action={
               <Link
                 to={ROUTES.ABOUT}
-                className="group inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-brand-cobalt-border bg-brand-cobalt-soft px-5 py-3 font-[var(--font-display)] text-[15px] font-semibold text-white transition-all hover:bg-brand-cobalt hover:shadow-[var(--shadow-glow-blue)]"
+                className="group inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-white/18 bg-[#181a1f]/90 px-5 py-3 font-sans text-[15px] font-bold text-white transition-all hover:border-[#3984ff]/70 hover:bg-[#192338] hover:shadow-[var(--shadow-glow-blue)]"
               >
                 <span>Our Inspection Process</span>
                 <ArrowRight
@@ -105,61 +128,186 @@ export function Testimonials({ testimonials = [] }) {
           />
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-7">
-          {CONDITION_GUIDE_ITEMS.map((item, index) => {
-            const meta = CONDITION_CONFIG[item.key];
-            return (
-              <Reveal key={item.key} variant="scale-in" delayMs={index * 105} className="h-full">
-                <article className="glass-card glass-card-hover flex h-full flex-col justify-between rounded-[var(--radius-card)] p-7 sm:p-8">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <ConditionBadge condition={item.key} size="md" showGradeCode />
-                      <ShieldCheck className="h-5 w-5 text-brand-cyan/80" aria-hidden="true" />
+        {/* INTERACTIVE CONDITION SPECTRUM (THREE OPEN COLUMNS, ZERO RECTANGULAR CARDS) */}
+        <div className="mt-12 lg:mt-14">
+          {/* Continuous Spectrum Rail: Green -> Blue -> Amber */}
+          <div
+            aria-hidden="true"
+            className="hidden h-[2px] w-full overflow-hidden rounded-full bg-white/[0.07] md:grid md:grid-cols-3"
+          >
+            {CONDITION_GUIDE_ITEMS.map((item) => {
+              const isHighlighted = hoveredGrade === item.key;
+              return (
+                <span
+                  key={item.key}
+                  className={cn(
+                    'block h-full bg-gradient-to-r transition-opacity duration-400',
+                    item.accentBar,
+                    hoveredGrade === null
+                      ? 'opacity-70'
+                      : isHighlighted
+                        ? 'opacity-100'
+                        : 'opacity-25'
+                  )}
+                />
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 divide-y divide-white/[0.09] md:grid-cols-3 md:divide-y-0">
+            {CONDITION_GUIDE_ITEMS.map((item, index) => {
+              const meta = CONDITION_CONFIG[item.key];
+              const isHighlighted = hoveredGrade === item.key;
+              const isDimmed = hoveredGrade !== null && !isHighlighted;
+
+              return (
+                <Reveal key={item.key} variant="fade-up" delayMs={index * 95} className="h-full">
+                  <article
+                    onMouseEnter={() => setHoveredGrade(item.key)}
+                    onMouseLeave={() => setHoveredGrade(null)}
+                    onFocus={() => setHoveredGrade(item.key)}
+                    onBlur={() => setHoveredGrade(null)}
+                    className={cn(
+                      'group relative flex h-full flex-col justify-between py-9 transition-all duration-400 ease-[var(--ease-apple)] md:px-8 md:py-10 lg:px-10',
+                      isDimmed ? 'opacity-75' : 'opacity-100'
+                    )}
+                  >
+                    {/* Subtle vertical hairline separator between desktop/tablet columns */}
+                    {index > 0 ? (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-4 left-0 hidden w-px bg-gradient-to-b from-white/[0.12] via-white/[0.08] to-transparent md:block"
+                      />
+                    ) : null}
+
+                    {/* Mobile top accent bar for each grade */}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'mb-5 block h-[2px] w-14 rounded-full bg-gradient-to-r md:hidden',
+                        item.accentBar
+                      )}
+                    />
+
+                    {/* Restrained Grade-Coloured Hover Illumination */}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'pointer-events-none absolute inset-0 transition-opacity duration-500 ease-[var(--ease-apple)]',
+                        isHighlighted ? 'opacity-100' : 'opacity-0'
+                      )}
+                      style={{ background: item.glowBg }}
+                    />
+
+                    <div className="relative z-10">
+                      {/* Large Prominent A / B / C Grade Typography + Label */}
+                      <div className="flex items-end justify-between gap-4">
+                        <div className="flex items-baseline gap-4">
+                          <span
+                            className={cn(
+                              'font-display text-6xl font-extrabold leading-none tracking-tighter transition-transform duration-400 ease-[var(--ease-apple)] xl:text-7xl',
+                              item.accentText,
+                              isHighlighted && 'scale-105'
+                            )}
+                          >
+                            {item.letter}
+                          </span>
+                          <div>
+                            <span className="flex items-center gap-2 font-mono text-xs font-bold tracking-[0.16em] text-[#929baa] uppercase">
+                              <span
+                                aria-hidden="true"
+                                className={cn('inline-block h-2 w-2 rounded-full', item.dotColor)}
+                              />
+                              {meta.gradeCode}
+                            </span>
+                            <h3 className="mt-1 font-display text-2xl font-bold leading-tight text-[#f5f6fa] xl:text-[26px]">
+                              {meta.label}
+                            </h3>
+                          </div>
+                        </div>
+
+                        <ShieldCheck
+                          strokeWidth={1.75}
+                          className={cn(
+                            'h-5.5 w-5.5 shrink-0 opacity-70 transition-opacity duration-300 group-hover:opacity-100',
+                            item.accentText
+                          )}
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <p className="mt-6 font-display text-[17.5px] font-semibold leading-snug text-[#e8ecf4]">
+                        {meta.shortSummary}
+                      </p>
+                      <p className="mt-2.5 font-sans text-[15.5px] leading-relaxed text-[#b8c0cc]">
+                        {item.expectation}
+                      </p>
+
+                      <p className="mt-5 inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-wide text-[#929baa]">
+                        <CheckCircle2
+                          className={cn('h-4 w-4 shrink-0', item.accentText)}
+                          aria-hidden="true"
+                        />
+                        <span>Power, display, ports &amp; storage checked</span>
+                      </p>
                     </div>
 
-                    <p className="mt-5 font-[var(--font-display)] text-lg font-bold text-white">
-                      {meta.shortSummary}
-                    </p>
-                    <p className="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
-                      {item.expectation}
-                    </p>
-
-                    <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-status-success">
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Power, display, ports &amp; storage checked</span>
-                    </p>
-                  </div>
-
-                  <div className="mt-6 border-t border-white/10 pt-4">
-                    <Link
-                      to={`${ROUTES.PRODUCTS}?condition=${item.param}`}
-                      className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-brand-cyan transition-colors hover:text-white"
-                    >
-                      <span>Browse {meta.label} Hardware</span>
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover/link:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+                    <div className="relative z-10 mt-8 pt-4">
+                      <Link
+                        to={`${ROUTES.PRODUCTS}?condition=${item.param}`}
+                        className={cn(
+                          'group/link inline-flex items-center gap-2 font-sans text-[14.5px] font-semibold transition-colors duration-200',
+                          item.accentLink
+                        )}
+                      >
+                        <span>Browse {meta.label} Hardware</span>
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Concise Pre-Purchase Compatibility & Support Bar */}
+        {/* FULL-WIDTH HORIZONTAL COMPATIBILITY & SUPPORT BANNER (UNBOXED EDITORIAL BAND) */}
         <Reveal delayMs={120}>
-          <div className="glass-card mt-8 flex flex-col items-start justify-between gap-5 rounded-[var(--radius-card-lg)] p-6 sm:flex-row sm:items-center sm:p-8">
-            <div className="flex items-start gap-4">
-              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-brand-violet-border bg-brand-violet-soft text-brand-cyan">
-                <Headphones className="h-6 w-6" aria-hidden="true" />
-              </span>
+          <div className="relative mt-10 flex flex-col items-start justify-between gap-6 border-y border-white/[0.1] py-8 sm:flex-row sm:items-center sm:px-6 lg:mt-12 lg:px-8 lg:py-9">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(57, 132, 255, 0.07) 0%, rgba(32, 197, 232, 0.035) 50%, transparent 100%)',
+              }}
+            />
+
+            <div className="relative z-10 flex items-start gap-5">
+              <div className="relative mt-0.5 flex shrink-0 items-center justify-center">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-3 rounded-full opacity-80 blur-xl"
+                  style={{
+                    background:
+                      'radial-gradient(circle, rgba(57, 132, 255, 0.34) 0%, rgba(32, 197, 232, 0.14) 55%, transparent 78%)',
+                  }}
+                />
+                <Headphones
+                  strokeWidth={1.75}
+                  className="relative z-10 h-7 w-7 text-[#20c5e8]"
+                  aria-hidden="true"
+                />
+              </div>
+
               <div>
-                <h3 className="font-[var(--font-display)] text-xl font-bold text-white">
+                <h3 className="font-display text-xl font-bold text-[#e8ecf4] sm:text-[22px]">
                   Need help checking RAM, SSD, or GPU compatibility?
                 </h3>
-                <p className="mt-1 max-w-2xl text-[15px] text-ink-secondary">
+                <p className="mt-1.5 max-w-2xl font-sans text-[15.5px] leading-relaxed text-[#b8c0cc]">
                   Send us your system model or workload before ordering and our team will point
                   you to compatible stock.
                 </p>
@@ -168,11 +316,11 @@ export function Testimonials({ testimonials = [] }) {
 
             <Link
               to={ROUTES.CONTACT}
-              className="group inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-brand-cobalt-border bg-brand-cobalt-soft px-6 font-[var(--font-display)] text-[15px] font-semibold text-white transition-all hover:bg-brand-cobalt hover:shadow-[var(--shadow-glow-blue)]"
+              className="group relative z-10 inline-flex h-11.5 shrink-0 items-center gap-2 rounded-full bg-[linear-gradient(110deg,#2457D6,#3478F6)] px-6 font-sans text-[15px] font-bold text-white shadow-[0_10px_24px_-8px_rgba(52,120,246,0.65)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_12px_28px_-6px_rgba(32,197,232,0.5)]"
             >
               <span>Ask Our Team</span>
               <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </Link>

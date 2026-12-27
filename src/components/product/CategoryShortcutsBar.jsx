@@ -26,8 +26,8 @@ export function CategoryShortcutsBar({
           className={cn(
             'inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap',
             !activeCategory
-              ? 'border-brand-cobalt bg-gradient-to-r from-[#3478ff] to-[#6842e8] text-white shadow-[0_0_20px_-4px_rgba(52,120,255,0.65)]'
-              : 'border-white/15 bg-white/[0.045] text-ink-secondary hover:border-brand-cobalt/60 hover:bg-white/[0.08] hover:text-white'
+              ? 'border-white bg-gradient-to-r from-[#ffffff] via-[#f0f2f5] to-[#dfe2e8] font-bold text-[#08090b] shadow-[0_0_20px_-6px_rgba(255,255,255,0.38)]'
+              : 'border-white/14 bg-[#181a1f]/80 text-zinc-300 hover:border-white/40 hover:bg-[#24262b] hover:text-white'
           )}
         >
           <span>All Products</span>
@@ -48,8 +48,8 @@ export function CategoryShortcutsBar({
               className={cn(
                 'inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap',
                 isActive
-                  ? 'border-brand-cobalt bg-gradient-to-r from-[#3478ff] to-[#6842e8] text-white shadow-[0_0_20px_-4px_rgba(52,120,255,0.65)]'
-                  : 'border-white/15 bg-white/[0.045] text-ink-secondary hover:border-brand-cobalt/60 hover:bg-white/[0.08] hover:text-white'
+                  ? 'border-white bg-gradient-to-r from-[#ffffff] via-[#f0f2f5] to-[#dfe2e8] font-bold text-[#08090b] shadow-[0_0_20px_-6px_rgba(255,255,255,0.38)]'
+                  : 'border-white/14 bg-[#181a1f]/80 text-zinc-300 hover:border-white/40 hover:bg-[#24262b] hover:text-white'
               )}
             >
               <span>{cat.name}</span>
@@ -63,8 +63,8 @@ export function CategoryShortcutsBar({
 
       {/* Dynamic Subcategory Strip when a Category is Active */}
       {selectedCategoryObj?.subcategories?.length ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-[var(--radius-control)] border border-brand-violet-border/40 bg-white/[0.03] px-3.5 py-2.5">
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-cyan mr-1">
+        <div className="flex flex-wrap items-center gap-2 rounded-[var(--radius-control)] border border-white/12 bg-[#14161a]/75 px-3.5 py-2.5">
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-zinc-300 mr-1">
             {selectedCategoryObj.name}:
           </span>
 
@@ -74,8 +74,8 @@ export function CategoryShortcutsBar({
             className={cn(
               'rounded-[var(--radius-badge)] border px-3 py-1 text-xs font-semibold transition-all cursor-pointer',
               !activeSubcategory
-                ? 'border-brand-cyan/70 bg-brand-cobalt/25 text-white'
-                : 'border-white/12 bg-white/[0.04] text-ink-secondary hover:border-brand-cobalt/60 hover:text-white'
+                ? 'border-white/55 bg-[#2a2d34] text-white'
+                : 'border-white/12 bg-[#181a1f]/75 text-zinc-300 hover:border-white/38 hover:text-white'
             )}
           >
             All {selectedCategoryObj.name}
@@ -91,8 +91,8 @@ export function CategoryShortcutsBar({
                 className={cn(
                   'inline-flex items-center gap-1.5 rounded-[var(--radius-badge)] border px-3 py-1 text-xs font-semibold transition-all cursor-pointer',
                   isSubActive
-                    ? 'border-brand-cyan/70 bg-brand-cobalt/25 text-white'
-                    : 'border-white/12 bg-white/[0.04] text-ink-secondary hover:border-brand-cobalt/60 hover:text-white'
+                    ? 'border-white/55 bg-[#2a2d34] text-white'
+                    : 'border-white/12 bg-[#181a1f]/75 text-zinc-300 hover:border-white/38 hover:text-white'
                 )}
               >
                 <span>{sub.name}</span>

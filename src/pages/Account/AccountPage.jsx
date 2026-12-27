@@ -186,8 +186,8 @@ export function AccountPage({ defaultTab = 'overview' }) {
                 className={cn(
                   'inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all whitespace-nowrap cursor-pointer',
                   active
-                    ? 'border-brand-cobalt bg-gradient-to-r from-[#3478ff] to-[#6842e8] text-white shadow-[0_0_18px_-4px_rgba(52,120,255,0.65)]'
-                    : 'border-white/15 bg-white/[0.045] text-ink-secondary hover:border-brand-cobalt/60 hover:text-white'
+                    ? 'border-white bg-gradient-to-r from-[#ffffff] via-[#f0f2f5] to-[#dfe2e8] font-bold text-[#08090b] shadow-[0_0_18px_-6px_rgba(255,255,255,0.35)]'
+                    : 'border-white/14 bg-[#181a1f]/80 text-zinc-300 hover:border-white/40 hover:text-white'
                 )}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -202,11 +202,11 @@ export function AccountPage({ defaultTab = 'overview' }) {
           {/* Desktop Sticky Sidebar Navigation */}
           <aside className="glass-card hidden rounded-[var(--radius-card-lg)] p-5 lg:sticky lg:top-28 lg:col-span-3 lg:block">
             <div className="flex items-center gap-3.5 border-b border-white/12 pb-5">
-              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#3478ff] to-[#7846e8] font-[var(--font-display)] text-base font-extrabold text-white shadow-[0_0_18px_-4px_rgba(52,120,255,0.7)]">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#3478ff] to-[#7846e8] font-display text-base font-extrabold text-white shadow-[0_0_18px_-4px_rgba(52,120,255,0.7)]">
                 {initials}
               </span>
               <div className="min-w-0">
-                <p className="truncate font-[var(--font-display)] text-base font-bold text-white">
+                <p className="truncate font-display text-base font-bold text-white">
                   {customer?.fullName || 'Customer'}
                 </p>
                 <p className="truncate text-xs text-ink-muted">{customer?.email}</p>
@@ -233,9 +233,9 @@ export function AccountPage({ defaultTab = 'overview' }) {
                     onClick={() => handleSelectTab(tab.key)}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'flex w-full items-center justify-between gap-2 rounded-[var(--radius-control)] px-3.5 py-2.5 text-left font-[var(--font-display)] text-[15px] font-semibold transition-all cursor-pointer',
+                      'flex w-full items-center justify-between gap-2 rounded-[var(--radius-control)] px-3.5 py-2.5 text-left font-sans text-[15px] font-semibold transition-all cursor-pointer',
                       active
-                        ? 'border border-brand-cobalt-border bg-brand-cobalt-soft text-white shadow-[0_0_18px_-8px_rgba(52,120,255,0.7)]'
+                        ? 'border border-white/28 bg-[#24262b] text-white shadow-[0_8px_20px_-8px_rgba(0,0,0,0.85)]'
                         : 'border border-transparent text-ink-secondary hover:bg-white/[0.05] hover:text-white'
                     )}
                   >
@@ -243,7 +243,7 @@ export function AccountPage({ defaultTab = 'overview' }) {
                       <Icon
                         className={cn(
                           'h-4.5 w-4.5',
-                          active ? 'text-brand-cyan' : 'text-ink-muted'
+                          active ? 'text-white' : 'text-ink-muted'
                         )}
                         aria-hidden="true"
                       />
@@ -263,7 +263,7 @@ export function AccountPage({ defaultTab = 'overview' }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-2.5 rounded-[var(--radius-control)] px-3.5 py-2.5 font-[var(--font-display)] text-[15px] font-semibold text-rose-200 transition-colors hover:bg-status-error-bg hover:text-white cursor-pointer"
+                className="flex w-full items-center gap-2.5 rounded-[var(--radius-control)] px-3.5 py-2.5 font-sans text-[15px] font-bold text-rose-200 transition-colors hover:bg-status-error-bg hover:text-white cursor-pointer"
               >
                 <LogOut className="h-4.5 w-4.5 text-status-error" aria-hidden="true" />
                 <span>Logout</span>

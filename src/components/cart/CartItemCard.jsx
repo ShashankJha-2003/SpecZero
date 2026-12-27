@@ -139,7 +139,7 @@ export function CartItemCard({
 
               <Link
                 to={`/products/${item.id}`}
-                className="mt-1.5 block font-[var(--font-display)] text-lg font-bold leading-snug text-white transition-colors hover:text-brand-cyan sm:text-xl"
+                className="mt-1.5 block font-display text-lg font-bold leading-snug text-white transition-colors hover:text-brand-cyan sm:text-xl"
               >
                 {item.name}
               </Link>
@@ -172,7 +172,7 @@ export function CartItemCard({
                 <p
                   key={subtotal}
                   className={cn(
-                    'font-[var(--font-display)] text-xl font-bold sm:text-2xl',
+                    'font-display text-xl font-bold sm:text-2xl',
                     isUnavailable ? 'text-ink-muted line-through' : 'text-white'
                   )}
                 >

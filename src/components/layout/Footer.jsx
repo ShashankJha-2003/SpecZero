@@ -54,10 +54,10 @@ export function Footer() {
   const activeLegal = legalModalKey ? LEGAL_COPY[legalModalKey] : null;
 
   return (
-    <footer className="band-footer relative z-10 border-t border-brand-violet-border/40 text-ink-secondary">
+    <footer className="band-footer relative z-10 border-t border-white/10 text-ink-secondary">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-cobalt to-brand-violet-electric opacity-80"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/24 to-transparent opacity-80"
       />
 
       <Reveal threshold={0.05}>
@@ -74,7 +74,7 @@ export function Footer() {
 
             {/* Product Category Links */}
             <div className="lg:col-span-3">
-              <h2 className="font-[var(--font-display)] text-sm font-bold uppercase tracking-wider text-white">
+              <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#e8ecf4]">
                 Products
               </h2>
               <ul className="mt-4 space-y-2.5 text-[16px]">
@@ -93,7 +93,7 @@ export function Footer() {
 
             {/* Useful Navigation Links */}
             <div className="lg:col-span-2">
-              <h2 className="font-[var(--font-display)] text-sm font-bold uppercase tracking-wider text-white">
+              <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#e8ecf4]">
                 Navigation
               </h2>
               <ul className="mt-4 space-y-2.5 text-[16px]">
@@ -112,7 +112,7 @@ export function Footer() {
 
             {/* Support & Contact */}
             <div className="lg:col-span-3">
-              <h2 className="font-[var(--font-display)] text-sm font-bold uppercase tracking-wider text-white">
+              <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#e8ecf4]">
                 Support
               </h2>
               <ul className="mt-4 space-y-3.5 text-[15px] text-ink-secondary">

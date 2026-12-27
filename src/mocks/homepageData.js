@@ -1,14 +1,14 @@
 import laptopOpenPhoto from '@/assets/images/cutouts/laptop-open-cutout.webp';
-import laptopCarbonPhoto from '@/assets/images/photos/laptop-carbon.webp';
+import laptopCarbonPhoto from '@/assets/images/cutouts/laptop-carbon-cutout.webp';
 import laptopUltrabookPhoto from '@/assets/images/cutouts/laptop-surface-cutout.webp';
 import desktopWorkstationPhoto from '@/assets/images/cutouts/desktop-tower-cutout.webp';
-import monitorProPhoto from '@/assets/images/photos/monitor-setup.webp';
-import gpuWorkstationPhoto from '@/assets/images/photos/gpu-rtx.webp';
+import monitorProPhoto from '@/assets/images/cutouts/monitor-display-cutout.webp';
+import gpuWorkstationPhoto from '@/assets/images/cutouts/gpu-rtx-cutout.webp';
 import ramModulePhoto from '@/assets/images/cutouts/ram-ddr4-cutout.webp';
 import ssdNvmePhoto from '@/assets/images/cutouts/ssd-nvme-cutout.webp';
 import keyboardMechPhoto from '@/assets/images/cutouts/keyboard-cutout.webp';
 import mouseMxPhoto from '@/assets/images/cutouts/mouse-mx-cutout.webp';
-import dockTb4Photo from '@/assets/images/photos/dock-tb4.webp';
+import dockTb4Photo from '@/assets/images/cutouts/dock-tb4-cutout.webp';
 import { AVAILABILITY_STATES, PRODUCT_CONDITIONS } from '@/constants/conditions';
 
 /**
@@ -49,6 +49,7 @@ export const MOCK_HOME_CATEGORIES = [
     name: 'Monitors',
     iconKey: 'monitor',
     image: monitorProPhoto,
+    isCutout: true,
     description: 'FHD, QHD, and 4K IPS displays checked for panel clarity and clean connectivity.',
     itemCount: 29,
     startingPrice: 6500,
@@ -60,6 +61,7 @@ export const MOCK_HOME_CATEGORIES = [
     name: 'Graphics Cards',
     iconKey: 'gpu',
     image: gpuWorkstationPhoto,
+    isCutout: true,
     description: 'Workstation and desktop GPUs verified for thermal stability and sustained output.',
     itemCount: 15,
     startingPrice: 11500,
@@ -95,6 +97,7 @@ export const MOCK_HOME_CATEGORIES = [
     name: 'Computer Accessories',
     iconKey: 'accessories',
     image: dockTb4Photo,
+    isCutout: true,
     description: 'Thunderbolt docks, USB-C hubs, adapters, cables, and networking essentials.',
     itemCount: 34,
     startingPrice: 990,
@@ -115,7 +118,7 @@ export const MOCK_FEATURED_PRODUCTS = [
     stock: 4,
     status: AVAILABILITY_STATES.AVAILABLE,
     image: laptopCarbonPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     specs: ['Core i7-10610U', '16GB RAM', '512GB NVMe'],
     isMock: true,
   },
@@ -147,7 +150,8 @@ export const MOCK_FEATURED_PRODUCTS = [
     stock: 1,
     status: AVAILABILITY_STATES.LOW_STOCK,
     image: gpuWorkstationPhoto,
-    imageFit: 'cover',
+    isCutout: true,
+    imageFit: 'contain',
     specs: ['8GB GDDR6', 'PCIe 4.0', 'Thermal Tested'],
     isMock: true,
   },
@@ -163,7 +167,8 @@ export const MOCK_FEATURED_PRODUCTS = [
     stock: 3,
     status: AVAILABILITY_STATES.AVAILABLE,
     image: monitorProPhoto,
-    imageFit: 'cover',
+    isCutout: true,
+    imageFit: 'contain',
     specs: ['2560×1440 QHD', 'IPS Panel', 'USB-C / DP'],
     isMock: true,
   },
@@ -230,7 +235,8 @@ export const MOCK_RECENTLY_ADDED_PRODUCTS = [
     stock: 1,
     status: AVAILABILITY_STATES.LOW_STOCK,
     image: dockTb4Photo,
-    imageFit: 'cover',
+    isCutout: true,
+    imageFit: 'contain',
     specs: ['Thunderbolt 4', '4K Display Out', 'USB-C PD'],
     isMock: true,
   },

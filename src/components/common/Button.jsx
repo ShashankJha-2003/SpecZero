@@ -5,13 +5,13 @@ import { cn } from '@/utils/cn';
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-gradient-to-r from-[#3478ff] to-[#2146c7] text-white border border-[#5b93ff]/55 shadow-[0_8px_26px_-6px_rgba(52,120,255,0.68)] hover:brightness-110 hover:shadow-[var(--shadow-glow-blue)] active:scale-[0.99]',
+    'bg-gradient-to-r from-[#ffffff] via-[#f0f2f5] to-[#dfe2e8] text-[#08090b] font-bold border border-white/80 shadow-[0_8px_24px_-6px_rgba(255,255,255,0.34)] hover:bg-white hover:brightness-105 hover:shadow-[0_10px_30px_-4px_rgba(255,255,255,0.48)] active:scale-[0.99]',
   secondary:
-    'bg-gradient-to-r from-[#5426a8] to-[#7846e8] text-white border border-[#9b72ff]/50 shadow-[0_8px_26px_-6px_rgba(120,70,232,0.58)] hover:brightness-110 hover:shadow-[var(--shadow-glow-violet)] active:scale-[0.99]',
+    'bg-gradient-to-r from-[#24262b] to-[#32353d] text-white border border-white/22 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.85)] hover:border-white/45 hover:from-[#2c2f36] hover:to-[#3b3f49] active:scale-[0.99]',
   outline:
-    'bg-white/[0.045] text-white border border-white/22 backdrop-blur-xs hover:border-brand-cobalt hover:bg-brand-cobalt/15 hover:text-white active:bg-brand-cobalt/20',
+    'bg-[#16181c]/75 text-white border border-white/24 backdrop-blur-xs hover:border-white/55 hover:bg-[#24262b] hover:text-white active:bg-[#2d3038]',
   ghost:
-    'bg-transparent text-ink-secondary border border-transparent hover:bg-white/[0.07] hover:text-white',
+    'bg-transparent text-zinc-300 border border-transparent hover:bg-white/[0.08] hover:text-white',
   danger:
     'bg-status-error-bg text-status-error border border-status-error-border hover:bg-rose-700 hover:text-white hover:border-rose-500',
 };
@@ -59,7 +59,7 @@ export const Button = forwardRef(function Button(
       data-cursor-interactive="true"
       aria-busy={loading || undefined}
       className={cn(
-        'group/btn inline-flex items-center justify-center rounded-[var(--radius-control)] font-semibold transition-all duration-200 ease-[var(--ease-sport)] select-none cursor-pointer will-change-transform',
+        'group/btn inline-flex items-center justify-center rounded-[var(--radius-control)] font-sans font-bold transition-all duration-200 ease-[var(--ease-sport)] select-none cursor-pointer will-change-transform',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan',
         'disabled:opacity-45 disabled:cursor-not-allowed disabled:pointer-events-none disabled:transform-none',
         !magnetic && 'hover:-translate-y-0.5 active:translate-y-0',

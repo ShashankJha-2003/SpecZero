@@ -43,8 +43,8 @@ export const SearchInput = forwardRef(function SearchInput(
       <div className="relative flex items-center">
         <Search
           className={cn(
-            'pointer-events-none absolute text-ink-muted',
-            size === 'lg' ? 'left-4.5 h-5 w-5 text-brand-cyan' : 'left-3.5 h-4 w-4'
+            'pointer-events-none absolute text-[#8994a5]',
+            size === 'lg' ? 'left-4.5 h-5 w-5 text-[#20c5e8]' : 'left-3.5 h-4 w-4'
           )}
           aria-hidden="true"
         />
@@ -59,8 +59,8 @@ export const SearchInput = forwardRef(function SearchInput(
           placeholder={placeholder}
           aria-label={!label ? placeholder : undefined}
           className={cn(
-            'w-full border border-white/15 bg-white/[0.06] text-white placeholder:text-ink-muted transition-all duration-150',
-            'hover:border-brand-violet-border focus:border-brand-cobalt focus:bg-[#0b1328]/95 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/30',
+            'w-full border border-[#303744] bg-[#151923] text-[#dce3ed] placeholder:text-[#8994a5] transition-all duration-150',
+            'hover:border-[#3984ff]/65 focus:border-[#3984ff] focus:bg-[#151923] focus:outline-none focus:ring-2 focus:ring-[#3984ff]/25',
             'disabled:cursor-not-allowed disabled:opacity-50',
             '[&::-webkit-search-cancel-button]:hidden',
             size === 'lg'

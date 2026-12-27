@@ -74,7 +74,7 @@ export function ForgotPasswordPage() {
                 aria-hidden="true"
               />
               <div>
-                <h2 className="font-[var(--font-display)] text-lg font-bold text-white">
+                <h2 className="font-display text-lg font-bold text-white">
                   Reset Request Processed
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-emerald-100">
@@ -98,7 +98,7 @@ export function ForgotPasswordPage() {
               {result.devPreviewToken ? (
                 <Link
                   to={`${ROUTES.RESET_PASSWORD}?token=${encodeURIComponent(result.devPreviewToken)}`}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[#3478ff] to-[#6842e8] px-5 font-[var(--font-display)] text-sm font-semibold text-white transition-all hover:brightness-110"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-[#ffffff] via-[#f0f2f5] to-[#dfe2e8] px-5 font-sans text-sm font-bold text-[#08090b] shadow-[0_6px_18px_-6px_rgba(255,255,255,0.28)] transition-all hover:brightness-105"
                 >
                   <KeyRound className="h-4 w-4" aria-hidden="true" />
                   <span>Open Demo Reset Link</span>

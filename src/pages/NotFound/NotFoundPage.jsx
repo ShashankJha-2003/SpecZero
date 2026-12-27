@@ -1,9 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
 import { Button } from '@/components/common/Button';
+import { useReversibleButtonPair } from '@/hooks/useReversibleButtonPair';
 
 export function NotFoundPage() {
   const { pathname } = useLocation();
+  const ctaPair = useReversibleButtonPair('notfound-cta', 'first');
 
   return (
     <section className="container-ironspec flex flex-col items-center py-24 text-center">
@@ -15,14 +17,25 @@ export function NotFoundPage() {
         <p className="mt-3 text-base text-ink-secondary">
           No route matches <span className="font-mono text-white">{pathname}</span>.
         </p>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <Link to={ROUTES.HOME}>
-            <Button variant="primary" size="md">
+        <div
+          {...ctaPair.groupProps}
+          className="mt-7 flex flex-wrap items-center justify-center gap-3"
+        >
+          <Link to={ROUTES.HOME} onClick={() => ctaPair.commitSelection('first')}>
+            <Button
+              variant={ctaPair.getVariant('first', 'outline')}
+              size="md"
+              {...ctaPair.getInteractionProps('first')}
+            >
               Back to Home
             </Button>
           </Link>
-          <Link to={ROUTES.PRODUCTS}>
-            <Button variant="outline" size="md">
+          <Link to={ROUTES.PRODUCTS} onClick={() => ctaPair.commitSelection('second')}>
+            <Button
+              variant={ctaPair.getVariant('second', 'outline')}
+              size="md"
+              {...ctaPair.getInteractionProps('second')}
+            >
               Browse Products
             </Button>
           </Link>

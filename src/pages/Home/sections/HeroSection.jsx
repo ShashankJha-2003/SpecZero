@@ -9,22 +9,24 @@ import { PRODUCT_CONDITIONS } from '@/constants/conditions';
 import { Button } from '@/components/common/Button';
 import { AppleParallax } from '@/components/common/AppleParallax';
 import { ConditionBadge } from '@/components/product/ConditionBadge';
+import { useReversibleButtonPair } from '@/hooks/useReversibleButtonPair';
 
 export function HeroSection() {
   const navigate = useNavigate();
+  const ctaPair = useReversibleButtonPair('hero-cta', 'first');
 
   return (
     <section
       aria-labelledby="hero-heading"
       className="band-hero relative overflow-hidden border-b border-white/[0.05]"
     >
-      {/* Dramatic Apple-Style Ambient Studio Spotlight */}
+      {/* Subtle Monochrome Studio Spotlight */}
       <div
         aria-hidden="true"
-        className="apple-spotlight-bloom pointer-events-none absolute right-[-6%] top-[6%] h-[42rem] w-[42rem] rounded-full opacity-60"
+        className="apple-spotlight-bloom pointer-events-none absolute right-[-6%] top-[6%] h-[42rem] w-[42rem] rounded-full opacity-55"
         style={{
           background:
-            'radial-gradient(circle, rgba(52,120,255,0.32) 0%, rgba(120,70,232,0.22) 42%, transparent 70%)',
+            'radial-gradient(circle, rgba(36,38,43,0.45) 0%, rgba(36,38,43,0.16) 44%, transparent 72%)',
         }}
       />
 
@@ -35,7 +37,7 @@ export function HeroSection() {
             <AppleParallax shiftY={22}>
               <h1
                 id="hero-heading"
-                className="text-hero-display font-bold uppercase text-white"
+                className="text-hero-display font-extrabold uppercase text-[#f5f6fa]"
               >
                 <span className="block overflow-hidden pb-1">
                   <span className="hero-line-1">POWER YOUR WORLD.</span>
@@ -50,15 +52,22 @@ export function HeroSection() {
                 graded honestly, and priced for everyday work, study, and builds.
               </p>
 
-              {/* Primary & Secondary CTAs */}
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap">
+              {/* Primary & Secondary CTAs (Reversible Contrast Pair) */}
+              <div
+                {...ctaPair.groupProps}
+                className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap"
+              >
                 <div className="hero-step-4 w-full sm:w-auto">
                   <Button
-                    variant="primary"
+                    variant={ctaPair.getVariant('first', 'outline')}
                     size="md"
                     magnetic
                     rightIcon={<ArrowRight className="h-4.5 w-4.5" />}
-                    onClick={() => navigate(ROUTES.PRODUCTS)}
+                    {...ctaPair.getInteractionProps('first')}
+                    onClick={() => {
+                      ctaPair.commitSelection('first');
+                      navigate(ROUTES.PRODUCTS);
+                    }}
                     className="h-12 w-full whitespace-nowrap px-6 text-[15px] sm:w-auto xl:px-7 xl:text-[15.5px]"
                   >
                     Explore Products
@@ -66,11 +75,15 @@ export function HeroSection() {
                 </div>
                 <div className="hero-step-5 w-full sm:w-auto">
                   <Button
-                    variant="outline"
+                    variant={ctaPair.getVariant('second', 'outline')}
                     size="md"
                     magnetic
                     leftIcon={<Layers className="h-4.5 w-4.5" />}
-                    onClick={() => navigate(ROUTES.CATEGORIES)}
+                    {...ctaPair.getInteractionProps('second')}
+                    onClick={() => {
+                      ctaPair.commitSelection('second');
+                      navigate(ROUTES.CATEGORIES);
+                    }}
                     className="h-12 w-full whitespace-nowrap px-5.5 text-[15px] sm:w-auto xl:px-6 xl:text-[15.5px]"
                   >
                     Browse Categories
@@ -80,7 +93,7 @@ export function HeroSection() {
 
               {/* Clean Inline Condition Grades Strip */}
               <div className="hero-step-6 mt-7 flex flex-wrap items-center gap-2 border-t border-white/10 pt-5">
-                <span className="text-xs font-medium text-ink-secondary sm:text-[13px]">
+                <span className="text-xs font-medium text-[#929baa] sm:text-[13px]">
                   Every unit is graded:
                 </span>
                 <ConditionBadge condition={PRODUCT_CONDITIONS.EXCELLENT} size="sm" showGradeCode />
@@ -96,10 +109,10 @@ export function HeroSection() {
               {/* Soft Studio Floor Glow Reflection */}
               <div
                 aria-hidden="true"
-                className="apple-spotlight-bloom pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-3xl sm:h-[340px]"
+                className="apple-spotlight-bloom pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-75 blur-3xl sm:h-[340px]"
                 style={{
                   background:
-                    'radial-gradient(ellipse at center, rgba(39,215,255,0.22) 0%, rgba(52,120,255,0.18) 38%, rgba(120,70,232,0.16) 65%, transparent 80%)',
+                    'radial-gradient(ellipse at center, rgba(36,38,43,0.5) 0%, rgba(36,38,43,0.2) 48%, transparent 78%)',
                 }}
               />
 
@@ -226,14 +239,14 @@ export function HeroSection() {
               to={`${ROUTES.PRODUCTS}?category=laptops`}
               className="hero-step-6 group mt-1 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center"
             >
-              <span className="font-[var(--font-display)] text-sm font-bold text-white transition-colors group-hover:text-brand-cyan sm:text-base">
+              <span className="font-display text-sm font-bold text-[#f5f6fa] transition-colors group-hover:text-[#3984ff] sm:text-base">
                 Business &amp; Workstation Laptops
               </span>
-              <span className="font-mono text-xs font-bold text-brand-cyan tabular-nums sm:text-sm">
+              <span className="font-mono text-xs font-bold text-[#20c5e8] tabular-nums sm:text-sm">
                 From ₹16,500
               </span>
               <ArrowUpRight
-                className="h-4 w-4 text-brand-cyan transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="h-4 w-4 text-[#20c5e8] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </Link>

@@ -59,7 +59,7 @@ export function MobileFilterDrawer({
         <div className="flex items-center justify-between border-b border-white/12 px-5 py-4">
           <div className="flex items-center gap-2.5">
             <SlidersHorizontal className="h-5 w-5 text-brand-cyan" aria-hidden="true" />
-            <h2 className="font-[var(--font-display)] text-lg font-bold text-white">
+            <h2 className="font-display text-lg font-bold text-white">
               Filter Products
             </h2>
           </div>

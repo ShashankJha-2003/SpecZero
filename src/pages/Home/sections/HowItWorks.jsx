@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react';
 import { PackageCheck, Search, ShoppingBag, SlidersHorizontal } from 'lucide-react';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { Reveal } from '@/components/common/Reveal';
+import { useInView } from '@/hooks/useInView';
+import { cn } from '@/utils/cn';
 
 const STEPS = [
   {
@@ -34,10 +37,49 @@ const STEPS = [
 ];
 
 export function HowItWorks() {
+  const { ref: timelineRef, inView } = useInView({
+    threshold: 0.2,
+    rootMargin: '0px 0px -60px 0px',
+    once: false,
+  });
+
+  const [revealedStep, setRevealedStep] = useState(-1);
+  const [hoveredStep, setHoveredStep] = useState(null);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      setRevealedStep(STEPS.length - 1);
+      return undefined;
+    }
+
+    if (!inView) {
+      setRevealedStep(-1);
+      setHoveredStep(null);
+      return undefined;
+    }
+
+    const timers = STEPS.map((_, idx) =>
+      window.setTimeout(() => {
+        setRevealedStep(idx);
+      }, idx * 360)
+    );
+
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, [inView]);
+
+  const progressRatio =
+    revealedStep < 0 ? 0 : Math.min(1, revealedStep / Math.max(1, STEPS.length - 1));
+
   return (
     <section
       aria-labelledby="how-it-works-heading"
-      className="band-steps overflow-x-clip border-b border-white/[0.05]"
+      className="band-steps overflow-x-clip border-b border-white/[0.06]"
     >
       <div className="container-ironspec py-22 lg:py-28">
         <Reveal>
@@ -50,47 +92,123 @@ export function HowItWorks() {
           />
         </Reveal>
 
-        <div className="relative mt-14">
-          <Reveal
-            variant="apple-rail"
-            className="pointer-events-none absolute left-14 right-14 top-15 hidden h-0.5 rounded-full bg-gradient-to-r from-brand-cobalt via-brand-cyan to-brand-violet-electric opacity-80 lg:block"
-          >
-            <span aria-hidden="true" className="block h-full w-full" />
-          </Reveal>
+        <div ref={timelineRef} className="relative mt-14 lg:mt-16">
+          {/* DESKTOP CONTINUOUS HORIZONTAL CONNECTING LINE (spans center of node 01 to center of node 04) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-10 left-6 top-10 w-0.5 rounded-full bg-gradient-to-b from-brand-cobalt via-brand-cyan to-brand-violet-electric opacity-65 lg:hidden"
-          />
+            className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[5.25rem] hidden h-[2px] bg-white/[0.1] lg:block xl:top-[6rem]"
+          >
+            <span
+              className="block h-full w-full origin-left rounded-full bg-gradient-to-r from-[#2457d6] via-[#3984ff] to-[#20c5e8] shadow-[0_0_16px_rgba(57,132,255,0.65)] transition-transform duration-[1100ms] ease-[var(--ease-apple)]"
+              style={{ transform: `scaleX(${inView ? Math.max(0.06, progressRatio) : 0})` }}
+            />
+          </div>
 
-          <ol className="relative grid grid-cols-1 gap-6 lg:grid-cols-4 lg:gap-7">
+          {/* MOBILE / TABLET CONTINUOUS VERTICAL CONNECTING LINE */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-32 left-7 top-7 w-[2px] bg-white/[0.1] lg:hidden"
+          >
+            <span
+              className="block h-full w-full origin-top rounded-full bg-gradient-to-b from-[#2457d6] via-[#3984ff] to-[#20c5e8] shadow-[0_0_14px_rgba(57,132,255,0.6)] transition-transform duration-[1100ms] ease-[var(--ease-apple)]"
+              style={{ transform: `scaleY(${inView ? Math.max(0.08, progressRatio) : 0})` }}
+            />
+          </div>
+
+          <ol className="relative grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-8">
             {STEPS.map((step, index) => {
               const Icon = step.icon;
+              const isReached = revealedStep >= index;
+              const isCurrentPulse =
+                hoveredStep !== null
+                  ? hoveredStep === index
+                  : revealedStep === index;
+
               return (
-                <li key={step.number} className="relative pl-16 lg:pl-0">
+                <li
+                  key={step.number}
+                  onMouseEnter={() => setHoveredStep(index)}
+                  onMouseLeave={() => setHoveredStep(null)}
+                  className="group relative flex items-start gap-6 lg:flex-col lg:items-center lg:gap-0 lg:text-center"
+                >
+                  {/* DESKTOP LARGE STEP NUMBER ABOVE NODE */}
                   <span
-                    aria-hidden="true"
-                    className="absolute left-0 top-6 z-10 inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#3478ff] to-[#7846e8] font-mono text-sm font-bold text-white shadow-[0_0_20px_-4px_rgba(52,120,255,0.75)] ring-4 ring-[#0b1328] lg:hidden"
+                    className={cn(
+                      'hidden font-display text-4xl font-extrabold leading-none tracking-tight tabular-nums transition-colors duration-500 lg:mb-5 lg:block xl:text-5xl',
+                      isCurrentPulse
+                        ? 'text-[#3984ff]'
+                        : isReached
+                          ? 'text-[#e8ecf4]/35'
+                          : 'text-[#737d8d]/25'
+                    )}
                   >
                     {step.number}
                   </span>
 
-                  <Reveal variant="slide-right" delayMs={index * 115} className="h-full">
-                    <div className="glass-card glass-card-hover group relative flex h-full flex-col rounded-[var(--radius-card)] p-7 sm:p-8">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-[var(--radius-control)] bg-gradient-to-br from-[#3478ff] to-[#7846e8] text-white shadow-[0_0_24px_-4px_rgba(52,120,255,0.75)] ring-4 ring-[#0b1328] transition-transform duration-200 group-hover:scale-105">
-                          <Icon className="h-6.5 w-6.5" aria-hidden="true" />
-                        </span>
-                        <span className="font-[var(--font-display)] text-4xl font-extrabold tracking-tight text-white/15 transition-colors duration-200 group-hover:text-brand-cyan/40 xl:text-5xl">
-                          {step.number}
-                        </span>
-                      </div>
+                  {/* FLOATING ICON NODE ON TIMELINE RAIL (ZERO RECTANGULAR CARD) */}
+                  <div className="relative z-10 flex shrink-0 items-center justify-center">
+                    {/* Soft Blue/Cyan Ambient Halo */}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'pointer-events-none absolute -inset-3 rounded-full blur-xl transition-all duration-700 ease-[var(--ease-apple)]',
+                        isCurrentPulse
+                          ? 'scale-115 opacity-95'
+                          : isReached
+                            ? 'scale-100 opacity-50 group-hover:opacity-85'
+                            : 'scale-75 opacity-0'
+                      )}
+                      style={{
+                        background:
+                          'radial-gradient(circle, rgba(57, 132, 255, 0.45) 0%, rgba(32, 197, 232, 0.2) 55%, transparent 78%)',
+                      }}
+                    />
 
-                      <h3 className="text-subheading mt-6 font-bold text-white">{step.title}</h3>
-                      <p className="text-body-copy mt-2.5 font-normal text-ink-secondary">
-                        {step.description}
-                      </p>
-                    </div>
-                  </Reveal>
+                    <span
+                      className={cn(
+                        'relative inline-flex h-14 w-14 items-center justify-center rounded-full border bg-[#0c0e13] transition-all duration-500 ease-[var(--ease-apple)]',
+                        isCurrentPulse
+                          ? 'scale-105 border-[#3984ff] text-[#f5f6fa] shadow-[0_0_26px_-4px_rgba(57,132,255,0.75)]'
+                          : isReached
+                            ? 'border-[#3984ff]/50 text-[#20c5e8] shadow-[0_0_16px_-6px_rgba(32,197,232,0.45)] group-hover:scale-105 group-hover:border-[#3984ff] group-hover:text-white'
+                            : 'border-white/15 text-[#737d8d]'
+                      )}
+                    >
+                      <Icon strokeWidth={1.75} className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                  </div>
+
+                  {/* STEP CONTENT UNDERNEATH (DESKTOP) / BESIDE NODE (MOBILE) */}
+                  <div
+                    className={cn(
+                      'min-w-0 flex-1 pt-0.5 transition-all duration-700 ease-[var(--ease-apple)] lg:mt-7 lg:max-w-[260px] lg:pt-0',
+                      isReached ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-40'
+                    )}
+                  >
+                    {/* Mobile/Tablet inline step number */}
+                    <span
+                      className={cn(
+                        'block font-mono text-xs font-bold tracking-[0.16em] uppercase transition-colors duration-400 lg:hidden',
+                        isCurrentPulse ? 'text-[#20c5e8]' : 'text-[#737d8d]'
+                      )}
+                    >
+                      Step {step.number}
+                    </span>
+
+                    <h3
+                      className={cn(
+                        'mt-1 font-display text-[21px] font-bold leading-snug transition-colors duration-300 lg:mt-0 xl:text-[22px]',
+                        isCurrentPulse
+                          ? 'text-[#f5f6fa]'
+                          : 'text-[#e8ecf4] group-hover:text-[#f5f6fa]'
+                      )}
+                    >
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 font-sans text-[15.5px] leading-relaxed font-normal text-[#b8c0cc]">
+                      {step.description}
+                    </p>
+                  </div>
                 </li>
               );
             })}

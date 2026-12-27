@@ -69,7 +69,7 @@ export function SecuritySection({ isMockAuth = true, onChangePassword, onLogout 
             <KeyRound className="h-4 w-4" aria-hidden="true" />
             <span>Password Management</span>
           </div>
-          <h2 className="mt-1 font-[var(--font-display)] text-2xl font-bold text-white sm:text-3xl">
+          <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
             Change Password
           </h2>
         </div>
@@ -153,7 +153,7 @@ export function SecuritySection({ isMockAuth = true, onChangePassword, onLogout 
               <Shield className="h-4 w-4" aria-hidden="true" />
               <span>Active Session</span>
             </div>
-            <h3 className="mt-1 font-[var(--font-display)] text-xl font-bold text-white">
+            <h3 className="mt-1 font-display text-xl font-bold text-white">
               Sign Out of SpecZero
             </h3>
             <p className="mt-1 text-sm text-ink-secondary">

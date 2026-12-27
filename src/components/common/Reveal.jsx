@@ -15,14 +15,15 @@ export function Reveal({
   variant = 'fade-up',
   delayMs = 0,
   threshold = 0.1,
+  once = false,
   className = '',
 }) {
-  const { ref, inView } = useInView({ threshold, once: true });
+  const { ref, inView } = useInView({ threshold, once });
 
   return (
     <div
       ref={ref}
-      style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
+      style={inView && delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
       className={cn(
         'reveal-transition',
         VARIANT_CLASS[variant] || VARIANT_CLASS['fade-up'],

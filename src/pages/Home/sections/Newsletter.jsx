@@ -50,10 +50,10 @@ export function Newsletter() {
         <Reveal variant="scale-in">
           <div className="glass-card relative overflow-hidden rounded-[var(--radius-card-lg)] border-brand-violet-border/60 shadow-[var(--shadow-modal)]">
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="border-b border-white/10 bg-gradient-to-br from-[#1b2c68]/55 via-[#25175c]/55 to-transparent p-8 sm:p-10 lg:col-span-7 lg:border-b-0 lg:border-r lg:p-14">
+              <div className="border-b border-white/10 bg-gradient-to-br from-[#24262b]/75 via-[#14161a]/65 to-transparent p-8 sm:p-10 lg:col-span-7 lg:border-b-0 lg:border-r lg:p-14">
                 <h2
                   id="newsletter-heading"
-                  className="font-[var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-[1.12]"
+                  className="font-display text-3xl font-bold tracking-tight text-[#e8ecf4] sm:text-4xl lg:text-[42px] lg:leading-[1.12]"
                 >
                   Get Restock Alerts
                 </h2>

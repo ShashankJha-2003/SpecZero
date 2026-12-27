@@ -37,7 +37,7 @@ export function OrdersSection({ orders = [] }) {
           <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-brand-cyan">
             Purchase History
           </p>
-          <h2 className="mt-1 font-[var(--font-display)] text-2xl font-bold text-white sm:text-3xl">
+          <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
             My Orders
           </h2>
         </div>
@@ -97,7 +97,7 @@ export function OrdersSection({ orders = [] }) {
                     <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                       Order Total
                     </p>
-                    <p className="font-[var(--font-display)] text-xl font-bold text-brand-cyan">
+                    <p className="font-display text-xl font-bold text-brand-cyan">
                       {formatCurrency(order.total)}
                     </p>
                   </div>
@@ -167,7 +167,7 @@ export function OrdersSection({ orders = [] }) {
               <span className="text-sm text-ink-secondary">
                 Destination: <strong className="text-white">{selectedOrder.shippingCity}</strong>
               </span>
-              <span className="font-[var(--font-display)] text-lg font-bold text-white tabular-nums">
+              <span className="font-display text-lg font-bold text-white tabular-nums">
                 Total: {formatCurrency(selectedOrder.total)}
               </span>
             </div>

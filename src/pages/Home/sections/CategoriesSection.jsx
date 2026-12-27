@@ -1,10 +1,31 @@
+import { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Layers } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { Reveal } from '@/components/common/Reveal';
-import { CategoryCard } from '@/components/category/CategoryCard';
-import { CategoryCardSkeleton } from '@/components/feedback/SkeletonLoader';
+import { EmptyState } from '@/components/feedback/EmptyState';
+
+const CircularProductGallery3D = lazy(
+  () => import('@/components/three/CircularProductGallery3D')
+);
+
+const getCategoryLink = (category) =>
+  category?.slug
+    ? `${ROUTES.PRODUCTS}?category=${encodeURIComponent(category.slug)}`
+    : ROUTES.CATEGORIES;
+
+function CategoryGallery3DSkeleton() {
+  return (
+    <div
+      aria-label="Loading 3D category showcase"
+      className="mx-auto flex h-[360px] w-full flex-col items-center justify-center gap-5 sm:h-[430px] lg:h-[490px]"
+    >
+      <div className="h-11 w-11 animate-spin rounded-full border-2 border-[#303744] border-t-[#3984ff]" />
+      <div className="h-6 w-56 animate-pulse rounded-full bg-white/[0.06]" />
+    </div>
+  );
+}
 
 export function CategoriesSection({ categories = [], loading = false }) {
   return (
@@ -22,7 +43,7 @@ export function CategoriesSection({ categories = [], loading = false }) {
             action={
               <Link
                 to={ROUTES.CATEGORIES}
-                className="group inline-flex items-center gap-2.5 rounded-[var(--radius-control)] border border-brand-cobalt-border bg-brand-cobalt-soft px-6 py-3.5 font-[var(--font-display)] text-[16px] font-semibold text-white transition-all hover:bg-brand-cobalt hover:shadow-[var(--shadow-glow-blue)]"
+                className="group inline-flex items-center gap-2.5 rounded-[var(--radius-control)] border border-white/18 bg-[#181a1f]/90 px-6 py-3.5 font-sans text-[16px] font-bold text-white transition-all hover:border-white/48 hover:bg-[#24262b] hover:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.85)]"
               >
                 <span>All Categories</span>
                 <ArrowRight
@@ -35,53 +56,29 @@ export function CategoriesSection({ categories = [], loading = false }) {
         </Reveal>
 
         {loading ? (
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-7">
-            {Array.from({ length: 8 }).map((_, index) => (
-              <CategoryCardSkeleton key={index} />
-            ))}
+          <div className="mt-10">
+            <CategoryGallery3DSkeleton />
+          </div>
+        ) : categories.length === 0 ? (
+          <div className="mt-10">
+            <EmptyState
+              title="No categories available yet"
+              description="Product categories will appear here once loaded."
+            />
           </div>
         ) : (
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-7">
-            {categories.map((category, index) => (
-              <Reveal
-                key={category.id || category.slug}
-                variant="scale-in"
-                delayMs={(index % 4) * 75}
-                className="h-full"
-              >
-                <CategoryCard category={category} variant="image" />
-              </Reveal>
-            ))}
-
-            <Reveal variant="scale-in" delayMs={225} className="h-full">
-              <Link
-                to={ROUTES.CATEGORIES}
-                className="glass-card glass-card-hover group relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border-brand-cobalt-border/55 bg-gradient-to-br from-[#193078]/75 via-[#271b68]/75 to-[#0c142c]/95 p-7"
-              >
-                <div className="relative">
-                  <span className="inline-flex h-13 w-13 items-center justify-center rounded-[var(--radius-control)] border border-brand-cyan/45 bg-brand-cobalt/25 text-brand-cyan transition-all duration-200 group-hover:scale-105 group-hover:bg-brand-cobalt group-hover:text-white">
-                    <Layers className="h-6 w-6" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-6 font-[var(--font-display)] text-[24px] font-bold leading-snug text-white">
-                    View All Categories
-                  </h3>
-                  <p className="mt-3 text-[16px] leading-relaxed text-slate-200">
-                    Explore every subcategory including business laptops, workstation PCs, 4K
-                    monitors, NVIDIA &amp; AMD GPUs, DDR4/DDR5 RAM, and NVMe SSDs.
-                  </p>
-                </div>
-
-                <div className="relative mt-6 flex items-center justify-between border-t border-white/15 pt-4 font-[var(--font-display)] text-[16px] font-semibold text-white">
-                  <span className="group-hover:text-brand-cyan transition-colors">
-                    Browse All
-                  </span>
-                  <ArrowRight
-                    className="h-5 w-5 text-brand-cyan transition-transform duration-200 group-hover:translate-x-1.5"
-                    aria-hidden="true"
-                  />
-                </div>
-              </Link>
-            </Reveal>
+          <div className="mt-2 lg:mt-3">
+            <Suspense fallback={<CategoryGallery3DSkeleton />}>
+              <CircularProductGallery3D
+                products={categories}
+                variant="categories"
+                getItemLink={getCategoryLink}
+                ariaLabel="Shop by Category 3D circular showcase"
+                hintText="Drag 360° to inspect · Click category name to browse"
+                prevLabel="Previous 3D category"
+                nextLabel="Next 3D category"
+              />
+            </Suspense>
           </div>
         )}
       </div>

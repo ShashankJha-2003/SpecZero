@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ShoppingCart, Trash2 } from 'lucide-react';
 import { AVAILABILITY_STATES } from '@/constants/conditions';
 import { isProductPurchasable } from '@/hooks/useCart';
+import { useTilt3D } from '@/hooks/useTilt3D';
 import { Button } from '@/components/common/Button';
+import { ProductImageContainer } from '@/components/product/ProductImageContainer';
 import { ConditionBadge } from '@/components/product/ConditionBadge';
 import { AvailabilityIndicator } from '@/components/product/AvailabilityIndicator';
 import { PriceDisplay } from '@/components/product/PriceDisplay';
@@ -16,6 +18,7 @@ export function WishlistItemCard({
 }) {
   const [isExiting, setIsExiting] = useState(false);
   const exitTimerRef = useRef(null);
+  const tiltRef = useTilt3D({ maxTilt: 3.8, liftPx: 5 });
 
   useEffect(
     () => () => {
@@ -40,60 +43,47 @@ export function WishlistItemCard({
 
   return (
     <article
+      ref={tiltRef}
       className={cn(
-        'glass-card glass-card-hover group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] transition-all duration-200 ease-[var(--ease-sport)]',
-        !purchasable && 'opacity-85',
+        'floating-showcase group relative flex h-full flex-col overflow-visible transition-all duration-200 ease-[var(--ease-sport)]',
+        !purchasable && 'opacity-80',
         isExiting && 'scale-[0.95] opacity-0'
       )}
     >
-      {/* Image Header */}
-      <div
-        className={cn(
-          'relative aspect-[4/3] w-full overflow-hidden border-b border-white/10',
-          product.imageFit === 'contain' ? 'hardware-studio-stage' : 'bg-[#070b18]'
-        )}
-      >
-        <Link
-          to={`/products/${product.id}`}
-          className={cn(
-            'block h-full w-full',
-            product.imageFit === 'contain' && 'flex items-center justify-center p-4'
-          )}
-        >
-          {product.image ? (
-            <img
-              src={product.image}
-              alt={product.name}
-              loading="lazy"
-              className={cn(
-                'transition-transform duration-500 ease-[var(--ease-apple)]',
-                product.imageFit === 'contain'
-                  ? 'hardware-cutout-float max-h-full max-w-full object-contain group-hover:-translate-y-1 group-hover:scale-[1.07]'
-                  : 'h-full w-full object-cover group-hover:scale-105'
-              )}
-            />
-          ) : null}
-        </Link>
+      {/* Floating Hardware Stage */}
+      <Link to={`/products/${product.id}`} className="relative z-10 block focus:outline-none">
+        <ProductImageContainer
+          src={product.image}
+          alt={product.name}
+          category={product.category}
+          itemId={product.id}
+          aspectRatio="4:3"
+          imageFit={product.imageFit || 'cover'}
+          topLeft={<ConditionBadge condition={product.condition} size="sm" showGradeCode />}
+          topRight={
+            <button
+              type="button"
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                triggerWithExit(() => onRemove?.(product.id));
+              }}
+              aria-label={`Remove ${product.name} from wishlist`}
+              title="Remove from wishlist"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#303744] bg-[#151923]/90 text-[#b8c0cc] backdrop-blur-md transition-all hover:border-status-error-border hover:bg-status-error-bg hover:text-status-error cursor-pointer"
+            >
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+            </button>
+          }
+        />
+      </Link>
 
-        <div className="pointer-events-none absolute left-3 top-3">
-          <ConditionBadge condition={product.condition} size="sm" showGradeCode />
-        </div>
+      <div aria-hidden="true" className="floating-horizon relative z-10 my-1 w-full" />
 
-        <button
-          type="button"
-          onClick={() => triggerWithExit(() => onRemove?.(product.id))}
-          aria-label={`Remove ${product.name} from wishlist`}
-          title="Remove from wishlist"
-          className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#080d1b]/82 text-ink-secondary backdrop-blur-md transition-all hover:border-status-error-border hover:bg-status-error-bg hover:text-status-error cursor-pointer"
-        >
-          <Trash2 className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
-
-      {/* Body */}
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
+      {/* Unboxed Floating Info */}
+      <div className="relative z-10 flex flex-1 flex-col px-1.5 pt-3.5 pb-1 transition-transform duration-300 ease-[var(--ease-apple)] group-hover:-translate-y-0.5 sm:px-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate font-mono text-xs font-bold uppercase tracking-wider text-brand-cyan">
+          <span className="truncate font-mono text-xs font-bold uppercase tracking-wider text-[#3984ff]">
             {product.brand}
           </span>
           {product.model ? (
@@ -103,7 +93,7 @@ export function WishlistItemCard({
 
         <Link
           to={`/products/${product.id}`}
-          className="mt-2 line-clamp-2 font-[var(--font-display)] text-lg font-bold leading-snug text-white transition-colors group-hover:text-brand-cobalt-light sm:text-xl"
+          className="mt-2 line-clamp-2 font-display text-lg font-bold leading-snug text-[#f5f6fa] transition-colors group-hover:text-[#3984ff] sm:text-xl"
         >
           {product.name}
         </Link>
@@ -113,7 +103,7 @@ export function WishlistItemCard({
             {product.specs.slice(0, 3).map((spec) => (
               <span
                 key={spec}
-                className="rounded-[var(--radius-badge)] border border-brand-violet-border/60 bg-white/[0.05] px-2 py-0.5 font-mono text-xs text-slate-200"
+                className="rounded-[var(--radius-badge)] border border-[#303744]/75 bg-[#12151d]/55 px-2 py-0.5 font-sans text-xs font-medium text-[#929baa]"
               >
                 {spec}
               </span>
@@ -131,7 +121,7 @@ export function WishlistItemCard({
         </div>
 
         {/* Actions: Move to Cart + View Details */}
-        <div className="mt-auto space-y-2.5 border-t border-white/12 pt-4">
+        <div className="mt-auto space-y-2.5 border-t border-white/[0.08] pt-4">
           <Button
             variant={purchasable ? 'primary' : 'outline'}
             size="md"
@@ -145,7 +135,7 @@ export function WishlistItemCard({
 
           <Link
             to={`/products/${product.id}`}
-            className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-white/15 bg-white/[0.04] font-[var(--font-display)] text-sm font-semibold text-slate-200 transition-colors hover:border-brand-cobalt hover:text-white"
+            className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-[#303744] bg-[#151923]/80 font-sans text-sm font-bold text-[#c5cbd5] transition-colors hover:border-[#3984ff]/75 hover:bg-[#192338] hover:text-white"
           >
             <span>View Details</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

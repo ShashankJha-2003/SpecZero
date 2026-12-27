@@ -4,19 +4,19 @@ export function Skeleton({ className = '' }) {
   return (
     <div
       aria-hidden="true"
-      className={cn('animate-pulse rounded-[var(--radius-badge)] bg-white/10', className)}
+      className={cn('animate-pulse rounded-[var(--radius-badge)] bg-white/[0.08]', className)}
     />
   );
 }
 
 export function ProductCardSkeleton() {
   return (
-    <div
-      aria-hidden="true"
-      className="glass-card flex flex-col overflow-hidden rounded-[var(--radius-card)]"
-    >
-      <Skeleton className="aspect-[4/3] w-full rounded-none" />
-      <div className="flex flex-1 flex-col gap-3 p-5">
+    <div aria-hidden="true" className="flex flex-col">
+      <div className="relative flex aspect-[4/3] w-full items-center justify-center">
+        <Skeleton className="h-[72%] w-[78%] rounded-2xl" />
+      </div>
+      <div className="floating-horizon my-1 w-full opacity-50" />
+      <div className="flex flex-1 flex-col gap-3 px-2 pt-3.5">
         <div className="flex items-center justify-between">
           <Skeleton className="h-3 w-20" />
           <Skeleton className="h-3 w-16" />
@@ -28,7 +28,7 @@ export function ProductCardSkeleton() {
           <Skeleton className="h-6 w-14" />
           <Skeleton className="h-6 w-20" />
         </div>
-        <div className="mt-auto flex items-center justify-between border-t border-border-subtle pt-4">
+        <div className="mt-auto flex items-center justify-between border-t border-white/[0.08] pt-3.5">
           <Skeleton className="h-6 w-24" />
           <Skeleton className="h-10 w-28 rounded-[var(--radius-control)]" />
         </div>
@@ -39,14 +39,15 @@ export function ProductCardSkeleton() {
 
 export function CategoryCardSkeleton() {
   return (
-    <div
-      aria-hidden="true"
-      className="glass-card flex items-center gap-3.5 rounded-[var(--radius-card)] p-5"
-    >
-      <Skeleton className="h-11 w-11 shrink-0 rounded-[var(--radius-control)]" />
-      <div className="flex-1 space-y-2">
-        <Skeleton className="h-4 w-28" />
-        <Skeleton className="h-3 w-20" />
+    <div aria-hidden="true" className="flex flex-col">
+      <div className="relative flex aspect-[16/10] w-full items-center justify-center">
+        <Skeleton className="h-[72%] w-[78%] rounded-2xl" />
+      </div>
+      <div className="floating-horizon my-1 w-full opacity-50" />
+      <div className="space-y-2.5 px-2 pt-3.5">
+        <Skeleton className="h-5 w-36" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-3/4" />
       </div>
     </div>
   );

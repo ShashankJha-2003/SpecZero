@@ -14,6 +14,7 @@ import { ROUTES } from '@/constants/routes';
 import { AVAILABILITY_STATES } from '@/constants/conditions';
 import { isProductPurchasable, useCart } from '@/hooks/useCart';
 import { useWishlist } from '@/hooks/useWishlist';
+import { useReversibleButtonPair } from '@/hooks/useReversibleButtonPair';
 import { Button } from '@/components/common/Button';
 import { ConditionBadge } from './ConditionBadge';
 import { PriceDisplay } from './PriceDisplay';
@@ -29,6 +30,7 @@ export function PurchasePanel({
   const navigate = useNavigate();
   const { addToCart, getItemQuantity } = useCart();
   const { isWishlisted, toggleWishlist } = useWishlist();
+  const ctaPair = useReversibleButtonPair('purchase-cta', 'first');
 
   const purchasable = isProductPurchasable(product);
   const totalStock = Math.max(0, Number(product?.stock) || 0);
@@ -78,7 +80,7 @@ export function PurchasePanel({
     >
       {/* Brand, Model & Product ID Metadata */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-sm font-bold uppercase tracking-[0.14em] text-brand-cyan">
+        <span className="font-mono text-sm font-bold uppercase tracking-[0.14em] text-[#3984ff]">
           {product.brand}
         </span>
         <span className="rounded-[var(--radius-badge)] border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-ink-muted">
@@ -87,7 +89,7 @@ export function PurchasePanel({
       </div>
 
       {/* Prominent Product Name */}
-      <h1 className="mt-3 font-[var(--font-display)] text-3xl font-bold leading-[1.14] tracking-tight text-white sm:text-4xl xl:text-[40px]">
+      <h1 className="mt-3 font-display text-3xl font-bold leading-[1.14] tracking-tight text-[#f5f6fa] sm:text-4xl xl:text-[40px]">
         {product.name}
       </h1>
 
@@ -95,12 +97,12 @@ export function PurchasePanel({
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-ink-muted sm:text-sm">
         {product.model ? (
           <span>
-            Model: <strong className="font-semibold text-slate-200">{product.model}</strong>
+            Model: <strong className="font-semibold text-[#929baa]">{product.model}</strong>
           </span>
         ) : null}
         {product.sku ? (
           <span>
-            SKU: <strong className="font-semibold text-slate-200">{product.sku}</strong>
+            SKU: <strong className="font-semibold text-[#929baa]">{product.sku}</strong>
           </span>
         ) : null}
       </div>
@@ -124,7 +126,7 @@ export function PurchasePanel({
       </div>
 
       {/* Prominent INR Price Block */}
-      <div className="mt-6 rounded-[var(--radius-card)] border border-brand-cobalt-border/45 bg-gradient-to-br from-brand-cobalt/[0.12] via-[#0c1530]/85 to-brand-violet/[0.12] p-5">
+      <div className="mt-6 rounded-[var(--radius-card)] border border-white/12 bg-gradient-to-br from-[#24262b]/65 via-[#14161a]/85 to-[#08090b]/90 p-5">
         <PriceDisplay
           price={product.price}
           originalPrice={product.originalPrice}
@@ -158,7 +160,7 @@ export function PurchasePanel({
           {product.specs.map((spec) => (
             <span
               key={spec}
-              className="rounded-[var(--radius-badge)] border border-brand-violet-border/60 bg-white/[0.05] px-3 py-1.5 font-mono text-xs font-semibold text-slate-100 sm:text-sm"
+              className="rounded-[var(--radius-badge)] border border-brand-violet-border/60 bg-white/[0.05] px-3 py-1.5 font-sans text-xs font-medium text-[#929baa] sm:text-sm"
             >
               {spec}
             </span>
@@ -176,7 +178,7 @@ export function PurchasePanel({
                 aria-hidden="true"
               />
               <div>
-                <p className="font-[var(--font-display)] text-base font-bold text-white">
+                <p className="font-display text-base font-bold text-white">
                   {unavailableLabel}
                 </p>
                 <p className="mt-1 text-sm text-rose-100/90">
@@ -192,7 +194,7 @@ export function PurchasePanel({
                   ? `${ROUTES.PRODUCTS}?category=${encodeURIComponent(product.category)}&availability=in_stock,limited_stock`
                   : ROUTES.PRODUCTS
               }
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-control)] border border-white/25 bg-white/10 px-4 text-sm font-semibold text-white transition-all hover:border-brand-cyan hover:bg-brand-cobalt/30"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-control)] border border-white/24 bg-[#181a1f]/85 px-4 text-sm font-semibold text-white transition-all hover:border-white/55 hover:bg-[#24262b]"
             >
               <span>Browse Available {categoryName || 'Hardware'}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -211,7 +213,7 @@ export function PurchasePanel({
                 </p>
               </div>
 
-              <div className="inline-flex items-center rounded-[var(--radius-control)] border border-white/18 bg-[#091124]">
+              <div className="inline-flex items-center rounded-[var(--radius-control)] border border-white/18 bg-[#14161a]">
                 <button
                   type="button"
                   onClick={handleDecrease}
@@ -252,27 +254,38 @@ export function PurchasePanel({
               </div>
             ) : null}
 
-            {/* Primary & Buy Now CTAs */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {/* Primary & Buy Now CTAs (Reversible Contrast Pair) */}
+            <div
+              {...ctaPair.groupProps}
+              className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+            >
               <Button
-                variant="primary"
+                variant={remainingStock <= 0 ? 'outline' : ctaPair.getVariant('first', 'outline')}
                 size="lg"
                 magnetic
                 fullWidth
                 disabled={remainingStock <= 0}
                 leftIcon={<ShoppingCart className="h-5 w-5" />}
-                onClick={handleAddToCart}
+                {...(remainingStock > 0 ? ctaPair.getInteractionProps('first') : {})}
+                onClick={() => {
+                  ctaPair.commitSelection('first');
+                  handleAddToCart();
+                }}
               >
                 Add to Cart
               </Button>
 
               <Button
-                variant="secondary"
+                variant={remainingStock <= 0 ? 'primary' : ctaPair.getVariant('second', 'outline')}
                 size="lg"
                 magnetic
                 fullWidth
                 leftIcon={<Zap className="h-5 w-5" />}
-                onClick={handleBuyNow}
+                {...ctaPair.getInteractionProps('second')}
+                onClick={() => {
+                  ctaPair.commitSelection('second');
+                  handleBuyNow();
+                }}
               >
                 Buy Now
               </Button>
@@ -286,7 +299,7 @@ export function PurchasePanel({
           onClick={() => toggleWishlist(product)}
           aria-pressed={wishlisted}
           className={cn(
-            'inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-[var(--radius-control)] border font-[var(--font-display)] text-[16px] font-semibold transition-all duration-200 cursor-pointer',
+            'inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-[var(--radius-control)] border font-sans text-[16px] font-bold transition-all duration-200 cursor-pointer',
             wishlisted
               ? 'border-status-error-border bg-status-error-bg text-rose-200 hover:bg-rose-900/60'
               : 'border-white/18 bg-white/[0.045] text-white hover:border-brand-cobalt hover:bg-brand-cobalt/15'

@@ -8,6 +8,7 @@ import { formatCurrency } from '@/utils/formatters';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { Reveal } from '@/components/common/Reveal';
 import { CategoryIcon } from '@/components/category/CategoryIcon';
+import { CategoryImage } from '@/components/category/CategoryImage';
 import { CategoryCardSkeleton } from '@/components/feedback/SkeletonLoader';
 import { ErrorState } from '@/components/feedback/ErrorState';
 import { cn } from '@/utils/cn';
@@ -84,12 +85,12 @@ export function CategoriesPage() {
         <header className="glass-card relative overflow-hidden rounded-[var(--radius-card-lg)] p-6 sm:p-8 lg:p-10">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(120,70,232,0.22),transparent_68%)]"
+            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(36,38,43,0.45),transparent_68%)]"
           />
 
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <h1 className="text-section-title font-extrabold text-white">
+              <h1 className="text-section-title font-bold text-[#f5f6fa]">
                 Browse Hardware <span className="text-gradient-sport">Categories</span>
               </h1>
 
@@ -109,7 +110,7 @@ export function CategoriesPage() {
 
               <Link
                 to={ROUTES.PRODUCTS}
-                className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-control)] bg-gradient-to-r from-[#3478ff] to-[#6842e8] px-5 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(52,120,255,0.65)] transition-all hover:brightness-110"
+                className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-control)] bg-gradient-to-r from-[#ffffff] via-[#f0f2f5] to-[#dfe2e8] px-5 text-sm font-bold text-[#08090b] shadow-[0_8px_24px_-6px_rgba(255,255,255,0.28)] transition-all hover:brightness-105"
               >
                 <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                 <span>Full Filterable Catalogue</span>
@@ -126,7 +127,7 @@ export function CategoriesPage() {
             onRetry={() => setReloadNonce((n) => n + 1)}
           />
         ) : loading ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
             {Array.from({ length: 6 }).map((_, idx) => (
               <CategoryCardSkeleton key={idx} />
             ))}
@@ -134,7 +135,7 @@ export function CategoriesPage() {
         ) : (
           <section
             aria-label="All hardware categories"
-            className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
+            className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3"
           >
             {categories.map((category, index) => {
               const categoryHref = `${ROUTES.PRODUCTS}?category=${encodeURIComponent(
@@ -148,61 +149,43 @@ export function CategoriesPage() {
                   className="h-full"
                 >
                 <article
-                  className="glass-card glass-card-hover group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)]"
+                  className="floating-showcase group relative flex h-full flex-col overflow-visible"
                 >
-                  {/* Visual Media Header */}
+                  {/* Floating Hardware Stage */}
                   <Link
                     to={categoryHref}
-                    className={cn(
-                      'relative block aspect-[16/10] w-full overflow-hidden border-b border-white/10',
-                      category.isCutout
-                        ? 'hardware-studio-stage flex items-center justify-center p-5 sm:p-6'
-                        : 'bg-[#070b18]'
-                    )}
+                    className="relative z-10 block focus:outline-none"
                   >
-                    {category.image ? (
-                      category.isCutout ? (
-                        <img
-                          src={category.image}
-                          alt={category.name}
-                          loading="lazy"
-                          className="hardware-cutout-float max-h-full max-w-full object-contain transition-transform duration-500 ease-[var(--ease-apple)] group-hover:-translate-y-1.5 group-hover:scale-[1.08]"
-                        />
-                      ) : (
-                        <>
-                          <img
-                            src={category.image}
-                            alt={category.name}
-                            loading="lazy"
-                            className="h-full w-full object-cover object-center transition-transform duration-500 ease-[var(--ease-apple)] group-hover:scale-[1.06]"
-                          />
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-0 bg-gradient-to-t from-[#080d1b] via-[#080d1b]/45 to-transparent"
-                          />
-                        </>
-                      )
-                    ) : null}
+                    <CategoryImage
+                      src={category.image}
+                      alt={category.name}
+                      slug={category.slug}
+                      iconKey={category.iconKey}
+                      isCutout={Boolean(category.isCutout)}
+                      className="aspect-[16/10]"
+                    />
 
-                    <div className="absolute left-4 top-4 flex items-center gap-2">
+                    <div className="absolute left-1.5 top-1.5 z-20 flex items-center gap-2">
                       <CategoryIcon iconKey={category.iconKey} size="sm" variant="navy" />
-                      <span className="rounded-[var(--radius-badge)] border border-white/20 bg-[#080d1b]/80 px-2.5 py-1 font-mono text-xs font-bold text-white backdrop-blur-md tabular-nums">
+                      <span className="rounded-[var(--radius-badge)] border border-[#303744] bg-[#151923]/88 px-2.5 py-1 font-mono text-xs font-bold text-[#f5f6fa] backdrop-blur-md tabular-nums">
                         {category.itemCount} {category.itemCount === 1 ? 'unit' : 'units'}
                       </span>
                     </div>
 
                     {category.startingPrice ? (
-                      <div className="absolute bottom-3.5 right-4 rounded-[var(--radius-badge)] border border-brand-cobalt-border bg-[#080d1b]/85 px-3 py-1 font-mono text-xs font-bold text-brand-cyan backdrop-blur-md tabular-nums">
+                      <div className="absolute bottom-2.5 right-1.5 z-20 rounded-[var(--radius-badge)] border border-[#3984ff]/45 bg-[#101521]/88 px-3 py-1 font-mono text-xs font-bold text-[#20c5e8] backdrop-blur-md tabular-nums">
                         From {formatCurrency(category.startingPrice)}
                       </div>
                     ) : null}
                   </Link>
 
-                  {/* Body + Subcategory Navigation */}
-                  <div className="flex flex-1 flex-col p-6">
+                  <div aria-hidden="true" className="floating-horizon relative z-10 my-1 w-full" />
+
+                  {/* Unboxed Floating Body + Subcategory Navigation */}
+                  <div className="relative z-10 flex flex-1 flex-col px-2 pt-3.5 pb-1 transition-transform duration-300 ease-[var(--ease-apple)] group-hover:-translate-y-0.5">
                     <Link
                       to={categoryHref}
-                      className="font-[var(--font-display)] text-2xl font-bold text-white transition-colors group-hover:text-brand-cyan"
+                      className="font-display text-2xl font-bold text-[#e8ecf4] transition-colors group-hover:text-[#3984ff]"
                     >
                       {category.name}
                     </Link>
@@ -270,7 +253,7 @@ export function CategoriesPage() {
               </div>
               <h2
                 id="condition-browse-heading"
-                className="mt-1.5 font-[var(--font-display)] text-2xl font-bold text-white"
+                className="mt-1.5 font-display text-2xl font-bold text-white"
               >
                 Transparent Grading Across Every Category
               </h2>

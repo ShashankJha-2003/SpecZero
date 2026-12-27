@@ -218,7 +218,7 @@ export function ProductsPage() {
   ]);
 
   const gridClassName = cn(
-    'grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:gap-6',
+    'grid grid-cols-2 gap-x-3.5 gap-y-9 sm:gap-x-6 sm:gap-y-11 md:grid-cols-3 lg:gap-x-7 lg:gap-y-12',
     sidebarOpen ? 'lg:grid-cols-2 xl:grid-cols-3' : 'lg:grid-cols-3 xl:grid-cols-4'
   );
 
@@ -232,16 +232,16 @@ export function ProductsPage() {
         <header className="glass-card relative overflow-hidden rounded-[var(--radius-card-lg)] p-6 sm:p-8 lg:p-10">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(52,120,255,0.22),transparent_68%)]"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(36,38,43,0.45),transparent_68%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(120,70,232,0.18),transparent_70%)]"
+            className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(36,38,43,0.38),transparent_70%)]"
           />
 
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <h1 className="text-section-title font-extrabold text-white">
+              <h1 className="text-section-title font-bold text-[#f5f6fa]">
                 {activeSubcategoryObj
                   ? activeSubcategoryObj.name
                   : activeCategoryObj

@@ -49,7 +49,7 @@ export function OrderSummaryCard({
               </p>
               <h2
                 id="order-summary-heading"
-                className="font-[var(--font-display)] text-2xl font-bold text-white"
+                className="font-display text-2xl font-bold text-white"
               >
                 Order Summary
               </h2>
@@ -111,12 +111,12 @@ export function OrderSummaryCard({
 
           <div className="border-t border-white/15 pt-4">
             <div className="flex items-baseline justify-between gap-3">
-              <dt className="font-[var(--font-display)] text-lg font-bold text-white">
+              <dt className="font-display text-lg font-bold text-white">
                 Grand Total
               </dt>
               <dd
                 key={grandTotal}
-                className="font-[var(--font-display)] text-2xl font-extrabold text-brand-cyan sm:text-3xl"
+                className="font-display text-2xl font-extrabold text-brand-cyan sm:text-3xl"
               >
                 {formatCurrency(grandTotal)}
               </dd>
@@ -154,7 +154,7 @@ export function OrderSummaryCard({
 
           <Link
             to={ROUTES.PRODUCTS}
-            className="inline-flex h-11 w-full items-center justify-center rounded-[var(--radius-control)] border border-white/16 bg-white/[0.04] font-[var(--font-display)] text-sm font-semibold text-slate-200 transition-colors hover:border-brand-cobalt hover:bg-white/[0.08] hover:text-white"
+            className="inline-flex h-11 w-full items-center justify-center rounded-[var(--radius-control)] border border-white/16 bg-white/[0.04] font-sans text-sm font-bold text-slate-200 transition-colors hover:border-brand-cobalt hover:bg-white/[0.08] hover:text-white"
           >
             Continue Shopping
           </Link>

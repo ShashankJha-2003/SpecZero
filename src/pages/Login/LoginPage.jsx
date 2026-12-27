@@ -190,7 +190,7 @@ export function LoginPage() {
             <button
               type="button"
               onClick={handleFillDemo}
-              className="rounded-full border border-brand-cobalt-border bg-brand-cobalt-soft px-4 py-2 font-[var(--font-display)] text-xs font-semibold text-white transition-colors hover:bg-brand-cobalt cursor-pointer"
+              className="rounded-full border border-brand-cobalt-border bg-brand-cobalt-soft px-4 py-2 font-sans text-xs font-bold text-white transition-colors hover:bg-brand-cobalt cursor-pointer"
             >
               Fill Demo Login
             </button>

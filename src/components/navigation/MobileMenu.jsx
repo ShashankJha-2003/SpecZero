@@ -46,18 +46,18 @@ export function MobileMenu({
         type="button"
         aria-label="Close navigation drawer"
         onClick={onClose}
-        className="fixed inset-0 bg-[#040712]/78 backdrop-blur-sm cursor-pointer"
+        className="fixed inset-0 bg-black/80 backdrop-blur-sm cursor-pointer"
       />
 
       {/* Slide-Over Glass Navigation Panel */}
-      <div className="relative z-10 flex h-full w-full max-w-[360px] flex-col border-l border-brand-violet-border/55 bg-[#091126]/96 shadow-2xl backdrop-blur-xl">
-        <div className="flex items-center justify-between border-b border-white/12 px-5 py-4">
+      <div className="relative z-10 flex h-full w-full max-w-[360px] flex-col border-l border-[#303744] bg-[#0b0d12]/96 shadow-2xl backdrop-blur-xl">
+        <div className="flex items-center justify-between border-b border-[#303744] px-5 py-4">
           <Logo size="sm" theme="dark" animate={false} asLink={false} />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] border border-white/15 bg-white/[0.06] text-ink-secondary transition-colors hover:border-brand-cobalt hover:text-white cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] border border-[#303744] bg-[#151923] text-[#c5cbd5] transition-colors hover:border-[#3984ff]/75 hover:text-white cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -81,16 +81,16 @@ export function MobileMenu({
           </div>
         </div>
 
-        <div className="border-t border-white/12 bg-[#070d1d]/90 p-5 space-y-3">
+        <div className="border-t border-[#303744] bg-[#08090b]/95 p-5 space-y-3">
           {isAuthenticated && customer ? (
-            <div className="flex items-center justify-between gap-2 rounded-[var(--radius-control)] border border-brand-violet-border/50 bg-brand-violet-soft/50 px-3.5 py-2.5">
+            <div className="flex items-center justify-between gap-2 rounded-[var(--radius-control)] border border-[#303744] bg-[#151923] px-3.5 py-2.5">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[#3478ff] to-[#7846e8] font-mono text-xs font-bold text-white">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[linear-gradient(110deg,#2457D6,#3478F6)] font-mono text-xs font-extrabold text-white">
                   {getCustomerInitials(customer.fullName, customer.email)}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-white">{customer.fullName}</p>
-                  <p className="truncate text-[11px] text-ink-muted">{customer.email}</p>
+                  <p className="truncate text-xs font-bold text-[#f5f6fa]">{customer.fullName}</p>
+                  <p className="truncate text-[11px] text-[#737d8d]">{customer.email}</p>
                 </div>
               </div>
               <button
@@ -112,15 +112,15 @@ export function MobileMenu({
             <Link
               to={ROUTES.CART}
               onClick={onClose}
-              className="flex flex-col items-center gap-1.5 rounded-[var(--radius-control)] border border-white/15 bg-white/[0.05] py-3 font-[var(--font-display)] text-xs font-semibold text-white transition-colors hover:border-brand-cobalt"
+              className="flex flex-col items-center gap-1.5 rounded-[var(--radius-control)] border border-[#303744] bg-[#151923] py-3 font-sans text-xs font-semibold text-[#c5cbd5] transition-colors hover:border-[#3984ff]/75 hover:bg-[#192338] hover:text-white"
             >
-              <ShoppingCart className="h-4.5 w-4.5 text-brand-cobalt-light" aria-hidden="true" />
+              <ShoppingCart className="h-4.5 w-4.5 text-[#b8c0cc]" aria-hidden="true" />
               <span>Cart ({cartCount})</span>
             </Link>
             <Link
               to={ROUTES.WISHLIST}
               onClick={onClose}
-              className="flex flex-col items-center gap-1.5 rounded-[var(--radius-control)] border border-white/15 bg-white/[0.05] py-3 font-[var(--font-display)] text-xs font-semibold text-white transition-colors hover:border-brand-cobalt"
+              className="flex flex-col items-center gap-1.5 rounded-[var(--radius-control)] border border-[#303744] bg-[#151923] py-3 font-sans text-xs font-semibold text-[#c5cbd5] transition-colors hover:border-[#3984ff]/75 hover:bg-[#192338] hover:text-white"
             >
               <Heart className="h-4.5 w-4.5 text-status-error" aria-hidden="true" />
               <span>Wishlist ({wishlistCount})</span>
@@ -128,17 +128,17 @@ export function MobileMenu({
             <Link
               to={isAuthenticated ? `${ROUTES.ACCOUNT}?tab=orders` : ROUTES.ORDERS}
               onClick={onClose}
-              className="flex flex-col items-center gap-1.5 rounded-[var(--radius-control)] border border-white/15 bg-white/[0.05] py-3 font-[var(--font-display)] text-xs font-semibold text-white transition-colors hover:border-brand-cobalt"
+              className="flex flex-col items-center gap-1.5 rounded-[var(--radius-control)] border border-[#303744] bg-[#151923] py-3 font-sans text-xs font-semibold text-[#c5cbd5] transition-colors hover:border-[#3984ff]/75 hover:bg-[#192338] hover:text-white"
             >
-              <Package className="h-4.5 w-4.5 text-brand-cobalt-light" aria-hidden="true" />
+              <Package className="h-4.5 w-4.5 text-[#b8c0cc]" aria-hidden="true" />
               <span>Orders</span>
             </Link>
             <Link
               to={isAuthenticated ? ROUTES.ACCOUNT : ROUTES.LOGIN}
               onClick={onClose}
-              className="flex flex-col items-center gap-1.5 rounded-[var(--radius-control)] bg-gradient-to-r from-[#3478ff] to-[#6842e8] py-3 font-[var(--font-display)] text-xs font-semibold text-white shadow-[0_6px_18px_-6px_rgba(52,120,255,0.65)]"
+              className="flex flex-col items-center gap-1.5 rounded-[var(--radius-control)] border border-[#5b97ff]/55 bg-[linear-gradient(110deg,#2457D6,#3478F6)] py-3 font-sans text-xs font-bold text-white shadow-[0_6px_18px_-6px_rgba(52,120,246,0.5)]"
             >
-              <User className="h-4.5 w-4.5" aria-hidden="true" />
+              <User className="h-4.5 w-4.5 text-white" aria-hidden="true" />
               <span>{isAuthenticated ? 'My Account' : 'Sign In'}</span>
             </Link>
           </div>

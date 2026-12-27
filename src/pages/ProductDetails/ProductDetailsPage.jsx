@@ -5,6 +5,12 @@ import { ROUTES } from '@/constants/routes';
 import { getCategoryBySlug } from '@/constants/categories';
 import { productService } from '@/services/productService';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
+import {
+  REVERSIBLE_GREY_STYLE,
+  REVERSIBLE_WHITE_STYLE,
+  useReversibleButtonPair,
+} from '@/hooks/useReversibleButtonPair';
+import { cn } from '@/utils/cn';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { Reveal } from '@/components/common/Reveal';
 import { ProductImageGallery } from '@/components/product/ProductImageGallery';
@@ -52,6 +58,7 @@ function ProductDetailsSkeleton() {
 export function ProductDetailsPage() {
   const { productId } = useParams();
   const { viewedIds, recordView, clearHistory } = useRecentlyViewed();
+  const notFoundCtaPair = useReversibleButtonPair('product-notfound-cta', 'first');
 
   const [product, setProduct] = useState(null);
   const [relatedProducts, setRelatedProducts] = useState([]);
@@ -198,24 +205,41 @@ export function ProductDetailsPage() {
               <p className="mt-5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-status-error">
                 404 · Listing Unavailable
               </p>
-              <h1 className="mt-2 font-[var(--font-display)] text-3xl font-bold text-white sm:text-4xl">
+              <h1 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
                 Product Not Found
               </h1>
               <p className="text-body-copy mt-3 max-w-lg text-ink-secondary">
                 {error.message ||
                   'This second-hand hardware unit may have been removed or the product link is invalid.'}
               </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+              <div
+                {...notFoundCtaPair.groupProps}
+                className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+              >
                 <Link
                   to={ROUTES.PRODUCTS}
-                  className="inline-flex h-12 items-center gap-2 rounded-[var(--radius-control)] bg-gradient-to-r from-[#3478ff] to-[#6842e8] px-6 font-[var(--font-display)] text-[16px] font-semibold text-white shadow-[0_8px_24px_-6px_rgba(52,120,255,0.65)] transition-all hover:brightness-110"
+                  {...notFoundCtaPair.getInteractionProps('first')}
+                  onClick={() => notFoundCtaPair.commitSelection('first')}
+                  className={cn(
+                    'inline-flex h-12 items-center gap-2 rounded-[var(--radius-control)] px-6 font-sans text-[16px] font-bold transition-all duration-200',
+                    notFoundCtaPair.isPrimary('first')
+                      ? REVERSIBLE_WHITE_STYLE
+                      : REVERSIBLE_GREY_STYLE
+                  )}
                 >
                   <ArrowLeft className="h-4.5 w-4.5" aria-hidden="true" />
                   <span>Back to Catalogue</span>
                 </Link>
                 <Link
                   to={ROUTES.CATEGORIES}
-                  className="inline-flex h-12 items-center gap-2 rounded-[var(--radius-control)] border border-white/20 bg-white/[0.05] px-6 font-[var(--font-display)] text-[16px] font-semibold text-white transition-all hover:border-brand-cyan hover:bg-brand-cobalt/20"
+                  {...notFoundCtaPair.getInteractionProps('second')}
+                  onClick={() => notFoundCtaPair.commitSelection('second')}
+                  className={cn(
+                    'inline-flex h-12 items-center gap-2 rounded-[var(--radius-control)] px-6 font-sans text-[16px] font-bold transition-all duration-200',
+                    notFoundCtaPair.isPrimary('second')
+                      ? REVERSIBLE_WHITE_STYLE
+                      : REVERSIBLE_GREY_STYLE
+                  )}
                 >
                   <span>Browse Categories</span>
                   <ArrowRight className="h-4.5 w-4.5" aria-hidden="true" />
@@ -304,7 +328,7 @@ export function ProductDetailsPage() {
                 categoryObj ? (
                   <Link
                     to={`${ROUTES.PRODUCTS}?category=${encodeURIComponent(categoryObj.slug)}`}
-                    className="group inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-brand-cobalt-border bg-brand-cobalt-soft px-5 py-3 font-[var(--font-display)] text-[15px] font-semibold text-white transition-all hover:bg-brand-cobalt"
+                    className="group inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-brand-cobalt-border bg-brand-cobalt-soft px-5 py-3 font-sans text-[15px] font-bold text-white transition-all hover:bg-brand-cobalt"
                   >
                     <span>More {categoryObj.name}</span>
                     <ArrowRight

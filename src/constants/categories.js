@@ -1,10 +1,10 @@
 import laptopCutout from '@/assets/images/cutouts/laptop-open-cutout.webp';
 import desktopWorkstationCutout from '@/assets/images/cutouts/desktop-tower-cutout.webp';
-import monitorProPhoto from '@/assets/images/photos/monitor-setup.webp';
-import gpuWorkstationPhoto from '@/assets/images/photos/gpu-rtx.webp';
+import monitorProPhoto from '@/assets/images/cutouts/monitor-display-cutout.webp';
+import gpuWorkstationPhoto from '@/assets/images/cutouts/gpu-rtx-cutout.webp';
 import ramModuleCutout from '@/assets/images/cutouts/ram-ddr4-cutout.webp';
 import keyboardMechCutout from '@/assets/images/cutouts/keyboard-cutout.webp';
-import dockTb4Photo from '@/assets/images/photos/dock-tb4.webp';
+import dockTb4Photo from '@/assets/images/cutouts/dock-tb4-cutout.webp';
 
 export const CATALOGUE_CATEGORIES = [
   {
@@ -43,6 +43,7 @@ export const CATALOGUE_CATEGORIES = [
     name: 'Monitors',
     iconKey: 'monitor',
     image: monitorProPhoto,
+    isCutout: true,
     description:
       'Full HD, QHD, and 4K professional monitors inspected for brightness uniformity, color accuracy, and ports.',
     subcategories: [
@@ -57,6 +58,7 @@ export const CATALOGUE_CATEGORIES = [
     name: 'Graphics Cards',
     iconKey: 'gpu',
     image: gpuWorkstationPhoto,
+    isCutout: true,
     description:
       'NVIDIA and AMD discrete desktop and workstation GPUs verified for cooling, fan health, and VRAM stability.',
     subcategories: [
@@ -100,6 +102,7 @@ export const CATALOGUE_CATEGORIES = [
     name: 'Computer Accessories',
     iconKey: 'accessories',
     image: dockTb4Photo,
+    isCutout: true,
     description:
       'Display cables, Thunderbolt and USB-C adapters, docking stations, and workspace essentials.',
     subcategories: [

@@ -49,7 +49,7 @@ export function Pagination({
             disabled={page <= 1}
             onClick={() => onPageChange?.(page - 1)}
             aria-label="Previous page"
-            className="inline-flex h-10 items-center gap-1 rounded-[var(--radius-control)] border border-white/15 bg-white/[0.05] px-3 text-sm font-semibold text-white transition-all hover:border-brand-cobalt hover:bg-brand-cobalt/15 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+            className="inline-flex h-10 items-center gap-1 rounded-[var(--radius-control)] border border-white/14 bg-[#181a1f]/80 px-3 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-[#24262b] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Prev</span>
@@ -75,8 +75,8 @@ export function Pagination({
                   className={cn(
                     'inline-flex h-10 min-w-10 items-center justify-center rounded-[var(--radius-control)] px-2.5 font-mono text-sm font-bold transition-all cursor-pointer tabular-nums',
                     entry === page
-                      ? 'bg-gradient-to-r from-[#3478ff] to-[#6842e8] text-white shadow-[0_0_18px_-4px_rgba(52,120,255,0.7)]'
-                      : 'border border-white/12 bg-white/[0.04] text-ink-secondary hover:border-brand-cobalt hover:text-white'
+                      ? 'bg-gradient-to-r from-[#ffffff] via-[#f0f2f5] to-[#dfe2e8] text-[#08090b] shadow-[0_0_16px_-4px_rgba(255,255,255,0.35)]'
+                      : 'border border-white/14 bg-[#181a1f]/80 text-zinc-300 hover:border-white/40 hover:bg-[#24262b] hover:text-white'
                   )}
                 >
                   {entry}
@@ -90,7 +90,7 @@ export function Pagination({
             disabled={page >= totalPages}
             onClick={() => onPageChange?.(page + 1)}
             aria-label="Next page"
-            className="inline-flex h-10 items-center gap-1 rounded-[var(--radius-control)] border border-white/15 bg-white/[0.05] px-3 text-sm font-semibold text-white transition-all hover:border-brand-cobalt hover:bg-brand-cobalt/15 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+            className="inline-flex h-10 items-center gap-1 rounded-[var(--radius-control)] border border-white/14 bg-[#181a1f]/80 px-3 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-[#24262b] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
           >
             <span className="hidden sm:inline">Next</span>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />

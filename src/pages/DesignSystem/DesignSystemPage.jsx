@@ -232,8 +232,8 @@ export function DesignSystemPage() {
             {BRAND.name} Sporty Dark Design System &amp; UI Library
           </h1>
           <p className="mt-2 max-w-3xl text-base leading-relaxed text-ink-secondary">
-            Dark Navy, Electric Blue, and Violet scroll-responsive visual identity powered by Space
-            Grotesk, Inter, Space Mono, and controlled glassmorphism.
+            Industrial Carbon Black and Dark Grey scroll-responsive visual identity powered by
+            Outfit, Manrope, and controlled glassmorphism.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-2">

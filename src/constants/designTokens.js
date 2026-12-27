@@ -29,13 +29,14 @@ export const COLOR_TOKENS = [
 ];
 
 export const TYPOGRAPHY_SCALE = [
-  { name: 'Hero Display / H1', size: 'clamp(45px, 5.4vw, 88px)', weight: '700 (Space Grotesk)', lineHeight: '1.00', tracking: '-0.038em', sample: 'POWER YOUR WORLD.' },
-  { name: 'Section / H2', size: 'clamp(34px, 3.5vw, 56px)', weight: '700 (Space Grotesk)', lineHeight: '1.08', tracking: '-0.030em', sample: 'Featured Hardware' },
-  { name: 'Subheading / H3', size: 'clamp(22px, 1.55vw, 28px)', weight: '700 (Space Grotesk)', lineHeight: '1.24', tracking: '-0.020em', sample: 'Quality-Checked Refurbished Systems' },
-  { name: 'Product Title', size: '21px–23px (Space Grotesk)', weight: '700 (Bold)', lineHeight: '1.30', tracking: '-0.020em', sample: 'Lenovo ThinkPad X1 Carbon Gen 8' },
-  { name: 'Body Paragraph', size: 'clamp(17px, 1.2vw, 21px)', weight: '400 (Inter)', lineHeight: '1.65', tracking: '0em', sample: 'Discover quality-inspected refurbished computers, workstations and hardware components built for performance.' },
-  { name: 'Navigation Link', size: '17px–18px (Inter)', weight: '500–600', lineHeight: '1.40', tracking: '0em', sample: 'Home · Products · Categories · About Us · Contact' },
-  { name: 'Technical Label / Specs', size: '13px–15px (Space Mono)', weight: '400–700', lineHeight: '1.40', tracking: '0.06em', sample: 'SKU: SZ-LAP-X1CG8 · ₹42,500 · 16GB RAM · 512GB NVMe', isMono: true },
+  { name: 'Hero Display / H1', size: 'clamp(35px, 3.85vw, 70px)', weight: '800 (Outfit)', lineHeight: '1.02', tracking: '-0.036em', sample: 'POWER YOUR WORLD.' },
+  { name: 'Section / H2', size: 'clamp(30px, 2.75vw, 46px)', weight: '700 (Outfit)', lineHeight: '1.10', tracking: '-0.030em', sample: 'Featured Picks' },
+  { name: 'Subheading / H3', size: 'clamp(20px, 1.45vw, 25px)', weight: '700 (Outfit)', lineHeight: '1.24', tracking: '-0.020em', sample: 'Tested Pre-Owned Hardware' },
+  { name: 'Product Title', size: '21px–24px (Outfit)', weight: '600–700 (Outfit)', lineHeight: '1.30', tracking: '-0.020em', sample: 'Lenovo ThinkPad X1 Carbon Gen 8' },
+  { name: 'Body Paragraph', size: 'clamp(15px, 0.95vw, 18.5px)', weight: '400 (Manrope)', lineHeight: '1.62', tracking: '0em', sample: 'Pre-owned laptops, desktops, monitors, and PC components — tested in-house and graded honestly.' },
+  { name: 'Product Specifications', size: '14px–17px (Manrope)', weight: '500 (Manrope)', lineHeight: '1.45', tracking: '0em', sample: 'i7-1165G7 · 16GB DDR4 · 512GB NVMe' },
+  { name: 'Navigation Link', size: '13.5px–15px (Manrope)', weight: '600 (Manrope)', lineHeight: '1.35', tracking: '0.015em', sample: 'Home · Products · Categories · About Us · Contact' },
+  { name: 'Buttons & CTAs', size: '14px–17px (Manrope)', weight: '700 (Manrope)', lineHeight: '1.35', tracking: '0em', sample: 'Explore Products · Add to Cart · Sign In' },
 ];
 
 export const SPACING_TOKENS = [

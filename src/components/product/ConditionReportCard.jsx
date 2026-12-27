@@ -44,7 +44,7 @@ export function ConditionReportCard({ report, condition, className = '' }) {
           </div>
           <h2
             id="condition-report-heading"
-            className="mt-1.5 font-[var(--font-display)] text-2xl font-bold text-white sm:text-[28px]"
+            className="mt-1.5 font-display text-2xl font-bold text-[#e8ecf4] sm:text-[28px]"
           >
             {report?.grade || condition}{' '}
             {report?.gradeCode ? (
@@ -78,7 +78,7 @@ export function ConditionReportCard({ report, condition, className = '' }) {
                 className="rounded-[var(--radius-control)] border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-brand-cobalt/40"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-[var(--font-display)] text-[17px] font-bold text-white">
+                  <span className="font-display text-[17px] font-bold text-[#e8ecf4]">
                     {item.area}
                   </span>
                   <span

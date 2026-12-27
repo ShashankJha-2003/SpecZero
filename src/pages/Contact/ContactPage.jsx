@@ -120,7 +120,7 @@ export function ContactPage() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <Reveal variant="slide-left" className="space-y-6 lg:col-span-5">
             <div className="glass-card rounded-[var(--radius-card-lg)] p-7 sm:p-8">
-              <h1 className="text-section-heading font-extrabold text-white">
+              <h1 className="text-section-heading font-bold text-[#f5f6fa]">
                 Talk to <span className="text-gradient-sport">SpecZero</span>
               </h1>
               <p className="text-body-copy mt-3 text-ink-secondary">
@@ -155,7 +155,7 @@ export function ContactPage() {
             >
               <h2
                 id="contact-form-heading"
-                className="font-[var(--font-display)] text-2xl font-bold text-white sm:text-3xl"
+                className="font-display text-2xl font-bold text-[#e8ecf4] sm:text-3xl"
               >
                 Send an Enquiry
               </h2>

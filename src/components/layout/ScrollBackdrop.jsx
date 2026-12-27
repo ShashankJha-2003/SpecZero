@@ -1,91 +1,27 @@
 import { useEffect, useRef } from 'react';
 
+/**
+ * Scroll-driven GPU-composited monochrome industrial dark background:
+ *  - Carbon Black (#08090B / rgb(8, 9, 11))  — ~60% dominant base
+ *  - Dark Grey    (#24262B / rgb(36, 38, 43)) — ~40% subtle depth & dimensionality
+ *
+ * Driven solely by GPU `opacity` and `transform: translate3d(...)` inside rAF
+ * for smooth 60/120fps scroll performance with zero coloured glows or repaints.
+ */
 const GRADIENT_STOPS = [
-  {
-    at: 0.0, // Hero: Deep Navy + Electric Blue + Violet
-    top: [8, 13, 27],
-    bottom: [16, 26, 53],
-    orbA: [52, 120, 255, 0.34],
-    orbB: [120, 70, 232, 0.3],
-    orbC: [39, 215, 255, 0.14],
-    aPos: [78, 16],
-    bPos: [16, 74],
-  },
-  {
-    at: 0.18, // Trust: Midnight Blue + Soft Violet
-    top: [11, 19, 43],
-    bottom: [24, 24, 66],
-    orbA: [65, 92, 232, 0.28],
-    orbB: [108, 60, 214, 0.3],
-    orbC: [39, 215, 255, 0.09],
-    aPos: [64, 24],
-    bPos: [26, 68],
-  },
-  {
-    at: 0.36, // Categories: Dark Indigo + Navy
-    top: [10, 17, 42],
-    bottom: [21, 30, 74],
-    orbA: [33, 70, 199, 0.32],
-    orbB: [92, 54, 198, 0.28],
-    orbC: [52, 120, 255, 0.13],
-    aPos: [22, 28],
-    bPos: [82, 70],
-  },
-  {
-    at: 0.52, // Featured Products: Deeper Navy-Violet + Blue Glow
-    top: [8, 14, 34],
-    bottom: [20, 22, 58],
-    orbA: [52, 120, 255, 0.3],
-    orbB: [98, 48, 198, 0.3],
-    orbC: [39, 215, 255, 0.1],
-    aPos: [82, 34],
-    bPos: [18, 66],
-  },
-  {
-    at: 0.68, // Why Choose Us: Rich Deep Violet + Midnight Blue
-    top: [18, 14, 48],
-    bottom: [30, 19, 76],
-    orbA: [120, 70, 232, 0.38],
-    orbB: [84, 38, 168, 0.34],
-    orbC: [52, 120, 255, 0.16],
-    aPos: [74, 22],
-    bPos: [22, 78],
-  },
-  {
-    at: 0.82, // Promo & Recently Added: Electric Blue + Violet
-    top: [10, 20, 48],
-    bottom: [22, 26, 68],
-    orbA: [52, 120, 255, 0.36],
-    orbB: [120, 70, 232, 0.32],
-    orbC: [39, 215, 255, 0.15],
-    aPos: [26, 26],
-    bPos: [80, 72],
-  },
-  {
-    at: 1.0, // Testimonials -> Footer: Almost-Black Midnight Navy
-    top: [6, 10, 22],
-    bottom: [11, 16, 34],
-    orbA: [33, 70, 199, 0.2],
-    orbB: [84, 38, 168, 0.22],
-    orbC: [39, 215, 255, 0.06],
-    aPos: [50, 18],
-    bPos: [50, 86],
-  },
+  { at: 0.0, linearOp: 0.08, radialOp: 0.18, rX: 18, rY: -14 },
+  { at: 0.22, linearOp: 0.36, radialOp: 0.38, rX: 6, rY: -6 },
+  { at: 0.46, linearOp: 0.66, radialOp: 0.56, rX: -14, rY: 2 },
+  { at: 0.7, linearOp: 0.62, radialOp: 0.52, rX: 12, rY: 6 },
+  { at: 0.88, linearOp: 0.4, radialOp: 0.34, rX: -6, rY: 10 },
+  { at: 1.0, linearOp: 0.24, radialOp: 0.22, rX: 0, rY: 12 },
 ];
 
 function lerp(start, end, t) {
   return start + (end - start) * t;
 }
 
-function lerpRgb(a, b, t) {
-  return `rgb(${Math.round(lerp(a[0], b[0], t))}, ${Math.round(lerp(a[1], b[1], t))}, ${Math.round(lerp(a[2], b[2], t))})`;
-}
-
-function lerpRgba(a, b, t) {
-  return `rgba(${Math.round(lerp(a[0], b[0], t))}, ${Math.round(lerp(a[1], b[1], t))}, ${Math.round(lerp(a[2], b[2], t))}, ${lerp(a[3], b[3], t).toFixed(3)})`;
-}
-
-function applyScrollAtmosphere(node, progress, enableParallax) {
+function sampleStops(progress) {
   const clamped = Math.min(1, Math.max(0, progress));
   let lower = GRADIENT_STOPS[0];
   let upper = GRADIENT_STOPS[GRADIENT_STOPS.length - 1];
@@ -101,33 +37,42 @@ function applyScrollAtmosphere(node, progress, enableParallax) {
   const span = Math.max(0.0001, upper.at - lower.at);
   const t = (clamped - lower.at) / span;
 
-  node.style.setProperty('--bg-top', lerpRgb(lower.top, upper.top, t));
-  node.style.setProperty('--bg-bottom', lerpRgb(lower.bottom, upper.bottom, t));
-  node.style.setProperty('--orb-a', lerpRgba(lower.orbA, upper.orbA, t));
-  node.style.setProperty('--orb-b', lerpRgba(lower.orbB, upper.orbB, t));
-  node.style.setProperty('--orb-c', lerpRgba(lower.orbC, upper.orbC, t));
-  node.style.setProperty('--orb-a-x', `${lerp(lower.aPos[0], upper.aPos[0], t).toFixed(1)}%`);
-  node.style.setProperty('--orb-a-y', `${lerp(lower.aPos[1], upper.aPos[1], t).toFixed(1)}%`);
-  node.style.setProperty('--orb-b-x', `${lerp(lower.bPos[0], upper.bPos[0], t).toFixed(1)}%`);
-  node.style.setProperty('--orb-b-y', `${lerp(lower.bPos[1], upper.bPos[1], t).toFixed(1)}%`);
-
-  if (enableParallax) {
-    const parallaxOffset = -clamped * 56;
-    node.style.setProperty('--parallax-y', `${parallaxOffset.toFixed(1)}px`);
-  } else {
-    node.style.setProperty('--parallax-y', '0px');
-  }
+  return {
+    linearOp: lerp(lower.linearOp, upper.linearOp, t),
+    radialOp: lerp(lower.radialOp, upper.radialOp, t),
+    rX: lerp(lower.rX, upper.rX, t),
+    rY: lerp(lower.rY, upper.rY, t),
+  };
 }
 
 export function ScrollBackdrop() {
-  const backdropRef = useRef(null);
+  const linearRef = useRef(null);
+  const radialRef = useRef(null);
+  const gridRef = useRef(null);
 
   useEffect(() => {
-    const node = backdropRef.current;
-    if (!node) return undefined;
+    const linearEl = linearRef.current;
+    const radialEl = radialRef.current;
+    const gridEl = gridRef.current;
+    if (!linearEl || !radialEl || !gridEl) return undefined;
 
     let rafId = null;
+    let lastProgress = -1;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    const applyProgress = (progress) => {
+      const s = sampleStops(progress);
+      const enableParallax = !reducedMotion && window.innerWidth >= 1024;
+
+      linearEl.style.opacity = s.linearOp.toFixed(3);
+      radialEl.style.opacity = s.radialOp.toFixed(3);
+      radialEl.style.transform = reducedMotion
+        ? 'translate3d(18vw, -14vh, 0)'
+        : `translate3d(${s.rX.toFixed(2)}vw, ${s.rY.toFixed(2)}vh, 0)`;
+
+      const parallaxOffset = enableParallax ? -progress * 40 : 0;
+      gridEl.style.transform = `translate3d(0, ${parallaxOffset.toFixed(1)}px, 0)`;
+    };
 
     const update = () => {
       rafId = null;
@@ -135,9 +80,10 @@ export function ScrollBackdrop() {
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      const progress = window.scrollY / maxScroll;
-      const enableParallax = !reducedMotion && window.innerWidth >= 1024;
-      applyScrollAtmosphere(node, progress, enableParallax);
+      const progress = reducedMotion ? 0 : Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      if (Math.abs(progress - lastProgress) < 0.0008) return;
+      lastProgress = progress;
+      applyProgress(progress);
     };
 
     const scheduleUpdate = () => {
@@ -147,6 +93,8 @@ export function ScrollBackdrop() {
     };
 
     scheduleUpdate();
+    if (reducedMotion) return undefined;
+
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate, { passive: true });
 
@@ -159,28 +107,27 @@ export function ScrollBackdrop() {
 
   return (
     <div
-      ref={backdropRef}
       aria-hidden="true"
       className="scroll-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
-      {/* Subtle Parallax Technical Grid Layer (GPU translate3d) */}
-      <div className="tech-grid-dark parallax-grid-layer absolute -inset-y-16 inset-x-0 opacity-60" />
-
-      {/* Lightweight GPU-Composited Ambient Light Wash */}
+      {/* Layer 1: Dark Grey (#24262B) Layered Linear Depth — GPU opacity */}
       <div
-        className="animate-ambient-drift absolute -right-[15%] -top-[18%] h-[60vh] w-[60vw] rounded-full opacity-55"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(52, 120, 255, 0.26) 0%, rgba(120, 70, 232, 0.13) 45%, transparent 72%)',
-        }}
+        ref={linearRef}
+        className="scroll-backdrop-grey-linear absolute inset-0"
+        style={{ opacity: 0.08 }}
       />
+
+      {/* Layer 2: Dark Grey (#24262B) Understated Radial Dimensionality — GPU transform + opacity */}
       <div
-        className="animate-ambient-drift absolute -bottom-[20%] -left-[12%] h-[56vh] w-[56vw] rounded-full opacity-50"
-        style={{
-          animationDelay: '-7.5s',
-          background:
-            'radial-gradient(circle, rgba(120, 70, 232, 0.25) 0%, rgba(39, 215, 255, 0.08) 48%, transparent 74%)',
-        }}
+        ref={radialRef}
+        className="scroll-backdrop-grey-radial absolute left-1/2 top-1/2 -ml-[42vmax] -mt-[42vmax] h-[84vmax] w-[84vmax] rounded-full"
+        style={{ opacity: 0.18, transform: 'translate3d(18vw, -14vh, 0)' }}
+      />
+
+      {/* Layer 3: Minimal Industrial Hairline Grid — GPU translate3d */}
+      <div
+        ref={gridRef}
+        className="tech-grid-dark parallax-grid-layer absolute -inset-y-16 inset-x-0 opacity-45"
       />
     </div>
   );

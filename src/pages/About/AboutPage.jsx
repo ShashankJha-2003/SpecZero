@@ -14,6 +14,12 @@ import { CONDITION_CONFIG, PRODUCT_CONDITIONS } from '@/constants/conditions';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { ConditionBadge } from '@/components/product/ConditionBadge';
 import { Reveal } from '@/components/common/Reveal';
+import {
+  REVERSIBLE_GREY_STYLE,
+  REVERSIBLE_WHITE_STYLE,
+  useReversibleButtonPair,
+} from '@/hooks/useReversibleButtonPair';
+import { cn } from '@/utils/cn';
 
 const INSPECTION_PILLARS = [
   {
@@ -43,6 +49,7 @@ const INSPECTION_PILLARS = [
 ];
 
 export function AboutPage() {
+  const ctaPair = useReversibleButtonPair('about-cta', 'first');
   useEffect(() => {
     document.title = 'About Us | SpecZero';
     return () => {
@@ -64,10 +71,10 @@ export function AboutPage() {
           <header className="glass-card relative overflow-hidden rounded-[var(--radius-card-lg)] p-7 sm:p-10 lg:p-14">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(52,120,255,0.24),rgba(120,70,232,0.14)_55%,transparent_72%)]"
+              className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(36,38,43,0.45),transparent_72%)]"
             />
             <div className="relative max-w-3xl">
-              <h1 className="text-section-heading font-extrabold text-white">
+              <h1 className="text-section-heading font-bold text-[#f5f6fa]">
                 Honest Pre-Owned Hardware,{' '}
                 <span className="text-gradient-sport">Tested Before You Buy.</span>
               </h1>
@@ -76,17 +83,27 @@ export function AboutPage() {
                 monitors, graphics cards, memory, storage, and everyday peripherals — listed with
                 clear specifications, real INR pricing, and straightforward condition grades.
               </p>
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div {...ctaPair.groupProps} className="mt-8 flex flex-wrap gap-4">
                 <Link
                   to={ROUTES.PRODUCTS}
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3478ff] to-[#6842e8] px-7 font-[var(--font-display)] text-base font-semibold text-white shadow-[0_10px_28px_-6px_rgba(52,120,255,0.68)] transition-all hover:brightness-110"
+                  {...ctaPair.getInteractionProps('first')}
+                  onClick={() => ctaPair.commitSelection('first')}
+                  className={cn(
+                    'inline-flex h-12 items-center gap-2 rounded-full px-7 font-sans text-base font-bold transition-all duration-200',
+                    ctaPair.isPrimary('first') ? REVERSIBLE_WHITE_STYLE : REVERSIBLE_GREY_STYLE
+                  )}
                 >
                   <span>Browse Hardware</span>
                   <ArrowRight className="h-4.5 w-4.5" aria-hidden="true" />
                 </Link>
                 <Link
                   to={ROUTES.CONTACT}
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-white/18 bg-white/[0.04] px-6 font-[var(--font-display)] text-base font-semibold text-white transition-colors hover:border-brand-cobalt hover:bg-brand-cobalt/15"
+                  {...ctaPair.getInteractionProps('second')}
+                  onClick={() => ctaPair.commitSelection('second')}
+                  className={cn(
+                    'inline-flex h-12 items-center justify-center rounded-full px-6 font-sans text-base font-bold transition-all duration-200',
+                    ctaPair.isPrimary('second') ? REVERSIBLE_WHITE_STYLE : REVERSIBLE_GREY_STYLE
+                  )}
                 >
                   Ask Our Team
                 </Link>
@@ -99,7 +116,7 @@ export function AboutPage() {
           <Reveal>
             <h2
               id="about-standards-heading"
-              className="font-[var(--font-display)] text-3xl font-bold text-white sm:text-4xl"
+              className="font-display text-3xl font-bold text-[#e8ecf4] sm:text-4xl"
             >
               How We Prepare Every Listing
             </h2>
@@ -114,7 +131,7 @@ export function AboutPage() {
                     <span className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-control)] border border-brand-cobalt-border bg-brand-cobalt-soft text-brand-cyan">
                       <IconComponent className="h-6 w-6" aria-hidden="true" />
                     </span>
-                    <h3 className="mt-5 font-[var(--font-display)] text-xl font-bold text-white">
+                    <h3 className="mt-5 font-display text-xl font-bold text-[#e8ecf4]">
                       {item.title}
                     </h3>
                     <p className="mt-2.5 text-base leading-relaxed text-ink-secondary">
@@ -138,7 +155,7 @@ export function AboutPage() {
             </div>
             <h2
               id="about-grading-heading"
-              className="mt-2 font-[var(--font-display)] text-2xl font-bold text-white sm:text-3xl"
+              className="mt-2 font-display text-2xl font-bold text-[#e8ecf4] sm:text-3xl"
             >
               What Our Grades Mean
             </h2>

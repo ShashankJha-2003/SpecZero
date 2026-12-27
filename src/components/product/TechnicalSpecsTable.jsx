@@ -26,7 +26,7 @@ export function TechnicalSpecsTable({
             </p>
             <h2
               id="technical-specs-heading"
-              className="font-[var(--font-display)] text-2xl font-bold text-white sm:text-[28px]"
+              className="font-display text-2xl font-bold text-[#e8ecf4] sm:text-[28px]"
             >
               Technical Specifications
             </h2>
@@ -49,10 +49,10 @@ export function TechnicalSpecsTable({
               key={spec.key || spec.label}
               className="rounded-[var(--radius-control)] border border-white/10 bg-white/[0.03] px-4.5 py-4 transition-colors hover:border-brand-cobalt/45 hover:bg-white/[0.055]"
             >
-              <dt className="font-mono text-xs font-bold uppercase tracking-wider text-brand-cyan">
+              <dt className="font-sans text-xs font-medium uppercase tracking-wider text-[#3984ff]">
                 {spec.label}
               </dt>
-              <dd className="mt-1.5 text-[16px] font-medium leading-snug text-white sm:text-[17px]">
+              <dd className="mt-1.5 font-sans text-[16px] font-medium leading-snug text-[#929baa] sm:text-[17px]">
                 {spec.value}
               </dd>
             </div>

@@ -29,7 +29,7 @@ export function PriceDisplay({
 
   return (
     <div className={cn('flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums', className)}>
-      <span className={cn('font-[var(--font-display)] tracking-tight text-white', styles.price)}>
+      <span className={cn('font-display tracking-tight text-white', styles.price)}>
         {formatCurrency(price)}
       </span>
       {originalPrice && Number(originalPrice) > Number(price) ? (

@@ -32,7 +32,7 @@ export function SectionHeading({
           <h2
             id={titleId}
             className={cn(
-              'text-section-heading font-bold text-white',
+              'text-section-heading font-bold text-[#e8ecf4]',
               eyebrow ? 'mt-2.5' : ''
             )}
           >

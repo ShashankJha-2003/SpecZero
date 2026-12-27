@@ -52,13 +52,13 @@ export function AccountButton({
       <Link
         to={ROUTES.LOGIN}
         className={cn(
-          'group inline-flex h-9 items-center gap-1.5 rounded-full border border-sky-300/45 bg-gradient-to-r from-[#2563eb] via-[#3478ff] to-[#6842e8] px-3.5 font-[var(--font-display)] text-[13.5px] font-semibold text-white whitespace-nowrap shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_0_26px_-4px_rgba(52,120,255,0.78)] transition-all duration-200 xl:h-9.5 xl:gap-2 xl:px-4.5 xl:text-[14.5px] 2xl:h-10 2xl:px-5 2xl:text-[15px]',
-          'hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_0_34px_-2px_rgba(52,120,255,0.92)]',
+          'group inline-flex h-9 items-center gap-1.5 rounded-full border border-[#5b97ff]/55 bg-[linear-gradient(110deg,#2457D6,#3478F6)] px-3.5 font-sans text-[13.5px] font-bold text-white whitespace-nowrap shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_6px_20px_-6px_rgba(52,120,246,0.55)] transition-all duration-200 xl:h-9.5 xl:gap-2 xl:px-4.5 xl:text-[14.5px] 2xl:h-10 2xl:px-5 2xl:text-[15px]',
+          'hover:-translate-y-0.5 hover:border-[#20c5e8]/75 hover:brightness-110 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_8px_26px_-4px_rgba(32,197,232,0.45),0_0_18px_-4px_rgba(57,132,255,0.55)]',
           className
         )}
       >
         <User
-          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110"
+          className="h-4 w-4 shrink-0 text-white transition-transform duration-200 group-hover:scale-110"
           aria-hidden="true"
         />
         <span>Sign In</span>
@@ -85,20 +85,20 @@ export function AccountButton({
         aria-haspopup="menu"
         aria-label={`Customer account menu for ${displayName}`}
         className={cn(
-          'group inline-flex h-9 items-center gap-2 rounded-full border px-2 pr-2.5 font-[var(--font-display)] text-[13.5px] font-semibold text-white transition-all duration-200 cursor-pointer xl:h-9.5 xl:gap-2 xl:px-2.5 xl:pr-3.5 xl:text-[14.5px] 2xl:h-10 2xl:text-[15px]',
+          'group inline-flex h-9 items-center gap-2 rounded-full border px-2 pr-2.5 font-sans text-[13.5px] font-semibold transition-all duration-200 cursor-pointer xl:h-9.5 xl:gap-2 xl:px-2.5 xl:pr-3.5 xl:text-[14.5px] 2xl:h-10 2xl:text-[15px]',
           menuOpen
-            ? 'border-brand-cobalt bg-brand-cobalt/20 shadow-[0_0_22px_-6px_rgba(52,120,255,0.65)]'
-            : 'border-brand-violet-border bg-brand-violet-soft/80 hover:-translate-y-0.5 hover:border-brand-cobalt hover:bg-brand-cobalt/20'
+            ? 'border-[#3984ff]/80 bg-[#2457d6]/22 text-white shadow-[0_0_20px_-6px_rgba(57,132,255,0.45)]'
+            : 'border-[#303744] bg-[#151923]/90 text-[#c5cbd5] hover:-translate-y-0.5 hover:border-[#3984ff]/75 hover:bg-[#192338] hover:text-white'
         )}
       >
-        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#3478ff] to-[#7846e8] font-mono text-xs font-bold text-white shadow-sm">
+        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(110deg,#2457D6,#3478F6)] font-mono text-xs font-extrabold text-white shadow-sm">
           {initials}
         </span>
         <span className="hidden max-w-24 truncate xl:inline">{firstName}</span>
         <ChevronDown
           className={cn(
-            'h-4 w-4 text-ink-muted transition-transform duration-200',
-            menuOpen && 'rotate-180 text-brand-cyan'
+            'h-4 w-4 text-[#929baa] transition-transform duration-200',
+            menuOpen && 'rotate-180 text-white'
           )}
           aria-hidden="true"
         />
@@ -107,10 +107,10 @@ export function AccountButton({
       {menuOpen ? (
         <div
           role="menu"
-          className="absolute right-0 mt-2.5 w-64 overflow-hidden rounded-[var(--radius-card)] border border-brand-violet-border/60 bg-[#091228]/96 shadow-[var(--shadow-dropdown)] backdrop-blur-xl"
+          className="absolute right-0 mt-2.5 w-64 overflow-hidden rounded-[var(--radius-card)] border border-[#303744] bg-[#0e1118]/96 shadow-[var(--shadow-dropdown)] backdrop-blur-xl"
         >
           <div className="border-b border-white/10 px-4 py-3.5">
-            <p className="truncate font-[var(--font-display)] text-sm font-bold text-white">
+            <p className="truncate font-display text-sm font-bold text-white">
               {displayName}
             </p>
             {customer?.email ? (

@@ -168,11 +168,11 @@ export function CartPage() {
             <header className="glass-card relative overflow-hidden rounded-[var(--radius-card-lg)] p-6 sm:p-8">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(52,120,255,0.22),transparent_68%)]"
+                className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(36,38,43,0.45),transparent_68%)]"
               />
               <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <h1 className="text-section-heading font-extrabold text-white">
+                  <h1 className="text-section-heading font-bold text-white">
                     Shopping <span className="text-gradient-sport">Cart</span>
                   </h1>
                   <p className="text-body-copy mt-2 text-ink-secondary">
@@ -242,7 +242,7 @@ export function CartPage() {
                   </span>
                   <h2
                     id="saved-for-later-heading"
-                    className="mt-1.5 font-[var(--font-display)] text-2xl font-bold text-white sm:text-3xl"
+                    className="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl"
                   >
                     Move Saved Hardware Back to Cart
                   </h2>

@@ -1,14 +1,14 @@
-import laptopCarbonPhoto from '@/assets/images/photos/laptop-carbon.webp';
+import laptopCarbonPhoto from '@/assets/images/cutouts/laptop-carbon-cutout.webp';
 import laptopUltrabookPhoto from '@/assets/images/cutouts/laptop-surface-cutout.webp';
 import desktopWorkstationPhoto from '@/assets/images/cutouts/desktop-tower-cutout.webp';
-import desktopChassisPhoto from '@/assets/images/photos/desktop-thinkstation2.webp';
-import monitorProPhoto from '@/assets/images/photos/monitor-setup.webp';
-import gpuWorkstationPhoto from '@/assets/images/photos/gpu-rtx.webp';
+import desktopChassisPhoto from '@/assets/images/cutouts/desktop-tower-cutout.webp';
+import monitorProPhoto from '@/assets/images/cutouts/monitor-display-cutout.webp';
+import gpuWorkstationPhoto from '@/assets/images/cutouts/gpu-rtx-cutout.webp';
 import ramModulePhoto from '@/assets/images/cutouts/ram-ddr4-cutout.webp';
 import ssdNvmePhoto from '@/assets/images/cutouts/ssd-nvme-cutout.webp';
 import keyboardMechPhoto from '@/assets/images/cutouts/keyboard-cutout.webp';
 import mouseMxPhoto from '@/assets/images/cutouts/mouse-mx-cutout.webp';
-import dockTb4Photo from '@/assets/images/photos/dock-tb4.webp';
+import dockTb4Photo from '@/assets/images/cutouts/dock-tb4-cutout.webp';
 import { AVAILABILITY_STATES, PRODUCT_CONDITIONS } from '@/constants/conditions';
 
 /**
@@ -44,7 +44,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['Core i7-10610U', '16GB RAM', '512GB NVMe'],
     images: [laptopCarbonPhoto],
     image: laptopCarbonPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 4,
     status: AVAILABILITY_STATES.AVAILABLE,
     createdAt: '2026-12-20T10:30:00.000Z',
@@ -102,7 +102,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['Core i7-10850H', '32GB RAM', 'Quadro T2000'],
     images: [laptopCarbonPhoto],
     image: laptopCarbonPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 2,
     status: AVAILABILITY_STATES.LOW_STOCK,
     createdAt: '2026-12-22T09:15:00.000Z',
@@ -160,7 +160,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['Core i5-1135G7', '8GB RAM', '256GB SSD'],
     images: [laptopCarbonPhoto],
     image: laptopCarbonPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 5,
     status: AVAILABILITY_STATES.AVAILABLE,
     createdAt: '2026-12-10T08:00:00.000Z',
@@ -276,7 +276,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['Core i5-11500', '16GB DDR4', '512GB NVMe'],
     images: [desktopChassisPhoto],
     image: desktopChassisPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 7,
     status: AVAILABILITY_STATES.AVAILABLE,
     createdAt: '2026-12-19T16:40:00.000Z',
@@ -332,7 +332,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['Core i5-10500', '8GB DDR4', '256GB SSD'],
     images: [desktopChassisPhoto],
     image: desktopChassisPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 4,
     status: AVAILABILITY_STATES.AVAILABLE,
     createdAt: '2026-12-08T09:00:00.000Z',
@@ -361,7 +361,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['27" QHD', 'IPS Panel', 'USB-C Hub'],
     images: [monitorProPhoto],
     image: monitorProPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 3,
     status: AVAILABILITY_STATES.AVAILABLE,
     createdAt: '2026-12-17T10:15:00.000Z',
@@ -388,7 +388,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['27" 4K UHD', 'IPS HDR10', 'USB-C 90W'],
     images: [monitorProPhoto],
     image: monitorProPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 4,
     status: AVAILABILITY_STATES.AVAILABLE,
     createdAt: '2026-12-23T11:30:00.000Z',
@@ -415,7 +415,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['24" FHD', 'IPS Anti-Glare', 'HDMI / DP'],
     images: [monitorProPhoto],
     image: monitorProPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 8,
     status: AVAILABILITY_STATES.AVAILABLE,
     createdAt: '2026-12-14T15:00:00.000Z',
@@ -442,7 +442,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['32" QHD', 'VA 144Hz', 'DisplayPort'],
     images: [monitorProPhoto],
     image: monitorProPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 2,
     status: AVAILABILITY_STATES.LOW_STOCK,
     createdAt: '2026-12-16T10:00:00.000Z',
@@ -471,7 +471,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['8GB GDDR6', 'PCIe 4.0', 'Thermal Tested'],
     images: [gpuWorkstationPhoto],
     image: gpuWorkstationPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 1,
     status: AVAILABILITY_STATES.LOW_STOCK,
     createdAt: '2026-12-24T09:00:00.000Z',
@@ -498,7 +498,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['16GB ECC', 'Single-Slot', '4× DisplayPort'],
     images: [gpuWorkstationPhoto],
     image: gpuWorkstationPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 2,
     status: AVAILABILITY_STATES.LOW_STOCK,
     createdAt: '2026-12-22T17:45:00.000Z',
@@ -525,7 +525,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['12GB GDDR6', 'PCIe 4.0', '1440p Ready'],
     images: [gpuWorkstationPhoto],
     image: gpuWorkstationPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 3,
     status: AVAILABILITY_STATES.AVAILABLE,
     createdAt: '2026-12-15T12:30:00.000Z',
@@ -552,7 +552,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['8GB GDDR6', '132W TDP', 'Dual Fan'],
     images: [gpuWorkstationPhoto],
     image: gpuWorkstationPhoto,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 0,
     status: AVAILABILITY_STATES.RESERVED,
     createdAt: '2026-12-09T10:20:00.000Z',
@@ -824,7 +824,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['Thunderbolt 4', '4K Display Out', 'USB-C PD'],
     images: [dockTb4Photo],
     image: dockTb4Photo,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 1,
     status: AVAILABILITY_STATES.LOW_STOCK,
     createdAt: '2026-12-25T07:20:00.000Z',
@@ -850,7 +850,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['DP 1.4', '4K / 144Hz', '2m Shielded'],
     images: [dockTb4Photo],
     image: dockTb4Photo,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 14,
     status: AVAILABILITY_STATES.AVAILABLE,
     createdAt: '2026-12-11T10:00:00.000Z',
@@ -876,7 +876,7 @@ export const MOCK_CATALOGUE_PRODUCTS = [
     specs: ['Dual Monitor', 'Gigabit LAN', '65W Power'],
     images: [dockTb4Photo],
     image: dockTb4Photo,
-    imageFit: 'cover',
+    imageFit: 'contain',
     stock: 3,
     status: AVAILABILITY_STATES.AVAILABLE,
     createdAt: '2026-12-19T09:40:00.000Z',

@@ -27,7 +27,7 @@ export function ProductDescriptionSection({
         </div>
         <h2
           id="product-description-heading"
-          className="mt-1.5 font-[var(--font-display)] text-2xl font-bold text-white sm:text-3xl"
+          className="mt-1.5 font-display text-2xl font-bold text-[#e8ecf4] sm:text-3xl"
         >
           About {productName || 'This Hardware'}
         </h2>
@@ -54,7 +54,7 @@ export function ProductDescriptionSection({
                 {highlights.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-start gap-3 text-[16px] leading-relaxed text-slate-200"
+                    className="flex items-start gap-3 text-[16px] leading-relaxed text-[#b8c0cc]"
                   >
                     <CheckCircle2
                       className="mt-1 h-5 w-5 shrink-0 text-brand-cyan"
