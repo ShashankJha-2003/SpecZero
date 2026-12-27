@@ -28,8 +28,8 @@ export function HeroSection() {
         }}
       />
 
-      <div className="container-ironspec relative py-14 sm:py-20 lg:py-24 xl:py-28">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-8 xl:gap-10">
+      <div className="container-ironspec relative py-10 sm:py-12 lg:py-11 xl:py-12 2xl:py-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6 xl:gap-8">
           {/* Left Editorial Column with Subtle Scroll Depth */}
           <div className="relative z-10 lg:col-span-5">
             <AppleParallax shiftY={22}>
@@ -37,29 +37,29 @@ export function HeroSection() {
                 id="hero-heading"
                 className="text-hero-display font-bold uppercase text-white"
               >
-                <span className="block overflow-hidden pb-1.5">
+                <span className="block overflow-hidden pb-1">
                   <span className="hero-line-1">POWER YOUR WORLD.</span>
                 </span>
-                <span className="block overflow-hidden pb-2">
+                <span className="block overflow-hidden pb-1.5">
                   <span className="hero-line-2 text-gradient-sport">SPEND SMARTER.</span>
                 </span>
               </h1>
 
-              <p className="hero-step-3 text-body-lead mt-6 max-w-[36rem] font-normal text-ink-secondary">
+              <p className="hero-step-3 text-body-lead mt-4 max-w-[33rem] font-normal text-ink-secondary">
                 Pre-owned laptops, desktops, monitors, and PC components — tested in-house,
                 graded honestly, and priced for everyday work, study, and builds.
               </p>
 
               {/* Primary & Secondary CTAs */}
-              <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap">
                 <div className="hero-step-4 w-full sm:w-auto">
                   <Button
                     variant="primary"
-                    size="lg"
+                    size="md"
                     magnetic
-                    rightIcon={<ArrowRight className="h-5 w-5" />}
+                    rightIcon={<ArrowRight className="h-4.5 w-4.5" />}
                     onClick={() => navigate(ROUTES.PRODUCTS)}
-                    className="w-full px-8 text-[17px] sm:w-auto"
+                    className="h-12 w-full whitespace-nowrap px-6 text-[15px] sm:w-auto xl:px-7 xl:text-[15.5px]"
                   >
                     Explore Products
                   </Button>
@@ -67,11 +67,11 @@ export function HeroSection() {
                 <div className="hero-step-5 w-full sm:w-auto">
                   <Button
                     variant="outline"
-                    size="lg"
+                    size="md"
                     magnetic
-                    leftIcon={<Layers className="h-5 w-5" />}
+                    leftIcon={<Layers className="h-4.5 w-4.5" />}
                     onClick={() => navigate(ROUTES.CATEGORIES)}
-                    className="w-full px-7 text-[17px] sm:w-auto"
+                    className="h-12 w-full whitespace-nowrap px-5.5 text-[15px] sm:w-auto xl:px-6 xl:text-[15.5px]"
                   >
                     Browse Categories
                   </Button>
@@ -79,24 +79,24 @@ export function HeroSection() {
               </div>
 
               {/* Clean Inline Condition Grades Strip */}
-              <div className="hero-step-6 mt-10 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
-                <span className="text-sm font-medium text-ink-secondary">
+              <div className="hero-step-6 mt-7 flex flex-wrap items-center gap-2 border-t border-white/10 pt-5">
+                <span className="text-xs font-medium text-ink-secondary sm:text-[13px]">
                   Every unit is graded:
                 </span>
-                <ConditionBadge condition={PRODUCT_CONDITIONS.EXCELLENT} size="md" showGradeCode />
-                <ConditionBadge condition={PRODUCT_CONDITIONS.GOOD} size="md" showGradeCode />
-                <ConditionBadge condition={PRODUCT_CONDITIONS.FAIR} size="md" showGradeCode />
+                <ConditionBadge condition={PRODUCT_CONDITIONS.EXCELLENT} size="sm" showGradeCode />
+                <ConditionBadge condition={PRODUCT_CONDITIONS.GOOD} size="sm" showGradeCode />
+                <ConditionBadge condition={PRODUCT_CONDITIONS.FAIR} size="sm" showGradeCode />
               </div>
             </AppleParallax>
           </div>
 
           {/* Right Unboxed Apple-Style Floating Hardware Composition (Zero Square Boxes) */}
           <div className="relative flex flex-col items-center lg:col-span-7">
-            <div className="relative flex min-h-[410px] w-full items-center justify-center py-12 sm:min-h-[520px] sm:py-14 lg:min-h-[600px] xl:min-h-[640px]">
+            <div className="relative flex min-h-[340px] w-full items-center justify-center py-6 sm:min-h-[400px] sm:py-8 lg:min-h-[420px] xl:min-h-[455px] 2xl:min-h-[510px]">
               {/* Soft Studio Floor Glow Reflection */}
               <div
                 aria-hidden="true"
-                className="apple-spotlight-bloom pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-3xl sm:h-[440px]"
+                className="apple-spotlight-bloom pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-3xl sm:h-[340px]"
                 style={{
                   background:
                     'radial-gradient(ellipse at center, rgba(39,215,255,0.22) 0%, rgba(52,120,255,0.18) 38%, rgba(120,70,232,0.16) 65%, transparent 80%)',
@@ -108,7 +108,7 @@ export function HeroSection() {
                 shiftY={-64}
                 shiftX={24}
                 rotateDeg={-6}
-                className="absolute right-[-1%] top-[-1%] z-20 w-[35%] max-w-[235px] sm:right-[-1%] sm:top-[-1%] lg:right-[-2%] lg:top-[-1%] lg:w-[32%] lg:max-w-[255px] xl:max-w-[275px]"
+                className="absolute right-[0%] top-[0%] z-20 w-[33%] max-w-[185px] sm:right-[1%] sm:top-[0%] lg:right-[0%] lg:top-[1%] lg:w-[29%] lg:max-w-[205px] xl:max-w-[225px] 2xl:max-w-[240px]"
               >
                 <Link
                   to={`${ROUTES.PRODUCTS}?category=ram-storage&subcategory=ram`}
@@ -132,11 +132,11 @@ export function HeroSection() {
                 </Link>
               </AppleParallax>
 
-              {/* Centerpiece Open Hero Laptop — Massive Unboxed Floating Cutout with Visible Screen */}
+              {/* Centerpiece Open Hero Laptop — Balanced Unboxed Floating Cutout with Visible Screen */}
               <AppleParallax
                 shiftY={-28}
                 scaleRange={0.07}
-                className="relative z-10 w-[80%] max-w-[555px] sm:w-[74%] lg:w-[71%] lg:-translate-x-3 lg:max-w-[580px] xl:w-[73%] xl:max-w-[615px]"
+                className="relative z-10 w-[78%] max-w-[430px] sm:w-[70%] lg:w-[68%] lg:-translate-x-2 lg:max-w-[465px] xl:w-[69%] xl:max-w-[500px] 2xl:max-w-[535px]"
               >
                 <Link
                   to={`${ROUTES.PRODUCTS}?category=laptops`}
@@ -167,7 +167,7 @@ export function HeroSection() {
                 shiftY={36}
                 shiftX={-24}
                 rotateDeg={5}
-                className="absolute bottom-[0%] left-[-2%] z-20 w-[38%] max-w-[245px] sm:bottom-[0%] sm:left-[-1%] lg:bottom-[0%] lg:left-[-2%] lg:w-[34%] lg:max-w-[265px] xl:max-w-[285px]"
+                className="absolute bottom-[1%] left-[0%] z-20 w-[35%] max-w-[195px] sm:bottom-[1%] sm:left-[1%] lg:bottom-[2%] lg:left-[0%] lg:w-[31%] lg:max-w-[215px] xl:max-w-[235px] 2xl:max-w-[250px]"
               >
                 <Link
                   to={`${ROUTES.PRODUCTS}?category=ram-storage&subcategory=ssd`}
@@ -196,7 +196,7 @@ export function HeroSection() {
                 shiftY={42}
                 shiftX={24}
                 rotateDeg={-6}
-                className="absolute bottom-[2%] right-[-1%] z-20 hidden w-[20%] max-w-[138px] sm:block lg:bottom-[2%] lg:right-[-3%] lg:w-[18.5%] lg:max-w-[150px] xl:max-w-[162px]"
+                className="absolute bottom-[2%] right-[1%] z-20 hidden w-[18%] max-w-[112px] sm:block lg:bottom-[3%] lg:right-[0%] lg:w-[16.5%] lg:max-w-[122px] xl:max-w-[132px] 2xl:max-w-[142px]"
               >
                 <Link
                   to={`${ROUTES.PRODUCTS}?category=keyboards-mouse`}
@@ -224,12 +224,12 @@ export function HeroSection() {
             {/* Clean Unboxed Link Caption Below the Floating Stage */}
             <Link
               to={`${ROUTES.PRODUCTS}?category=laptops`}
-              className="hero-step-6 group mt-2 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center"
+              className="hero-step-6 group mt-1 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center"
             >
-              <span className="font-[var(--font-display)] text-base font-bold text-white transition-colors group-hover:text-brand-cyan sm:text-lg">
+              <span className="font-[var(--font-display)] text-sm font-bold text-white transition-colors group-hover:text-brand-cyan sm:text-base">
                 Business &amp; Workstation Laptops
               </span>
-              <span className="font-mono text-sm font-bold text-brand-cyan tabular-nums">
+              <span className="font-mono text-xs font-bold text-brand-cyan tabular-nums sm:text-sm">
                 From ₹16,500
               </span>
               <ArrowUpRight

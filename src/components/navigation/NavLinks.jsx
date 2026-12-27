@@ -122,7 +122,7 @@ export function NavLinks({
       onMouseLeave={() => setHoveredIndex(null)}
       onBlur={handleNavBlur}
       className={cn(
-        'nav-bubble-dock relative flex items-center gap-0.5 rounded-full border border-white/[0.1] bg-[#0a132c]/72 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_30px_-14px_rgba(3,6,18,0.85)] backdrop-blur-xl xl:gap-1',
+        'nav-bubble-dock relative flex items-center gap-0.5 rounded-full border border-white/[0.1] bg-[#0a132c]/72 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_30px_-14px_rgba(3,6,18,0.85)] backdrop-blur-xl xl:gap-0.5',
         className
       )}
     >
@@ -163,7 +163,7 @@ export function NavLinks({
       >
         {/* Trailing surface-tension droplet */}
         <span
-          className="nav-bubble-trail absolute bottom-1.5 left-0 top-1.5 rounded-full"
+          className="nav-bubble-trail absolute bottom-1 left-0 top-1 rounded-full"
           style={{
             transform: bubbleTransform,
             width: `${bubble.width}px`,
@@ -171,7 +171,7 @@ export function NavLinks({
         />
         {/* Mid liquid bridge droplet */}
         <span
-          className="nav-bubble-mid absolute bottom-1.5 left-0 top-1.5 rounded-full"
+          className="nav-bubble-mid absolute bottom-1 left-0 top-1 rounded-full"
           style={{
             transform: bubbleTransform,
             width: `${bubble.width}px`,
@@ -179,7 +179,7 @@ export function NavLinks({
         />
         {/* Leading elastic blue bubble */}
         <span
-          className="nav-bubble-lead absolute bottom-1.5 left-0 top-1.5 rounded-full"
+          className="nav-bubble-lead absolute bottom-1 left-0 top-1 rounded-full"
           style={{
             transform: bubbleTransform,
             width: `${bubble.width}px`,
@@ -190,7 +190,7 @@ export function NavLinks({
       {/* Crisp Specular Liquid-Glass Shell on Top of Gooey Core */}
       <span
         aria-hidden="true"
-        className="nav-bubble-glass pointer-events-none absolute bottom-1.5 left-0 top-1.5 z-[5] rounded-full"
+        className="nav-bubble-glass pointer-events-none absolute bottom-1 left-0 top-1 z-[5] rounded-full"
         style={{
           transform: bubbleTransform,
           width: `${bubble.width}px`,
@@ -215,7 +215,7 @@ export function NavLinks({
             onFocus={() => setHoveredIndex(index)}
             data-active={active ? 'true' : 'false'}
             className={cn(
-              'nav-kinetic-link relative z-10 inline-flex items-center justify-center rounded-full px-2 py-2 font-[var(--font-display)] text-[14px] tracking-[0.015em] whitespace-nowrap transition-all duration-200 xl:px-3.5 xl:py-2.5 xl:text-[15.5px] 2xl:px-5 2xl:text-[17px]',
+              'nav-kinetic-link relative z-10 inline-flex items-center justify-center rounded-full px-2.5 py-1.5 font-[var(--font-display)] text-[13.5px] tracking-[0.015em] whitespace-nowrap transition-all duration-200 xl:px-3 xl:py-2 xl:text-[14.5px] 2xl:px-3.5 2xl:text-[15px]',
               isBubbleTarget
                 ? 'font-semibold text-white [text-shadow:0_1px_12px_rgba(39,215,255,0.55)]'
                 : active && isHoveringOther

@@ -91,7 +91,7 @@ export function Navbar({
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-cobalt/75 to-brand-violet-electric/75"
       />
 
-      <div className="container-ironspec flex h-[70px] items-center justify-between gap-2 sm:h-[76px] lg:h-[84px] lg:gap-3 xl:h-[88px] xl:gap-4">
+      <div className="container-ironspec flex h-[64px] items-center justify-between gap-2 sm:h-[68px] lg:h-[72px] lg:gap-2.5 xl:h-[74px] xl:gap-3">
         {/* Left: SpecZero Video Logo with 4.6-Second Futuristic Holographic Animation */}
         <div className="flex shrink-0 items-center">
           <Logo size="md" theme="dark" animate />
@@ -102,8 +102,8 @@ export function Navbar({
           <NavLinks />
         </div>
 
-        {/* Right: Enlarged Search Bar, Orders, Wishlist, Cart & Larger Sign In */}
-        <div className="hidden shrink-0 items-center justify-end gap-1.5 lg:flex xl:gap-2 2xl:gap-2.5">
+        {/* Right: Balanced Search Bar, Orders, Wishlist, Cart & Sign In */}
+        <div className="hidden shrink-0 items-center justify-end gap-1.5 lg:flex xl:gap-2">
           <button
             type="button"
             onClick={() => setSearchOpen((prev) => !prev)}
@@ -111,18 +111,18 @@ export function Navbar({
             aria-controls="desktop-search-bar"
             aria-label={searchOpen ? 'Close Search hardware' : 'Search hardware'}
             className={cn(
-              'group inline-flex h-10 w-24 items-center justify-between gap-1.5 rounded-full border px-2.5 font-[var(--font-display)] text-[13.5px] font-medium transition-all duration-200 cursor-pointer xl:h-11.5 xl:w-44 xl:gap-2 xl:px-4 xl:text-[15px] 2xl:h-12 2xl:w-60 2xl:px-4.5 2xl:text-[16px]',
+              'group inline-flex h-9 w-24 items-center justify-between gap-1.5 rounded-full border px-2.5 font-[var(--font-display)] text-[13px] font-medium transition-all duration-200 cursor-pointer xl:h-9.5 xl:w-36 xl:gap-2 xl:px-3 xl:text-[13.5px] 2xl:h-10 2xl:w-48 2xl:px-3.5 2xl:text-[14px]',
               searchOpen
                 ? 'border-brand-cyan/75 bg-brand-cobalt/22 text-white shadow-[0_0_24px_-4px_rgba(52,120,255,0.75)]'
                 : 'border-white/18 bg-white/[0.06] text-ink-secondary hover:-translate-y-0.5 hover:border-brand-cobalt/80 hover:bg-white/[0.095] hover:text-white hover:shadow-[0_8px_22px_-8px_rgba(52,120,255,0.5)]'
             )}
           >
-            <span className="flex min-w-0 items-center gap-2">
+            <span className="flex min-w-0 items-center gap-1.5">
               {searchOpen ? (
-                <X className="h-4.5 w-4.5 shrink-0 text-brand-cyan 2xl:h-5 2xl:w-5" aria-hidden="true" />
+                <X className="h-4 w-4 shrink-0 text-brand-cyan" aria-hidden="true" />
               ) : (
                 <Search
-                  className="h-4.5 w-4.5 shrink-0 text-brand-cobalt-light transition-transform duration-200 group-hover:scale-110 group-hover:text-brand-cyan 2xl:h-5 2xl:w-5"
+                  className="h-4 w-4 shrink-0 text-brand-cobalt-light transition-transform duration-200 group-hover:scale-110 group-hover:text-brand-cyan"
                   aria-hidden="true"
                 />
               )}
@@ -131,7 +131,7 @@ export function Navbar({
             </span>
             <kbd
               aria-hidden="true"
-              className="hidden shrink-0 rounded-full border border-white/15 bg-white/[0.06] px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-muted 2xl:inline-block"
+              className="hidden shrink-0 rounded-full border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink-muted 2xl:inline-block"
             >
               /
             </kbd>
@@ -143,7 +143,7 @@ export function Navbar({
             title="My Orders"
             data-active={isOrdersActive ? 'true' : 'false'}
             className={cn(
-              'nav-kinetic-link group relative inline-flex h-10 items-center gap-2 rounded-full border px-2.5 font-[var(--font-display)] text-[15px] tracking-[0.01em] text-white transition-all duration-200 xl:h-10.5 xl:px-3 2xl:h-11 2xl:px-3.5 2xl:text-[17px]',
+              'nav-kinetic-link group relative inline-flex h-9 items-center gap-1.5 rounded-full border px-2.5 font-[var(--font-display)] text-[13.5px] tracking-[0.01em] text-white transition-all duration-200 xl:h-9.5 xl:px-2.5 2xl:h-10 2xl:px-3 2xl:text-[14.5px]',
               isOrdersActive
                 ? 'border-brand-cobalt bg-brand-cobalt/20 font-semibold shadow-[0_0_20px_-6px_rgba(52,120,255,0.65)]'
                 : 'border-white/16 bg-white/[0.05] font-medium hover:-translate-y-0.5 hover:border-brand-cobalt hover:bg-brand-cobalt/15 hover:shadow-[0_6px_18px_-6px_rgba(52,120,255,0.45)]'
@@ -151,7 +151,7 @@ export function Navbar({
           >
             <Package
               className={cn(
-                'h-4.5 w-4.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110',
+                'h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110',
                 isOrdersActive
                   ? 'text-brand-cyan'
                   : 'text-brand-cobalt-light group-hover:text-brand-cyan'

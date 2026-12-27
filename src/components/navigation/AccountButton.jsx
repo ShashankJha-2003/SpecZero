@@ -52,13 +52,13 @@ export function AccountButton({
       <Link
         to={ROUTES.LOGIN}
         className={cn(
-          'group inline-flex h-10 items-center gap-1.5 rounded-full border border-sky-300/45 bg-gradient-to-r from-[#2563eb] via-[#3478ff] to-[#6842e8] px-3.5 font-[var(--font-display)] text-[14px] font-semibold text-white whitespace-nowrap shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_0_26px_-4px_rgba(52,120,255,0.78)] transition-all duration-200 xl:h-11.5 xl:gap-2.5 xl:px-5.5 xl:text-[16px] 2xl:h-12 2xl:px-7 2xl:text-[17px]',
+          'group inline-flex h-9 items-center gap-1.5 rounded-full border border-sky-300/45 bg-gradient-to-r from-[#2563eb] via-[#3478ff] to-[#6842e8] px-3.5 font-[var(--font-display)] text-[13.5px] font-semibold text-white whitespace-nowrap shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_0_26px_-4px_rgba(52,120,255,0.78)] transition-all duration-200 xl:h-9.5 xl:gap-2 xl:px-4.5 xl:text-[14.5px] 2xl:h-10 2xl:px-5 2xl:text-[15px]',
           'hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_0_34px_-2px_rgba(52,120,255,0.92)]',
           className
         )}
       >
         <User
-          className="h-4.5 w-4.5 shrink-0 transition-transform duration-200 group-hover:scale-110 2xl:h-5 2xl:w-5"
+          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110"
           aria-hidden="true"
         />
         <span>Sign In</span>
@@ -85,13 +85,13 @@ export function AccountButton({
         aria-haspopup="menu"
         aria-label={`Customer account menu for ${displayName}`}
         className={cn(
-          'group inline-flex h-10.5 items-center gap-2 rounded-full border px-2.5 pr-3 font-[var(--font-display)] text-[14.5px] font-semibold text-white transition-all duration-200 cursor-pointer xl:h-11.5 xl:gap-2.5 xl:px-3 xl:pr-4 xl:text-[15.5px] 2xl:h-12 2xl:text-[16px]',
+          'group inline-flex h-9 items-center gap-2 rounded-full border px-2 pr-2.5 font-[var(--font-display)] text-[13.5px] font-semibold text-white transition-all duration-200 cursor-pointer xl:h-9.5 xl:gap-2 xl:px-2.5 xl:pr-3.5 xl:text-[14.5px] 2xl:h-10 2xl:text-[15px]',
           menuOpen
             ? 'border-brand-cobalt bg-brand-cobalt/20 shadow-[0_0_22px_-6px_rgba(52,120,255,0.65)]'
             : 'border-brand-violet-border bg-brand-violet-soft/80 hover:-translate-y-0.5 hover:border-brand-cobalt hover:bg-brand-cobalt/20'
         )}
       >
-        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#3478ff] to-[#7846e8] font-mono text-xs font-bold text-white shadow-sm">
+        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#3478ff] to-[#7846e8] font-mono text-xs font-bold text-white shadow-sm">
           {initials}
         </span>
         <span className="hidden max-w-24 truncate xl:inline">{firstName}</span>

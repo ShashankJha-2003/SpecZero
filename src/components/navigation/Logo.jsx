@@ -7,15 +7,15 @@ import { ROUTES } from '@/constants/routes';
 import { cn } from '@/utils/cn';
 
 const BADGE_SIZES = {
-  sm: 'h-8.5 w-8.5 sm:h-9.5 sm:w-9.5',
-  md: 'h-9 w-9 sm:h-10.5 sm:w-10.5 xl:h-11.5 xl:w-11.5 2xl:h-13 2xl:w-13',
-  lg: 'h-16 w-16 sm:h-20 sm:w-20',
+  sm: 'h-8 w-8 sm:h-8.5 sm:w-8.5',
+  md: 'h-8.5 w-8.5 sm:h-9 sm:w-9 xl:h-9.5 xl:w-9.5 2xl:h-10.5 2xl:w-10.5',
+  lg: 'h-14 w-14 sm:h-16 sm:w-16',
 };
 
 const WORDMARK_SIZES = {
-  sm: 'text-[17px] sm:text-[18px]',
-  md: 'text-[17.5px] sm:text-[19px] xl:text-[20.5px] 2xl:text-[23px]',
-  lg: 'text-[28px] sm:text-[34px]',
+  sm: 'text-[16px] sm:text-[17px]',
+  md: 'text-[16.5px] sm:text-[18px] xl:text-[18.5px] 2xl:text-[20px]',
+  lg: 'text-[26px] sm:text-[30px]',
 };
 
 export function Logo({
