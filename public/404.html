@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SpecZero — Redirecting...</title>
+    <script>
+      // GitHub Pages SPA fallback: preserves the requested route, query string,
+      // and hash fragment, then redirects to the configured app base where
+      // index.html restores the URL before React Router boots.
+      (function () {
+        var l = window.location;
+        var pathSegmentsToKeep = l.hostname.endsWith('github.io') ? 1 : 0;
+        var segments = l.pathname.split('/');
+        var basePath =
+          pathSegmentsToKeep > 0
+            ? segments.slice(0, 1 + pathSegmentsToKeep).join('/')
+            : '';
+        var routePath = l.pathname
+          .slice(basePath.length)
+          .replace(/^\//, '')
+          .replace(/&/g, '~and~');
+        var query = l.search
+          ? '&' + l.search.slice(1).replace(/&/g, '~and~')
+          : '';
+        l.replace(
+          l.protocol +
+            '//' +
+            l.hostname +
+            (l.port ? ':' + l.port : '') +
+            basePath +
+            '/?/' +
+            routePath +
+            query +
+            l.hash
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

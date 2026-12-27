@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" fill="none">
+  <defs>
+    <linearGradient id="stageBg" x1="0" y1="0" x2="760" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F9FF" />
+      <stop offset="55%" stop-color="#EBF2FC" />
+      <stop offset="100%" stop-color="#DFEAFA" />
+    </linearGradient>
+    <radialGradient id="studioGlow" cx="52%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.16" />
+      <stop offset="65%" stop-color="#1D4ED8" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="screenGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A2C4E" />
+      <stop offset="48%" stop-color="#0E172A" />
+      <stop offset="100%" stop-color="#09101E" />
+    </linearGradient>
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18" />
+      <stop offset="45%" stop-color="#60A5FA" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="metalChassis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2B3A52" />
+      <stop offset="50%" stop-color="#182336" />
+      <stop offset="100%" stop-color="#0E1524" />
+    </linearGradient>
+    <linearGradient id="standSilver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="goldPins" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CA8A04" />
+      <stop offset="50%" stop-color="#FACC15" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+  </defs>
+
+  <!-- Studio Backdrop & Subtle Technical Blueprint Ring -->
+  <rect width="760" height="560" rx="14" fill="url(#stageBg)" />
+  <rect width="760" height="560" rx="14" fill="url(#studioGlow)" />
+  <circle cx="380" cy="276" r="228" stroke="#1D4ED8" stroke-opacity="0.09" stroke-width="1.5" stroke-dasharray="6 8" />
+  <circle cx="380" cy="276" r="176" stroke="#111C30" stroke-opacity="0.06" stroke-width="1" />
+
+  <!-- Studio Pedestal Surface -->
+  <ellipse cx="382" cy="462" rx="318" ry="30" fill="#111C30" fill-opacity="0.1" />
+  <ellipse cx="382" cy="456" rx="284" ry="20" fill="#1D4ED8" fill-opacity="0.06" />
+
+  <!-- =========================================================
+       1. DESKTOP PC WORKSTATION TOWER (Back Right)
+     ========================================================= -->
+  <g transform="translate(524, 118)">
+    <!-- Shadow -->
+    <ellipse cx="76" cy="316" rx="74" ry="12" fill="#0A1222" fill-opacity="0.18" />
+    <!-- Side Chassis -->
+    <path d="M0 16L28 0H148V298L120 314H0V16Z" fill="url(#metalChassis)" stroke="#334155" stroke-width="1.5" />
+    <!-- Machined Front Panel -->
+    <rect x="28" y="0" width="120" height="298" rx="4" fill="#111C30" stroke="#334B72" stroke-width="1.5" />
+    <!-- Subtle Cobalt Precision Strip -->
+    <rect x="40" y="18" width="96" height="3.5" rx="1.75" fill="#1D4ED8" />
+    <circle cx="129" cy="36" r="4.5" fill="#0F172A" stroke="#60A5FA" stroke-width="1.5" />
+    <circle cx="129" cy="36" r="1.5" fill="#60A5FA" />
+    <!-- Anodized Intake Mesh Louvers -->
+    <g fill="#09101D" stroke="#1E2E4A" stroke-width="1">
+      <rect x="40" y="54" width="96" height="10" rx="2" />
+      <rect x="40" y="70" width="96" height="10" rx="2" />
+      <rect x="40" y="86" width="96" height="10" rx="2" />
+      <rect x="40" y="102" width="96" height="10" rx="2" />
+      <rect x="40" y="118" width="96" height="10" rx="2" />
+      <rect x="40" y="134" width="96" height="10" rx="2" />
+      <rect x="40" y="150" width="96" height="10" rx="2" />
+      <rect x="40" y="166" width="96" height="10" rx="2" />
+      <rect x="40" y="182" width="96" height="10" rx="2" />
+    </g>
+    <!-- Front I/O Ports (USB-A, USB-C, Audio) -->
+    <rect x="40" y="214" width="96" height="58" rx="4" fill="#0B1324" stroke="#243756" />
+    <rect x="52" y="228" width="18" height="7" rx="1.5" fill="#2563EB" />
+    <rect x="76" y="228" width="18" height="7" rx="1.5" fill="#2563EB" />
+    <rect x="102" y="229" width="20" height="5" rx="2.5" fill="#94A3B8" />
+    <circle cx="58" cy="252" r="4" fill="#334155" stroke="#64748B" />
+    <circle cx="74" cy="252" r="4" fill="#334155" stroke="#64748B" />
+    <rect x="92" y="249" width="30" height="6" rx="2" fill="#1E293B" />
+  </g>
+
+  <!-- =========================================================
+       2. 27" SLIM-BEZEL PRO MONITOR (Center-Back)
+     ========================================================= -->
+  <g transform="translate(152, 60)">
+    <!-- Brushed Aluminum Ergonomic Stand -->
+    <rect x="166" y="256" width="44" height="86" rx="2" fill="url(#standSilver)" />
+    <rect x="176" y="274" width="24" height="34" rx="12" fill="#1E293B" />
+    <path d="M106 340H270L286 356H90L106 340Z" fill="#334155" stroke="#64748B" stroke-width="1.5" />
+    <rect x="90" y="354" width="196" height="4" rx="2" fill="#0F172A" />
+    <!-- Ultra-Slim Matte Display Chassis -->
+    <rect x="0" y="0" width="376" height="262" rx="10" fill="#0F172A" stroke="#334B72" stroke-width="2" />
+    <!-- Anti-Glare Glass Panel (Pure Minimal Metallic Reflection — NO Dashboard) -->
+    <rect x="9" y="9" width="358" height="236" rx="4" fill="url(#screenGlass)" />
+    <path d="M9 9H248L130 245H9V9Z" fill="url(#glassSheen)" />
+    <!-- Subtle Abstract Ambient Light Curve on Glass -->
+    <path d="M9 194C112 152 214 218 367 124V245H9V194Z" fill="#1D4ED8" fill-opacity="0.14" />
+    <path d="M9 218C130 184 236 226 367 166V245H9V218Z" fill="#3B82F6" fill-opacity="0.09" />
+    <!-- Bottom Chin & Subtle Power Indicator -->
+    <rect x="174" y="251" width="28" height="3" rx="1.5" fill="#3B82F6" />
+  </g>
+
+  <!-- =========================================================
+       3. MATTE-BLACK ENTERPRISE LAPTOP (Foreground Left)
+     ========================================================= -->
+  <g transform="translate(46, 224)">
+    <ellipse cx="164" cy="214" rx="156" ry="15" fill="#0A1222" fill-opacity="0.18" />
+    <!-- Display Lid -->
+    <rect x="26" y="0" width="272" height="168" rx="8" fill="#0D1526" stroke="#3B5580" stroke-width="2" />
+    <rect x="35" y="10" width="254" height="146" rx="3" fill="url(#screenGlass)" />
+    <path d="M35 10H194L118 156H35V10Z" fill="url(#glassSheen)" />
+    <path d="M35 128C116 100 198 134 289 88V156H35V128Z" fill="#2563EB" fill-opacity="0.15" />
+    <!-- Webcam Bezel Dot -->
+    <circle cx="162" cy="5.5" r="1.8" fill="#475569" />
+    <!-- Metallic Hinge -->
+    <rect x="52" y="166" width="220" height="7" rx="2" fill="#1E293B" />
+    <!-- Precision Tapered Keyboard Base -->
+    <path d="M26 171H298L326 212C328 215 325 220 320 220H4C-1 220 -4 215 -2 212L26 171Z" fill="url(#metalChassis)" stroke="#334B72" stroke-width="1.5" />
+    <!-- Sculpted Keyboard Well -->
+    <path d="M40 177H284L296 198H28L40 177Z" fill="#0B1220" />
+    <g stroke="#293954" stroke-width="1.4" stroke-linecap="round">
+      <path d="M45 182H279" />
+      <path d="M41 187H283" />
+      <path d="M37 192H287" />
+      <path d="M34 196H290" />
+    </g>
+    <!-- TrackPoint & Glass Trackpad -->
+    <circle cx="162" cy="187" r="2.6" fill="#2563EB" />
+    <rect x="122" y="201" width="80" height="13" rx="2.5" fill="#111C30" stroke="#334155" stroke-width="1.2" />
+    <path d="M0 215H324V220C324 222.5 322 224 319 224H5C2 224 0 222.5 0 220V215Z" fill="#0A111F" />
+  </g>
+
+  <!-- =========================================================
+       4. DUAL-FAN WORKSTATION GRAPHICS CARD / GPU (Foreground Right)
+     ========================================================= -->
+  <g transform="translate(384, 306)">
+    <ellipse cx="164" cy="144" rx="158" ry="14" fill="#0A1222" fill-opacity="0.2" />
+    <!-- Stainless PCIe I/O Bracket -->
+    <path d="M0 10H14V138H0V10Z" fill="#94A3B8" stroke="#64748B" stroke-width="1.5" />
+    <rect x="-10" y="10" width="12" height="7" rx="1.5" fill="#94A3B8" />
+    <!-- Angled Machined GPU Shroud -->
+    <path d="M14 18H304L322 36V116L304 132H14V18Z" fill="url(#metalChassis)" stroke="#3B5580" stroke-width="2" />
+    <!-- Brushed Top Accent & Copper Heatpipe Hint -->
+    <rect x="28" y="28" width="268" height="7" rx="2" fill="#0E172A" />
+    <rect x="28" y="30" width="92" height="3" rx="1.5" fill="#2563EB" />
+    <rect x="242" y="11" width="38" height="7" rx="1.5" fill="#1E293B" stroke="#475569" />
+    <!-- Left Turbine Fan -->
+    <circle cx="102" cy="78" r="42" fill="#09101E" stroke="#334B72" stroke-width="2.5" />
+    <circle cx="102" cy="78" r="34" stroke="#1E2E4A" stroke-width="5" stroke-dasharray="10 6" />
+    <circle cx="102" cy="78" r="13" fill="#182742" stroke="#64748B" stroke-width="1.5" />
+    <circle cx="102" cy="78" r="4.5" fill="#2563EB" />
+    <!-- Right Turbine Fan -->
+    <circle cx="212" cy="78" r="42" fill="#09101E" stroke="#334B72" stroke-width="2.5" />
+    <circle cx="212" cy="78" r="34" stroke="#1E2E4A" stroke-width="5" stroke-dasharray="10 6" />
+    <circle cx="212" cy="78" r="13" fill="#182742" stroke="#64748B" stroke-width="1.5" />
+    <circle cx="212" cy="78" r="4.5" fill="#2563EB" />
+    <!-- Exposed Aluminum Heatsink Fin Array -->
+    <rect x="272" y="42" width="34" height="72" rx="2" fill="#334155" />
+    <path d="M278 42V114M284 42V114M290 42V114M296 42V114M302 42V114" stroke="#94A3B8" stroke-width="1.5" />
+    <!-- PCIe x16 Gold Connector Edge -->
+    <rect x="38" y="132" width="128" height="12" rx="1.5" fill="#14532D" />
+    <rect x="44" y="137" width="116" height="7" fill="url(#goldPins)" />
+    <rect x="86" y="137" width="5" height="7" fill="#E6EEF9" />
+  </g>
+
+  <!-- =========================================================
+       5. COMPUTER COMPONENTS: DDR5 RAM & M.2 NVMe SSD (Front Center)
+     ========================================================= -->
+  <g transform="translate(154, 466)">
+    <!-- DDR5 Heatsink Memory Module -->
+    <rect x="0" y="0" width="210" height="34" rx="4" fill="#111C30" stroke="#334B72" stroke-width="1.5" />
+    <rect x="12" y="8" width="186" height="5" rx="1.5" fill="#1E2E4A" />
+    <rect x="12" y="9" width="64" height="3" rx="1.5" fill="#2563EB" />
+    <rect x="14" y="18" width="26" height="9" rx="1.5" fill="#1E293B" />
+    <rect x="46" y="18" width="26" height="9" rx="1.5" fill="#1E293B" />
+    <rect x="78" y="18" width="26" height="9" rx="1.5" fill="#1E293B" />
+    <rect x="116" y="18" width="26" height="9" rx="1.5" fill="#1E293B" />
+    <rect x="148" y="18" width="26" height="9" rx="1.5" fill="#1E293B" />
+    <rect x="10" y="34" width="90" height="6" rx="1" fill="url(#goldPins)" />
+    <rect x="110" y="34" width="90" height="6" rx="1" fill="url(#goldPins)" />
+  </g>
+
+  <g transform="translate(390, 470)">
+    <!-- M.2 NVMe SSD Module -->
+    <rect x="0" y="0" width="166" height="30" rx="3.5" fill="#0F172A" stroke="#2563EB" stroke-width="1.5" />
+    <rect x="0" y="5" width="11" height="20" fill="url(#goldPins)" />
+    <rect x="20" y="7" width="30" height="16" rx="2" fill="#1E293B" stroke="#475569" />
+    <rect x="58" y="7" width="44" height="16" rx="2" fill="#182742" stroke="#334B72" />
+    <rect x="110" y="7" width="36" height="16" rx="2" fill="#182742" stroke="#334B72" />
+    <circle cx="158" cy="15" r="4" fill="#E3ECF8" />
+  </g>
+</svg>

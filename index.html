@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SpecZero — Pre-owned laptops, desktop workstations, monitors, graphics cards, RAM, SSDs, and PC accessories tested in-house and graded honestly."
+    />
+    <meta property="og:title" content="SpecZero — Power Your World. Spend Smarter." />
+    <meta
+      property="og:description"
+      content="Pre-owned laptops, desktops, monitors, and PC components — tested in-house, graded honestly, and priced in INR."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#080d1b" />
+    <link rel="icon" type="image/png" href="%BASE_URL%speczero-logo.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <title>SpecZero — Power Your World. Spend Smarter.</title>
+    <script>
+      // Restore SPA routes redirected via public/404.html on GitHub Pages
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.replace(/\/$/, '') + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
