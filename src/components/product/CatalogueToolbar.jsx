@@ -84,7 +84,7 @@ export function CatalogueToolbar({
 
       {/* Right: Sort & Page Size Selectors */}
       <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-2.5">
-        <div className="flex min-w-[155px] flex-1 items-center gap-2 sm:min-w-[200px] sm:flex-initial">
+        <div className="flex min-w-[140px] flex-1 items-center gap-2 sm:min-w-[200px] sm:flex-initial">
           <ArrowUpDown
             className="hidden h-4 w-4 shrink-0 text-ink-muted sm:block"
             aria-hidden="true"
@@ -99,14 +99,14 @@ export function CatalogueToolbar({
           />
         </div>
 
-        <div className="w-[116px] shrink-0 sm:w-[132px]">
+        <div className="w-[136px] shrink-0 sm:w-[144px]">
           <SelectDropdown
             aria-label="Products per page"
             value={String(limit)}
             onChange={(event) => onLimitChange?.(Number(event.target.value))}
             options={PAGE_SIZE_OPTIONS}
             containerClassName="w-full"
-            className="h-10.5 text-sm"
+            className="h-10.5 pl-3 pr-9 text-sm"
           />
         </div>
       </div>

@@ -61,16 +61,19 @@ export function NavLinks({
     }
 
     let cancelled = false;
+    const handleFontsLoaded = () => {
+      if (!cancelled) measureBubble();
+    };
     if (document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (!cancelled) measureBubble();
-      });
+      document.fonts.ready.then(handleFontsLoaded);
     }
+    document.fonts?.addEventListener?.('loadingdone', handleFontsLoaded);
 
     window.addEventListener('resize', measureBubble);
     return () => {
       cancelled = true;
       resizeObserver?.disconnect();
+      document.fonts?.removeEventListener?.('loadingdone', handleFontsLoaded);
       window.removeEventListener('resize', measureBubble);
     };
   }, [measureBubble, isVertical]);

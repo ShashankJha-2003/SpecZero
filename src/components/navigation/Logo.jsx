@@ -8,13 +8,13 @@ import { cn } from '@/utils/cn';
 
 const BADGE_SIZES = {
   sm: 'h-8 w-8 sm:h-8.5 sm:w-8.5',
-  md: 'h-8.5 w-8.5 sm:h-9 sm:w-9 xl:h-9.5 xl:w-9.5 2xl:h-10.5 2xl:w-10.5',
+  md: 'h-8.5 w-8.5 max-[374px]:h-7 max-[374px]:w-7 sm:h-9 sm:w-9 xl:h-9.5 xl:w-9.5 2xl:h-10.5 2xl:w-10.5',
   lg: 'h-14 w-14 sm:h-16 sm:w-16',
 };
 
 const WORDMARK_SIZES = {
   sm: 'text-[16px] sm:text-[17px]',
-  md: 'text-[16.5px] sm:text-[18px] xl:text-[18.5px] 2xl:text-[20px]',
+  md: 'text-[16.5px] max-[374px]:text-[14.5px] sm:text-[18px] xl:text-[18.5px] 2xl:text-[20px]',
   lg: 'text-[26px] sm:text-[30px]',
 };
 
@@ -57,7 +57,7 @@ export function Logo({
   const content = (
     <span
       className={cn(
-        'group/logo inline-flex shrink-0 items-center gap-2.5 select-none',
+        'group/logo inline-flex shrink-0 items-center gap-2.5 max-[374px]:gap-1.5 select-none',
         isLight && 'rounded-[var(--radius-control)] bg-[#080d1b] px-3 py-1.5 shadow-sm',
         className
       )}

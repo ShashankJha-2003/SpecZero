@@ -45,6 +45,8 @@ function attachGlobalListeners() {
   listenerAttached = true;
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate, { passive: true });
+  window.addEventListener('load', scheduleUpdate, { passive: true });
+  document.fonts?.addEventListener?.('loadingdone', scheduleUpdate);
 }
 
 function detachIfEmpty() {
@@ -52,6 +54,8 @@ function detachIfEmpty() {
   listenerAttached = false;
   window.removeEventListener('scroll', scheduleUpdate);
   window.removeEventListener('resize', scheduleUpdate);
+  window.removeEventListener('load', scheduleUpdate);
+  document.fonts?.removeEventListener?.('loadingdone', scheduleUpdate);
   if (rafId !== null) {
     window.cancelAnimationFrame(rafId);
     rafId = null;

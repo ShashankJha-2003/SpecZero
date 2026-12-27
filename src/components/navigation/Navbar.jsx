@@ -23,16 +23,70 @@ export function Navbar({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
 
   const headerRef = useRef(null);
   const searchPanelRef = useRef(null);
+  const lastScrollYRef = useRef(0);
+  const navHiddenRef = useRef(false);
   const { pathname, search } = useLocation();
 
-  // Close overlays automatically on navigation or search query update
+  // Close overlays and reveal navbar automatically on navigation or search query update
   useEffect(() => {
     setSearchOpen(false);
     setMobileMenuOpen(false);
+    navHiddenRef.current = false;
+    setNavHidden(false);
+    lastScrollYRef.current = typeof window !== 'undefined' ? Math.max(0, window.scrollY) : 0;
   }, [pathname, search]);
+
+  // Dynamic headroom scroll behaviour: slide up on scroll down, slide down smoothly on scroll up
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+
+    lastScrollYRef.current = Math.max(0, window.scrollY);
+    let rafId = null;
+
+    const updateNavVisibility = () => {
+      rafId = null;
+      const currentY = Math.max(0, window.scrollY);
+      const delta = currentY - lastScrollYRef.current;
+
+      if (currentY <= 80) {
+        if (navHiddenRef.current) {
+          navHiddenRef.current = false;
+          setNavHidden(false);
+        }
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      if (delta > 8 && currentY > 96) {
+        if (!navHiddenRef.current) {
+          navHiddenRef.current = true;
+          setNavHidden(true);
+        }
+        lastScrollYRef.current = currentY;
+      } else if (delta < -6) {
+        if (navHiddenRef.current) {
+          navHiddenRef.current = false;
+          setNavHidden(false);
+        }
+        lastScrollYRef.current = currentY;
+      }
+    };
+
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateNavVisibility);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   // Open desktop search on '/' shortcut when user is not typing in a field
   useEffect(() => {
@@ -79,19 +133,30 @@ export function Navbar({
 
   const isOrdersActive =
     pathname === ROUTES.ORDERS || pathname.startsWith(`${ROUTES.ORDERS}/`);
+  const isNavHidden = navHidden && !searchOpen && !mobileMenuOpen;
 
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-40 border-b border-brand-violet-border/55 bg-[#070c1a]/90 shadow-[0_14px_38px_-14px_rgba(3,6,18,0.88)] backdrop-blur-xl"
-    >
+    <>
+      <header
+        ref={headerRef}
+        onFocusCapture={() => {
+          if (navHiddenRef.current) {
+            navHiddenRef.current = false;
+            setNavHidden(false);
+          }
+        }}
+        className={cn(
+          'sticky top-0 z-40 border-b border-brand-violet-border/55 bg-[#070c1a]/90 shadow-[0_14px_38px_-14px_rgba(3,6,18,0.88)] backdrop-blur-xl transition-transform duration-300 ease-[var(--ease-apple)] will-change-transform',
+          isNavHidden ? '-translate-y-full pointer-events-none' : 'translate-y-0'
+        )}
+      >
       {/* Subtle Luminous Bottom Edge Accent */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-cobalt/75 to-brand-violet-electric/75"
       />
 
-      <div className="container-ironspec flex h-[64px] items-center justify-between gap-2 sm:h-[68px] lg:h-[72px] lg:gap-2.5 xl:h-[74px] xl:gap-3">
+      <div className="container-ironspec flex h-[64px] items-center justify-between gap-2 max-[374px]:gap-1 max-[374px]:px-2.5 sm:h-[68px] lg:h-[72px] lg:gap-2.5 xl:h-[74px] xl:gap-3">
         {/* Left: SpecZero Video Logo with 4.6-Second Futuristic Holographic Animation */}
         <div className="flex shrink-0 items-center">
           <Logo size="md" theme="dark" animate />
@@ -180,25 +245,31 @@ export function Navbar({
         </div>
 
         {/* Mobile / Tablet Compact Controls (< lg) */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 max-[374px]:gap-1 sm:gap-2 lg:hidden">
           <IconButton
             variant="default"
             size="sm"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Search hardware"
-            className="h-9.5 w-9.5 sm:h-10 sm:w-10"
+            className="h-9.5 w-9.5 max-[374px]:h-8 max-[374px]:w-8 sm:h-10 sm:w-10"
           >
             <Search className="h-4 w-4 text-brand-cobalt-light sm:h-4.5 sm:w-4.5" aria-hidden="true" />
           </IconButton>
-          <WishlistNavButton count={wishlistCount} className="h-9.5 gap-1 px-2 sm:h-10 sm:gap-1.5 sm:px-2.5" />
-          <CartButton count={cartCount} className="h-9.5 gap-1 px-2 sm:h-10 sm:gap-1.5 sm:px-2.5" />
+          <WishlistNavButton
+            count={wishlistCount}
+            className="h-9.5 gap-1 px-2 max-[374px]:h-8 max-[374px]:gap-1 max-[374px]:px-1.5 sm:h-10 sm:gap-1.5 sm:px-2.5"
+          />
+          <CartButton
+            count={cartCount}
+            className="h-9.5 gap-1 px-2 max-[374px]:h-8 max-[374px]:gap-1 max-[374px]:px-1.5 sm:h-10 sm:gap-1.5 sm:px-2.5"
+          />
           <IconButton
             variant="default"
             size="sm"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="h-9.5 w-9.5 sm:h-10 sm:w-10"
+            className="h-9.5 w-9.5 max-[374px]:h-8 max-[374px]:w-8 sm:h-10 sm:w-10"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -236,7 +307,9 @@ export function Navbar({
         </div>
       ) : null}
 
-      {/* Slide-Over Mobile Navigation Drawer */}
+      </header>
+
+      {/* Slide-Over Mobile Navigation Drawer (rendered outside transformed header so fixed overlay spans viewport) */}
       <MobileMenu
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
@@ -246,6 +319,6 @@ export function Navbar({
         customer={customer}
         onLogout={onLogout}
       />
-    </header>
+    </>
   );
 }
