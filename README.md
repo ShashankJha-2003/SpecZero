@@ -263,17 +263,25 @@ Direct visits or refreshes on nested routes (`/products`, `/products/:id`, `/cat
 
 ---
 
-## 13. Screenshots
+## 13. Screenshots (SpecZero v2.0)
 
-### Desktop — Homepage (`1440 × 900`)
-![SpecZero Desktop Homepage](./docs/screenshots/desktop-home.png)
+### Desktop — Homepage Hero & Floating Feature Strip (`1440 × 900`)
+![SpecZero v2.0 Desktop Homepage](./docs/screenshots/desktop-home.png)
 
-### Desktop — Product Catalogue (`1440 × 900`)
-![SpecZero Desktop Product Catalogue](./docs/screenshots/desktop-products.png)
+### Desktop — Interactive 3D Floating Product Gallery (`1440 × 900`)
+![SpecZero v2.0 Interactive 3D Hardware Gallery](./docs/screenshots/desktop-3d-gallery.png)
 
-### Mobile — Homepage (`390 × 844`)
+### Desktop — Interactive Condition Spectrum & Support Band (`1440 × 900`)
+![SpecZero v2.0 Interactive Condition Spectrum](./docs/screenshots/desktop-condition-spectrum.png)
+
+### Desktop — Product Catalogue & Unboxed Floating Showcases (`1440 × 900`)
+![SpecZero v2.0 Desktop Product Catalogue](./docs/screenshots/desktop-products.png)
+
+### Mobile — Homepage & 3D Category Gallery (`390 × 844`)
 <p align="left">
-  <img src="./docs/screenshots/mobile-home.png" alt="SpecZero Mobile Homepage" width="320" />
+  <img src="./docs/screenshots/mobile-home.png" alt="SpecZero v2.0 Mobile Homepage" width="320" />
+  &nbsp;&nbsp;
+  <img src="./docs/screenshots/mobile-3d-gallery.png" alt="SpecZero v2.0 Mobile 3D Category Gallery" width="320" />
 </p>
 
 ---
