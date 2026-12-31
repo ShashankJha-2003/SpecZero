@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { buildProceduralHardwareModel } from './hardwareModels';
 
 /**
@@ -7,8 +6,8 @@ import { buildProceduralHardwareModel } from './hardwareModels';
  * ---------------------------------------------------------------------------
  * Drop authentic OEM .glb/.gltf model paths into AUTHENTIC_GLB_MODELS keyed by
  * product ID (or supply `product.modelUrl` from the backend API).
- * When an authentic GLB file is registered, it loads lazily via GLTFLoader and
- * caches the normalized scene for reuse. Until OEM CAD models are provided,
+ * When an authentic GLB file is registered, GLTFLoader is imported on demand
+ * and caches the normalized scene for reuse. Until OEM CAD models are provided,
  * the loader builds high-detail genuine Three.js PBR procedural 3D hardware
  * models and marks `isAuthenticGlb: false` transparently.
  */
@@ -17,8 +16,17 @@ export const AUTHENTIC_GLB_MODELS = {
   // 'tp-x1c-gen8-01': '/models/thinkpad-x1-carbon-gen8.glb',
 };
 
-const gltfLoader = new GLTFLoader();
+let gltfLoaderPromise = null;
 const glbTemplateCache = new Map();
+
+async function getGltfLoader() {
+  if (!gltfLoaderPromise) {
+    gltfLoaderPromise = import('three/examples/jsm/loaders/GLTFLoader.js').then(
+      ({ GLTFLoader }) => new GLTFLoader()
+    );
+  }
+  return gltfLoaderPromise;
+}
 
 function normalizeModelToUnitScale(object3d, targetMaxExtent = 2.35) {
   const wrapper = new THREE.Group();
@@ -44,7 +52,9 @@ function normalizeModelToUnitScale(object3d, targetMaxExtent = 2.35) {
 
 async function loadCachedGlb(url) {
   if (!glbTemplateCache.has(url)) {
-    const promise = gltfLoader.loadAsync(url).then((gltf) => gltf.scene);
+    const promise = getGltfLoader()
+      .then((loader) => loader.loadAsync(url))
+      .then((gltf) => gltf.scene);
     glbTemplateCache.set(url, promise);
   }
   const template = await glbTemplateCache.get(url);

@@ -44,30 +44,37 @@ export function Newsletter() {
   return (
     <section
       aria-labelledby="newsletter-heading"
-      className="py-18 lg:py-24"
+      className="py-16 lg:py-20"
     >
       <div className="container-ironspec">
         <Reveal variant="scale-in">
-          <div className="glass-card relative overflow-hidden rounded-[var(--radius-card-lg)] border-brand-violet-border/60 shadow-[var(--shadow-modal)]">
+          <div className="relative overflow-hidden rounded-[var(--radius-card-lg)] border border-[#303744]/90 bg-[#0d1017]/95 shadow-[var(--shadow-modal)]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#3984ff]/45 to-transparent"
+            />
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="border-b border-white/10 bg-gradient-to-br from-[#24262b]/75 via-[#14161a]/65 to-transparent p-8 sm:p-10 lg:col-span-7 lg:border-b-0 lg:border-r lg:p-14">
+              <div className="border-b border-[#303744]/75 bg-gradient-to-br from-[#191d26]/80 via-[#10131a]/65 to-transparent p-7 sm:p-10 lg:col-span-7 lg:border-b-0 lg:border-r lg:p-12">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#20c5e8]">
+                  Inventory Notifications
+                </p>
                 <h2
                   id="newsletter-heading"
-                  className="font-display text-3xl font-bold tracking-tight text-[#e8ecf4] sm:text-4xl lg:text-[42px] lg:leading-[1.12]"
+                  className="mt-2.5 font-display text-2xl font-bold tracking-tight text-[#f5f6fa] sm:text-3xl lg:text-[36px] lg:leading-[1.14]"
                 >
                   Get Restock Alerts
                 </h2>
-                <p className="text-body-lead mt-4 max-w-2xl font-normal text-ink-secondary">
+                <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed font-normal text-[#b8c0cc] sm:text-[16px]">
                   Leave your email and we will let you know when fresh ThinkPads, workstations,
                   monitors, or GPUs come in.
                 </p>
               </div>
 
-              <div className="flex flex-col justify-center p-8 sm:p-10 lg:col-span-5 lg:p-14">
+              <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5 lg:p-12">
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="flex flex-col gap-3.5 sm:flex-row sm:items-start"
+                  className="flex flex-col gap-3 sm:flex-row sm:items-start"
                 >
                   <div className="flex-1">
                     <EmailInput
@@ -90,7 +97,7 @@ export function Newsletter() {
                     size="md"
                     magnetic
                     loading={submitting}
-                    className="sm:shrink-0"
+                    className="h-11.5 px-6 sm:shrink-0"
                   >
                     Subscribe
                   </Button>
@@ -100,13 +107,13 @@ export function Newsletter() {
                   <div
                     role="status"
                     aria-live="polite"
-                    className="mt-4 flex items-start gap-2.5 rounded-[var(--radius-control)] border border-status-success-border bg-status-success-bg px-4 py-3 text-sm font-medium text-status-success"
+                    className="mt-3.5 flex items-start gap-2.5 rounded-[var(--radius-control)] border border-status-success-border bg-status-success-bg px-4 py-3 text-sm font-medium text-status-success"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{statusMessage}</span>
                   </div>
                 ) : (
-                  <p className="mt-4 text-sm text-ink-muted">
+                  <p className="mt-3.5 font-sans text-[13px] text-[#929baa]">
                     No spam — only occasional stock updates. Unsubscribe anytime.
                   </p>
                 )}

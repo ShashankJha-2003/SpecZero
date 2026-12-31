@@ -58,10 +58,10 @@ export function WhyChooseUs() {
       aria-labelledby="why-choose-us-heading"
       className="band-why-us relative overflow-x-clip border-b border-white/[0.06]"
     >
-      <div className="container-ironspec relative py-22 lg:py-30">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+      <div className="container-ironspec relative py-16 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           {/* LEFT EDITORIAL COLUMN */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
             <Reveal variant="slide-left">
               <SectionHeading
                 titleId="why-choose-us-heading"
@@ -70,22 +70,27 @@ export function WhyChooseUs() {
                 description="Buying pre-owned hardware shouldn't feel like a gamble. We list exact models, real specs, and honest condition grades."
               />
 
-              {/* Open Unboxed Editorial Support Callout */}
-              <div className="mt-10 border-t border-white/[0.1] pt-8">
-                <h3 className="font-display text-[22px] font-bold leading-snug text-[#e8ecf4] xl:text-[24px]">
+              {/* Refined Architectural Editorial CTA Panel */}
+              <div className="mt-9 rounded-[var(--radius-card)] border border-[#303744]/80 bg-[#0e1118]/75 p-6 sm:p-7">
+                <span
+                  aria-hidden="true"
+                  className="mb-4 block h-[2px] w-10 rounded-full bg-gradient-to-r from-[#3984ff] to-[#20c5e8]"
+                />
+                <h3 className="font-display text-[20px] font-bold leading-snug text-[#e8ecf4] xl:text-[21px]">
                   Not sure which spec fits?
                 </h3>
-                <p className="text-body-copy mt-3 max-w-md font-normal text-[#b8c0cc]">
+                <p className="mt-2.5 max-w-md font-sans text-[15px] leading-relaxed font-normal text-[#b8c0cc]">
                   Tell us what software you use, what you are upgrading, or how many machines your
                   team needs and we will help you pick.
                 </p>
-                <div className="mt-7">
+                <div className="mt-6">
                   <Button
                     variant="primary"
-                    size="lg"
+                    size="md"
                     magnetic
-                    rightIcon={<ArrowRight className="h-5 w-5" />}
+                    rightIcon={<ArrowRight className="h-4.5 w-4.5" />}
                     onClick={() => navigate(ROUTES.CONTACT)}
+                    className="px-6"
                   >
                     Ask Our Team
                   </Button>
@@ -96,20 +101,20 @@ export function WhyChooseUs() {
 
           {/* RIGHT EDITORIAL ROWS (ZERO RECTANGULAR CARDS) */}
           <div className="lg:col-span-7">
-            <ol className="divide-y divide-white/[0.09] border-y border-white/[0.09]">
+            <ol className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
               {VALUE_POINTS.map((point, idx) => {
                 const Icon = point.icon;
                 return (
                   <li key={point.index}>
                     <Reveal variant="fade-up" delayMs={idx * 75}>
-                      <div className="group relative flex flex-col gap-3 py-7 transition-colors duration-300 sm:flex-row sm:items-start sm:gap-8 sm:py-8 lg:px-4">
+                      <div className="group relative flex flex-col gap-3 py-6 transition-colors duration-300 sm:flex-row sm:items-start sm:gap-7 sm:py-7 lg:px-5">
                         {/* Subtle Hover Ambient Illumination Sweep */}
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-[var(--ease-apple)] group-hover:opacity-100"
                           style={{
                             background:
-                              'linear-gradient(90deg, rgba(57, 132, 255, 0.08) 0%, rgba(32, 197, 232, 0.04) 48%, transparent 100%)',
+                              'linear-gradient(90deg, rgba(57, 132, 255, 0.075) 0%, rgba(32, 197, 232, 0.035) 48%, transparent 100%)',
                           }}
                         />
                         {/* Razor-thin bottom blue/cyan highlight on hover */}
@@ -119,23 +124,21 @@ export function WhyChooseUs() {
                         />
 
                         {/* Large Subtle Numerical Index */}
-                        <span className="relative z-10 shrink-0 font-display text-3xl font-extrabold leading-none tracking-tight text-[#737d8d]/45 tabular-nums transition-colors duration-300 group-hover:text-[#3984ff] sm:w-16 sm:pt-0.5 sm:text-4xl">
+                        <span className="relative z-10 shrink-0 font-display text-2xl font-extrabold leading-none tracking-tight text-[#737d8d]/45 tabular-nums transition-colors duration-300 group-hover:text-[#3984ff] sm:w-14 sm:pt-1 sm:text-[32px]">
                           {point.index}
                         </span>
 
                         {/* Editorial Content Body */}
                         <div className="relative z-10 min-w-0 flex-1">
                           <div className="flex items-center gap-3">
-                            <Icon
-                              strokeWidth={1.75}
-                              className="h-5 w-5 shrink-0 text-[#20c5e8]/85 transition-all duration-300 group-hover:scale-110 group-hover:text-[#20c5e8] group-hover:drop-shadow-[0_0_10px_rgba(32,197,232,0.65)]"
-                              aria-hidden="true"
-                            />
-                            <h3 className="font-display text-[22px] font-bold leading-snug text-[#e8ecf4] transition-all duration-300 ease-[var(--ease-apple)] group-hover:translate-x-1 group-hover:text-[#f5f6fa] sm:text-[24px]">
+                            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#303744]/85 bg-[#131720]/90 text-[#20c5e8] transition-all duration-300 group-hover:border-[#3984ff]/60 group-hover:bg-[#162238] group-hover:text-[#7dd3fc] group-hover:shadow-[0_0_14px_-4px_rgba(32,197,232,0.5)]">
+                              <Icon strokeWidth={1.75} className="h-4 w-4" aria-hidden="true" />
+                            </span>
+                            <h3 className="font-display text-[20px] font-bold leading-snug text-[#e8ecf4] transition-all duration-300 ease-[var(--ease-apple)] group-hover:translate-x-0.5 group-hover:text-[#f5f6fa] sm:text-[22px]">
                               {point.title}
                             </h3>
                           </div>
-                          <p className="mt-2.5 max-w-2xl font-sans text-[15.5px] leading-relaxed font-normal text-[#b8c0cc] sm:text-[16.5px]">
+                          <p className="mt-2.5 max-w-2xl font-sans text-[15px] leading-relaxed font-normal text-[#b8c0cc] sm:pl-11 sm:text-[15.5px]">
                             {point.description}
                           </p>
                         </div>

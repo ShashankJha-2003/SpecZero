@@ -22,7 +22,7 @@ const REVERSE_DURATION_MS = 680;
  */
 const COMPOSITION_PRESETS = {
   categories: {
-    stageClass: 'h-[340px] sm:h-[405px] lg:h-[465px] xl:h-[505px]',
+    stageClass: 'h-[330px] sm:h-[395px] lg:h-[455px] xl:h-[490px]',
     captionOffsetClass: 'mt-4 sm:mt-5 lg:mt-6',
     yCenter: 0.20,
     rearLift: 0.28,
@@ -37,7 +37,7 @@ const COMPOSITION_PRESETS = {
     mobile: { radiusX: 2.62, radiusZ: 2.35, baseScale: 0.94, camZ: 8.48, camY: 0.58, fov: 37 },
   },
   featured: {
-    stageClass: 'h-[350px] sm:h-[420px] lg:h-[485px] xl:h-[525px]',
+    stageClass: 'h-[340px] sm:h-[405px] lg:h-[465px] xl:h-[500px]',
     captionOffsetClass: 'mt-4 sm:mt-5 lg:mt-6',
     yCenter: 0.20,
     rearLift: 0.26,
@@ -52,8 +52,8 @@ const COMPOSITION_PRESETS = {
     mobile: { radiusX: 2.38, radiusZ: 1.98, baseScale: 0.96, camZ: 8.10, camY: 0.54, fov: 37 },
   },
   recent: {
-    stageClass: 'h-[300px] sm:h-[355px] lg:h-[410px] xl:h-[445px]',
-    captionOffsetClass: 'mt-6 sm:mt-7 lg:mt-8',
+    stageClass: 'h-[315px] sm:h-[375px] lg:h-[435px] xl:h-[465px]',
+    captionOffsetClass: 'mt-5 sm:mt-6 lg:mt-6',
     yCenter: 0.20,
     rearLift: 0.24,
     shadowY: -1.10,
@@ -100,15 +100,24 @@ function createSoftShadowTexture() {
   return tex;
 }
 
+let cachedWebGLSupport = null;
+
 function checkWebGLSupport() {
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
   if (typeof window === 'undefined') return false;
   try {
+    if (!window.WebGLRenderingContext) {
+      cachedWebGLSupport = false;
+      return false;
+    }
     const canvas = document.createElement('canvas');
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext('webgl2') || canvas.getContext('webgl'))
-    );
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    cachedWebGLSupport = Boolean(gl);
+    // Immediately release the probe context so it never holds a browser WebGL context slot
+    gl?.getExtension?.('WEBGL_lose_context')?.loseContext?.();
+    return cachedWebGLSupport;
   } catch {
+    cachedWebGLSupport = false;
     return false;
   }
 }
@@ -123,6 +132,7 @@ export default function CircularProductGallery3D({
   hintText = 'Drag 360° to inspect · Click product name to open',
   prevLabel = 'Previous 3D product',
   nextLabel = 'Next 3D product',
+  eagerWebGL = false,
   className = '',
 }) {
   const preset = COMPOSITION_PRESETS[variant] || COMPOSITION_PRESETS.featured;
@@ -148,7 +158,7 @@ export default function CircularProductGallery3D({
   }, []);
 
   const [hasRevealed, setHasRevealed] = useState(() => reducedMotion);
-  const [shouldInitWebGL, setShouldInitWebGL] = useState(false);
+  const [shouldInitWebGL, setShouldInitWebGL] = useState(Boolean(eagerWebGL));
   const wakeLoopRef = useRef(null);
 
   // Defer WebGL context & PMREM shader compilation until the gallery approaches the viewport
@@ -971,13 +981,13 @@ export default function CircularProductGallery3D({
       <div
         style={{ transitionDelay: hasRevealed ? '180ms' : '0ms' }}
         className={cn(
-          'reveal-transition reveal-fade-up relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center',
+          'reveal-transition reveal-fade-up relative z-10 mx-auto flex max-w-2xl flex-col items-center text-center',
           preset.captionOffsetClass,
           hasRevealed && 'reveal-visible'
         )}
       >
         <div
-          className="relative flex min-h-[3.5rem] w-full items-center justify-center overflow-hidden px-4 py-1 sm:min-h-[4.75rem]"
+          className="relative flex min-h-[3.25rem] w-full items-center justify-center overflow-hidden px-4 py-1 sm:min-h-[4.25rem]"
           aria-live="polite"
         >
           {nameTransition.leavingName ? (
@@ -985,7 +995,7 @@ export default function CircularProductGallery3D({
               key={`out-${nameTransition.key}`}
               aria-hidden="true"
               className={cn(
-                'pointer-events-none absolute inset-x-4 text-center font-display text-[22px] font-semibold leading-tight tracking-tight text-[#f5f6fa] sm:text-[26px] lg:text-[31px]',
+                'pointer-events-none absolute inset-x-4 text-center font-display text-[20px] font-semibold leading-[1.2] tracking-tight text-[#f5f6fa] sm:text-[25px] lg:text-[29px]',
                 nameTransition.direction >= 0
                   ? 'gallery3d-name-exit-left'
                   : 'gallery3d-name-exit-right'
@@ -999,7 +1009,7 @@ export default function CircularProductGallery3D({
             key={`in-${nameTransition.key}-${activeProduct.id || activeProduct.slug || activeIndex}`}
             to={getItemLink(activeProduct)}
             className={cn(
-              'inline-block font-display text-[22px] font-semibold leading-tight tracking-tight text-[#f5f6fa] transition-colors duration-200 hover:text-[#3984ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20c5e8] sm:text-[26px] lg:text-[31px]',
+              'inline-block font-display text-[20px] font-semibold leading-[1.2] tracking-tight text-[#f5f6fa] transition-colors duration-200 hover:text-[#3984ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20c5e8] sm:text-[25px] lg:text-[29px]',
               nameTransition.key > 0
                 ? nameTransition.direction >= 0
                   ? 'gallery3d-name-enter-right'
@@ -1011,20 +1021,24 @@ export default function CircularProductGallery3D({
           </Link>
         </div>
 
-        {/* Minimal Unobtrusive Orbital Navigation & 360° Inspection Hint */}
-        <div className="mt-3 flex items-center justify-center gap-4">
+        {/* Refined Orbital Navigation Controls & Accessible Touch Pagination */}
+        <div className="mt-3.5 inline-flex items-center justify-center gap-2.5 rounded-full border border-[#303744]/75 bg-[#10131a]/80 px-2 py-1.5 shadow-[0_10px_28px_-14px_rgba(0,0,0,0.9)] backdrop-blur-md sm:gap-3 sm:px-2.5">
           {count > 1 ? (
             <button
               type="button"
               onClick={handlePrev}
               aria-label={prevLabel}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#303744]/85 bg-[#151923]/75 text-[#c5cbd5] backdrop-blur-md transition-all duration-200 hover:border-[#3984ff]/80 hover:bg-[#192338] hover:text-white cursor-pointer"
+              className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-[#303744]/85 bg-[#151923]/90 text-[#c5cbd5] transition-all duration-200 hover:border-[#3984ff]/80 hover:bg-[#192338] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#20c5e8] cursor-pointer sm:h-9 sm:w-9"
             >
-              <ChevronLeft className="h-4.5 w-4.5" aria-hidden="true" />
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
           ) : null}
 
-          <div className="flex items-center gap-2" role="tablist" aria-label="Select showcase item">
+          <div
+            className="flex items-center gap-1 px-1"
+            role="tablist"
+            aria-label="Select showcase item"
+          >
             {products.map((item, idx) => {
               const isCurrent = idx === activeIndex;
               return (
@@ -1038,13 +1052,17 @@ export default function CircularProductGallery3D({
                     engineRef.current.pauseUntil = performance.now() + INTERACTION_RESUME_DELAY_MS;
                     stepToIndex(idx, idx > activeIndex ? 1 : -1);
                   }}
-                  className={cn(
-                    'h-1.5 rounded-full transition-all duration-400 ease-[var(--ease-apple)] cursor-pointer',
-                    isCurrent
-                      ? 'w-7 bg-gradient-to-r from-[#3984ff] to-[#20c5e8] shadow-[0_0_10px_rgba(57,132,255,0.65)]'
-                      : 'w-1.5 bg-[#303744] hover:bg-[#737d8d]'
-                  )}
-                />
+                  className="group/dot inline-flex h-7 items-center justify-center px-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#20c5e8] cursor-pointer"
+                >
+                  <span
+                    className={cn(
+                      'block h-1.5 rounded-full transition-all duration-400 ease-[var(--ease-apple)]',
+                      isCurrent
+                        ? 'w-7 bg-gradient-to-r from-[#3984ff] to-[#20c5e8] shadow-[0_0_10px_rgba(57,132,255,0.65)]'
+                        : 'w-1.5 bg-[#3e4656] group-hover/dot:bg-[#8994a5]'
+                    )}
+                  />
+                </button>
               );
             })}
           </div>
@@ -1054,9 +1072,9 @@ export default function CircularProductGallery3D({
               type="button"
               onClick={handleNext}
               aria-label={nextLabel}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#303744]/85 bg-[#151923]/75 text-[#c5cbd5] backdrop-blur-md transition-all duration-200 hover:border-[#3984ff]/80 hover:bg-[#192338] hover:text-white cursor-pointer"
+              className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-full border border-[#303744]/85 bg-[#151923]/90 text-[#c5cbd5] transition-all duration-200 hover:border-[#3984ff]/80 hover:bg-[#192338] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#20c5e8] cursor-pointer sm:h-9 sm:w-9"
             >
-              <ChevronRight className="h-4.5 w-4.5" aria-hidden="true" />
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
           ) : null}
         </div>
@@ -1064,11 +1082,11 @@ export default function CircularProductGallery3D({
         {webglReady ? (
           <p
             className={cn(
-              'mt-2.5 inline-flex items-center gap-1.5 font-sans text-xs font-medium tracking-wide text-[#737d8d] transition-opacity duration-500',
-              hasInteracted ? 'opacity-45' : 'opacity-85'
+              'mt-3 inline-flex items-center gap-1.5 font-sans text-xs font-medium tracking-wide text-[#929baa] transition-opacity duration-500',
+              hasInteracted ? 'opacity-50' : 'opacity-90'
             )}
           >
-            <Move3d className="h-3.5 w-3.5 text-[#929baa]" aria-hidden="true" />
+            <Move3d className="h-3.5 w-3.5 text-[#20c5e8]/80" aria-hidden="true" />
             <span>{hintText}</span>
           </p>
         ) : null}

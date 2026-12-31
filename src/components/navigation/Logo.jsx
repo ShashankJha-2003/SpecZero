@@ -94,7 +94,7 @@ export function Logo({
               autoPlay
               muted
               playsInline
-              preload="auto"
+              preload="metadata"
               onPlaying={() => setVideoReady(true)}
               aria-hidden="true"
               className={cn(

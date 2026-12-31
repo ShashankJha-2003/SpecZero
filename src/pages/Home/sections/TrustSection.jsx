@@ -34,18 +34,18 @@ export function TrustSection() {
       aria-label="Store highlights"
       className="band-trust overflow-x-clip border-b border-white/[0.06]"
     >
-      <div className="container-ironspec py-14 lg:py-20">
+      <div className="container-ironspec py-12 lg:py-16">
         <div className="grid grid-cols-1 divide-y divide-white/[0.08] sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4">
           {TRUST_PILLARS.map((item, index) => {
             const Icon = item.icon;
             return (
               <Reveal key={item.title} variant="fade-up" delayMs={index * 85} className="h-full">
-                <div className="group relative flex h-full flex-col py-7 sm:px-7 sm:py-8 xl:px-8 xl:py-4">
+                <div className="group relative flex h-full flex-col py-6 sm:px-6 sm:py-7 xl:px-7 xl:py-3">
                   {/* Subtle vertical hairline separator between desktop columns */}
                   {index > 0 ? (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-3 left-0 hidden w-px bg-gradient-to-b from-transparent via-white/[0.11] to-transparent xl:block"
+                      className="pointer-events-none absolute inset-y-2 left-0 hidden w-px bg-gradient-to-b from-transparent via-white/[0.11] to-transparent xl:block"
                     />
                   ) : null}
 
@@ -61,7 +61,7 @@ export function TrustSection() {
                   {index >= 2 ? (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-7 top-0 hidden h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent sm:block xl:hidden"
+                      className="pointer-events-none absolute inset-x-6 top-0 hidden h-px bg-gradient-to-r from-transparent via-white/[0.1] to-transparent sm:block xl:hidden"
                     />
                   ) : null}
 
@@ -69,15 +69,15 @@ export function TrustSection() {
                   <div className="relative inline-flex w-fit items-center">
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -inset-3 rounded-full opacity-65 blur-xl transition-all duration-500 ease-[var(--ease-apple)] group-hover:scale-125 group-hover:opacity-100"
+                      className="pointer-events-none absolute -inset-3 rounded-full opacity-55 blur-xl transition-all duration-500 ease-[var(--ease-apple)] group-hover:scale-120 group-hover:opacity-95"
                       style={{
                         background:
-                          'radial-gradient(circle, rgba(57, 132, 255, 0.34) 0%, rgba(32, 197, 232, 0.16) 52%, transparent 76%)',
+                          'radial-gradient(circle, rgba(57, 132, 255, 0.3) 0%, rgba(32, 197, 232, 0.14) 52%, transparent 76%)',
                       }}
                     />
                     <Icon
                       strokeWidth={1.75}
-                      className="relative z-10 h-7 w-7 text-[#20c5e8] drop-shadow-[0_0_12px_rgba(57,132,255,0.45)] transition-all duration-400 ease-[var(--ease-apple)] group-hover:-translate-y-1 group-hover:text-[#7dd3fc] group-hover:drop-shadow-[0_0_18px_rgba(32,197,232,0.7)]"
+                      className="relative z-10 h-6.5 w-6.5 text-[#20c5e8] drop-shadow-[0_0_10px_rgba(57,132,255,0.4)] transition-all duration-400 ease-[var(--ease-apple)] group-hover:-translate-y-0.5 group-hover:text-[#7dd3fc] group-hover:drop-shadow-[0_0_16px_rgba(32,197,232,0.65)]"
                       aria-hidden="true"
                     />
                   </div>
@@ -85,13 +85,13 @@ export function TrustSection() {
                   {/* Restrained Horizon Micro-Accent Expanding on Hover */}
                   <span
                     aria-hidden="true"
-                    className="mt-5 block h-[2px] w-7 rounded-full bg-gradient-to-r from-[#3984ff]/75 to-[#20c5e8]/65 transition-all duration-400 ease-[var(--ease-apple)] group-hover:w-12 group-hover:from-[#3984ff] group-hover:to-[#20c5e8]"
+                    className="mt-4 block h-[2px] w-7 rounded-full bg-gradient-to-r from-[#3984ff]/75 to-[#20c5e8]/65 transition-all duration-400 ease-[var(--ease-apple)] group-hover:w-11 group-hover:from-[#3984ff] group-hover:to-[#20c5e8]"
                   />
 
-                  <h2 className="mt-4 font-display text-[21px] font-bold leading-snug text-[#e8ecf4] transition-colors duration-300 group-hover:text-[#f5f6fa] xl:text-[22px]">
+                  <h2 className="mt-3.5 font-display text-[19px] font-bold leading-snug text-[#e8ecf4] transition-colors duration-300 group-hover:text-[#f5f6fa] xl:text-[20px]">
                     {item.title}
                   </h2>
-                  <p className="mt-2.5 font-sans text-[15.5px] leading-relaxed font-normal text-[#b8c0cc]">
+                  <p className="mt-2 font-sans text-[14.5px] leading-relaxed font-normal text-[#929baa] transition-colors duration-300 group-hover:text-[#b8c0cc]">
                     {item.description}
                   </p>
                 </div>

@@ -106,7 +106,7 @@ export function Testimonials({ testimonials = [] }) {
       aria-labelledby="buying-guide-heading"
       className="band-testimonials overflow-x-clip border-b border-white/[0.06]"
     >
-      <div className="container-ironspec py-20 lg:py-26">
+      <div className="container-ironspec py-16 sm:py-20 lg:py-24">
         <Reveal>
           <SectionHeading
             titleId="buying-guide-heading"
@@ -116,11 +116,11 @@ export function Testimonials({ testimonials = [] }) {
             action={
               <Link
                 to={ROUTES.ABOUT}
-                className="group inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-white/18 bg-[#181a1f]/90 px-5 py-3 font-sans text-[15px] font-bold text-white transition-all hover:border-[#3984ff]/70 hover:bg-[#192338] hover:shadow-[var(--shadow-glow-blue)]"
+                className="group inline-flex h-11 items-center gap-2 rounded-[var(--radius-control)] border border-[#303744] bg-[#14171f]/90 px-5 font-sans text-[14.5px] font-semibold text-[#e8ecf4] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3984ff]/70 hover:bg-[#192338] hover:text-white hover:shadow-[0_10px_24px_-10px_rgba(57,132,255,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#20c5e8]"
               >
                 <span>Our Inspection Process</span>
                 <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  className="h-4 w-4 text-[#929baa] transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#20c5e8]"
                   aria-hidden="true"
                 />
               </Link>
@@ -129,7 +129,7 @@ export function Testimonials({ testimonials = [] }) {
         </Reveal>
 
         {/* INTERACTIVE CONDITION SPECTRUM (THREE OPEN COLUMNS, ZERO RECTANGULAR CARDS) */}
-        <div className="mt-12 lg:mt-14">
+        <div className="mt-10 lg:mt-12">
           {/* Continuous Spectrum Rail: Green -> Blue -> Amber */}
           <div
             aria-hidden="true"
@@ -144,7 +144,7 @@ export function Testimonials({ testimonials = [] }) {
                     'block h-full bg-gradient-to-r transition-opacity duration-400',
                     item.accentBar,
                     hoveredGrade === null
-                      ? 'opacity-70'
+                      ? 'opacity-75'
                       : isHighlighted
                         ? 'opacity-100'
                         : 'opacity-25'
@@ -154,7 +154,7 @@ export function Testimonials({ testimonials = [] }) {
             })}
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-white/[0.09] md:grid-cols-3 md:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-white/[0.08] md:grid-cols-3 md:divide-y-0">
             {CONDITION_GUIDE_ITEMS.map((item, index) => {
               const meta = CONDITION_CONFIG[item.key];
               const isHighlighted = hoveredGrade === item.key;
@@ -168,7 +168,7 @@ export function Testimonials({ testimonials = [] }) {
                     onFocus={() => setHoveredGrade(item.key)}
                     onBlur={() => setHoveredGrade(null)}
                     className={cn(
-                      'group relative flex h-full flex-col justify-between py-9 transition-all duration-400 ease-[var(--ease-apple)] md:px-8 md:py-10 lg:px-10',
+                      'group relative flex h-full flex-col justify-between py-8 transition-all duration-400 ease-[var(--ease-apple)] md:px-7 md:py-9 lg:px-9',
                       isDimmed ? 'opacity-75' : 'opacity-100'
                     )}
                   >
@@ -176,7 +176,7 @@ export function Testimonials({ testimonials = [] }) {
                     {index > 0 ? (
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-y-4 left-0 hidden w-px bg-gradient-to-b from-white/[0.12] via-white/[0.08] to-transparent md:block"
+                        className="pointer-events-none absolute inset-y-4 left-0 hidden w-px bg-gradient-to-b from-white/[0.12] via-white/[0.07] to-transparent md:block"
                       />
                     ) : null}
 
@@ -201,11 +201,11 @@ export function Testimonials({ testimonials = [] }) {
 
                     <div className="relative z-10">
                       {/* Large Prominent A / B / C Grade Typography + Label */}
-                      <div className="flex items-end justify-between gap-4">
-                        <div className="flex items-baseline gap-4">
+                      <div className="flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-4">
                           <span
                             className={cn(
-                              'font-display text-6xl font-extrabold leading-none tracking-tighter transition-transform duration-400 ease-[var(--ease-apple)] xl:text-7xl',
+                              'w-12 text-center font-display text-5xl font-extrabold leading-none tracking-tighter transition-transform duration-400 ease-[var(--ease-apple)] xl:w-14 xl:text-6xl',
                               item.accentText,
                               isHighlighted && 'scale-105'
                             )}
@@ -213,14 +213,14 @@ export function Testimonials({ testimonials = [] }) {
                             {item.letter}
                           </span>
                           <div>
-                            <span className="flex items-center gap-2 font-mono text-xs font-bold tracking-[0.16em] text-[#929baa] uppercase">
+                            <span className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.16em] text-[#929baa] uppercase">
                               <span
                                 aria-hidden="true"
                                 className={cn('inline-block h-2 w-2 rounded-full', item.dotColor)}
                               />
                               {meta.gradeCode}
                             </span>
-                            <h3 className="mt-1 font-display text-2xl font-bold leading-tight text-[#f5f6fa] xl:text-[26px]">
+                            <h3 className="mt-1 font-display text-[22px] font-bold leading-tight text-[#f5f6fa] xl:text-[24px]">
                               {meta.label}
                             </h3>
                           </div>
@@ -229,43 +229,45 @@ export function Testimonials({ testimonials = [] }) {
                         <ShieldCheck
                           strokeWidth={1.75}
                           className={cn(
-                            'h-5.5 w-5.5 shrink-0 opacity-70 transition-opacity duration-300 group-hover:opacity-100',
+                            'h-5 w-5 shrink-0 opacity-75 transition-opacity duration-300 group-hover:opacity-100',
                             item.accentText
                           )}
                           aria-hidden="true"
                         />
                       </div>
 
-                      <p className="mt-6 font-display text-[17.5px] font-semibold leading-snug text-[#e8ecf4]">
+                      <p className="mt-5 font-display text-[16.5px] font-semibold leading-snug text-[#e8ecf4]">
                         {meta.shortSummary}
                       </p>
-                      <p className="mt-2.5 font-sans text-[15.5px] leading-relaxed text-[#b8c0cc]">
+                      <p className="mt-2 font-sans text-[14.5px] leading-relaxed text-[#b8c0cc] xl:text-[15px]">
                         {item.expectation}
-                      </p>
-
-                      <p className="mt-5 inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-wide text-[#929baa]">
-                        <CheckCircle2
-                          className={cn('h-4 w-4 shrink-0', item.accentText)}
-                          aria-hidden="true"
-                        />
-                        <span>Power, display, ports &amp; storage checked</span>
                       </p>
                     </div>
 
-                    <div className="relative z-10 mt-8 pt-4">
-                      <Link
-                        to={`${ROUTES.PRODUCTS}?condition=${item.param}`}
-                        className={cn(
-                          'group/link inline-flex items-center gap-2 font-sans text-[14.5px] font-semibold transition-colors duration-200',
-                          item.accentLink
-                        )}
-                      >
-                        <span>Browse {meta.label} Hardware</span>
-                        <ArrowRight
-                          className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1.5"
+                    <div className="relative z-10 mt-6 flex flex-col gap-5">
+                      <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-1.5 font-sans text-xs font-medium text-[#b8c0cc]">
+                        <CheckCircle2
+                          className={cn('h-3.5 w-3.5 shrink-0', item.accentText)}
                           aria-hidden="true"
                         />
-                      </Link>
+                        <span>Power, display, ports &amp; storage checked</span>
+                      </div>
+
+                      <div className="border-t border-white/[0.06] pt-4">
+                        <Link
+                          to={`${ROUTES.PRODUCTS}?condition=${item.param}`}
+                          className={cn(
+                            'group/link inline-flex items-center gap-2 font-sans text-[14.5px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20c5e8]',
+                            item.accentLink
+                          )}
+                        >
+                          <span>Browse {meta.label} Hardware</span>
+                          <ArrowRight
+                            className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </div>
                     </div>
                   </article>
                 </Reveal>
@@ -274,40 +276,28 @@ export function Testimonials({ testimonials = [] }) {
           </div>
         </div>
 
-        {/* FULL-WIDTH HORIZONTAL COMPATIBILITY & SUPPORT BANNER (UNBOXED EDITORIAL BAND) */}
+        {/* FULL-WIDTH HORIZONTAL COMPATIBILITY & SUPPORT BANNER */}
         <Reveal delayMs={120}>
-          <div className="relative mt-10 flex flex-col items-start justify-between gap-6 border-y border-white/[0.1] py-8 sm:flex-row sm:items-center sm:px-6 lg:mt-12 lg:px-8 lg:py-9">
+          <div className="relative mt-10 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[var(--radius-card)] border border-[#303744]/85 bg-[#0e1118]/85 px-6 py-7 sm:flex-row sm:items-center lg:mt-12 lg:px-8 lg:py-8">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(90deg, rgba(57, 132, 255, 0.07) 0%, rgba(32, 197, 232, 0.035) 50%, transparent 100%)',
+                  'linear-gradient(95deg, rgba(57, 132, 255, 0.085) 0%, rgba(32, 197, 232, 0.035) 45%, transparent 100%)',
               }}
             />
 
-            <div className="relative z-10 flex items-start gap-5">
-              <div className="relative mt-0.5 flex shrink-0 items-center justify-center">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-3 rounded-full opacity-80 blur-xl"
-                  style={{
-                    background:
-                      'radial-gradient(circle, rgba(57, 132, 255, 0.34) 0%, rgba(32, 197, 232, 0.14) 55%, transparent 78%)',
-                  }}
-                />
-                <Headphones
-                  strokeWidth={1.75}
-                  className="relative z-10 h-7 w-7 text-[#20c5e8]"
-                  aria-hidden="true"
-                />
+            <div className="relative z-10 flex items-start gap-4 sm:items-center">
+              <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#3984ff]/35 bg-[#141c2c] text-[#20c5e8] shadow-[0_0_20px_-6px_rgba(57,132,255,0.5)]">
+                <Headphones strokeWidth={1.75} className="h-5.5 w-5.5" aria-hidden="true" />
               </div>
 
               <div>
-                <h3 className="font-display text-xl font-bold text-[#e8ecf4] sm:text-[22px]">
+                <h3 className="font-display text-[19px] font-bold leading-snug text-[#e8ecf4] sm:text-[21px]">
                   Need help checking RAM, SSD, or GPU compatibility?
                 </h3>
-                <p className="mt-1.5 max-w-2xl font-sans text-[15.5px] leading-relaxed text-[#b8c0cc]">
+                <p className="mt-1 max-w-2xl font-sans text-[14.5px] leading-relaxed text-[#b8c0cc] sm:text-[15px]">
                   Send us your system model or workload before ordering and our team will point
                   you to compatible stock.
                 </p>
@@ -316,7 +306,7 @@ export function Testimonials({ testimonials = [] }) {
 
             <Link
               to={ROUTES.CONTACT}
-              className="group relative z-10 inline-flex h-11.5 shrink-0 items-center gap-2 rounded-full bg-[linear-gradient(110deg,#2457D6,#3478F6)] px-6 font-sans text-[15px] font-bold text-white shadow-[0_10px_24px_-8px_rgba(52,120,246,0.65)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_12px_28px_-6px_rgba(32,197,232,0.5)]"
+              className="group relative z-10 inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-[#5b97ff]/55 bg-[linear-gradient(110deg,#2457D6,#3478F6)] px-6 font-sans text-[14.5px] font-bold text-white shadow-[0_10px_24px_-8px_rgba(52,120,246,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#20c5e8]/75 hover:brightness-110 hover:shadow-[0_12px_28px_-6px_rgba(32,197,232,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#20c5e8]"
             >
               <span>Ask Our Team</span>
               <ArrowRight

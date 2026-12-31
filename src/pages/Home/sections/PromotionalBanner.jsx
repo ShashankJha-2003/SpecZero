@@ -22,7 +22,7 @@ export function PromotionalBanner() {
         className="tech-grid-dark pointer-events-none absolute inset-0 opacity-35"
       />
 
-      <div className="container-ironspec relative py-20 sm:py-24 lg:py-28">
+      <div className="container-ironspec relative py-16 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-14">
           <Reveal variant="slide-left" className="lg:col-span-6">
             <h2
@@ -31,26 +31,26 @@ export function PromotionalBanner() {
             >
               Upgrade Your Setup Without Paying New Prices.
             </h2>
-            <p className="text-body-lead mt-5 max-w-2xl font-normal text-[#b8c0cc]">
+            <p className="text-body-lead mt-4 max-w-xl font-normal text-[#b8c0cc]">
               Shop tested ThinkPads, OptiPlex desktops, IPS monitors, graphics cards, RAM, and
               NVMe drives ready to ship across India.
             </p>
 
             <div
               {...ctaPair.groupProps}
-              className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
+              className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center"
             >
               <Button
                 variant={ctaPair.getVariant('first', 'outline')}
                 size="lg"
                 magnetic
-                rightIcon={<ArrowRight className="h-5 w-5" />}
+                rightIcon={<ArrowRight className="h-4.5 w-4.5" />}
                 {...ctaPair.getInteractionProps('first')}
                 onClick={() => {
                   ctaPair.commitSelection('first');
                   navigate(ROUTES.PRODUCTS);
                 }}
-                className="w-full px-8 text-[17px] shadow-xl sm:w-auto"
+                className="h-12.5 w-full px-7 text-[15.5px] shadow-xl sm:w-auto"
               >
                 Shop Collection
               </Button>
@@ -58,13 +58,13 @@ export function PromotionalBanner() {
                 variant={ctaPair.getVariant('second', 'outline')}
                 size="lg"
                 magnetic
-                leftIcon={<MessageSquare className="h-5 w-5" />}
+                leftIcon={<MessageSquare className="h-4.5 w-4.5" />}
                 {...ctaPair.getInteractionProps('second')}
                 onClick={() => {
                   ctaPair.commitSelection('second');
                   navigate(ROUTES.CONTACT);
                 }}
-                className="w-full px-7 text-[17px] sm:w-auto"
+                className="h-12.5 w-full px-6.5 text-[15.5px] sm:w-auto"
               >
                 Ask About Stock
               </Button>

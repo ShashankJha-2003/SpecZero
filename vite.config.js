@@ -75,6 +75,7 @@ export default defineConfig(({ mode }) => {
             if (id.includes('react-router')) return 'router-vendor';
             if (id.includes('lucide-react') || id.includes('react-hot-toast')) return 'ui-vendor';
             if (id.includes('axios')) return 'http-vendor';
+            if (id.includes('GLTFLoader')) return 'three-gltf';
             if (id.includes('/three/') || id.includes('\\three\\')) return 'three-vendor';
             return undefined;
           },

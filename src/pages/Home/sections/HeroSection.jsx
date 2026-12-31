@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Layers } from 'lucide-react';
 import laptopCutout from '@/assets/images/cutouts/laptop-open-cutout.webp';
@@ -14,9 +15,27 @@ import { useReversibleButtonPair } from '@/hooks/useReversibleButtonPair';
 export function HeroSection() {
   const navigate = useNavigate();
   const ctaPair = useReversibleButtonPair('hero-cta', 'first');
+  const sectionRef = useRef(null);
+
+  // Pause infinite Hero CSS float animations automatically while scrolled off-screen
+  // (frees 4 GPU-filtered compositor layers for the 3D galleries below with zero visual change)
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = Boolean(entries[0]?.isIntersecting);
+        node.dataset.offscreen = visible ? 'false' : 'true';
+      },
+      { rootMargin: '120px 0px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="hero-heading"
       className="band-hero relative overflow-hidden border-b border-white/[0.05]"
     >

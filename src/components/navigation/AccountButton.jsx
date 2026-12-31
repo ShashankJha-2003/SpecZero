@@ -52,8 +52,8 @@ export function AccountButton({
       <Link
         to={ROUTES.LOGIN}
         className={cn(
-          'group inline-flex h-9 items-center gap-1.5 rounded-full border border-[#5b97ff]/55 bg-[linear-gradient(110deg,#2457D6,#3478F6)] px-3.5 font-sans text-[13.5px] font-bold text-white whitespace-nowrap shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_6px_20px_-6px_rgba(52,120,246,0.55)] transition-all duration-200 xl:h-9.5 xl:gap-2 xl:px-4.5 xl:text-[14.5px] 2xl:h-10 2xl:px-5 2xl:text-[15px]',
-          'hover:-translate-y-0.5 hover:border-[#20c5e8]/75 hover:brightness-110 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_8px_26px_-4px_rgba(32,197,232,0.45),0_0_18px_-4px_rgba(57,132,255,0.55)]',
+          'group inline-flex h-9 items-center gap-1.5 rounded-full border border-[#5b97ff]/55 bg-[linear-gradient(110deg,#2457D6,#3478F6)] px-3.5 font-sans text-[13.5px] font-bold text-white whitespace-nowrap shadow-[inset_0_1px_1px_rgba(255,255,255,0.24),0_6px_20px_-6px_rgba(52,120,246,0.55)] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#20c5e8] xl:h-9.5 xl:gap-2 xl:px-4.5 xl:text-[14px] 2xl:h-10 2xl:px-5 2xl:text-[14.5px]',
+          'hover:-translate-y-0.5 hover:border-[#20c5e8]/75 hover:brightness-110 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_8px_26px_-4px_rgba(32,197,232,0.42),0_0_18px_-4px_rgba(57,132,255,0.5)]',
           className
         )}
       >

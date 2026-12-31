@@ -218,11 +218,11 @@ export function NavLinks({
             onFocus={() => setHoveredIndex(index)}
             data-active={active ? 'true' : 'false'}
             className={cn(
-              'nav-kinetic-link relative z-10 inline-flex items-center justify-center rounded-full px-2.5 py-1.5 font-sans text-[13.5px] font-semibold tracking-[0.015em] whitespace-nowrap transition-all duration-200 xl:px-3 xl:py-2 xl:text-[14.5px] 2xl:px-3.5 2xl:text-[15px]',
+              'nav-kinetic-link relative z-10 inline-flex items-center justify-center rounded-full border border-transparent px-3 py-1.5 font-sans text-[13.5px] font-semibold tracking-[0.012em] whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#20c5e8] xl:px-3.5 xl:py-1.5 xl:text-[14px] 2xl:px-4 2xl:py-2 2xl:text-[14.5px]',
               isBubbleTarget
                 ? 'text-white [text-shadow:0_1px_10px_rgba(57,132,255,0.35)]'
                 : active && isHoveringOther
-                  ? 'border border-[#3984ff]/50 bg-[#2457d6]/22 text-white'
+                  ? 'border-[#3984ff]/45 bg-[#2457d6]/20 text-white'
                   : 'text-[#c5cbd5] hover:text-white'
             )}
           >
@@ -238,8 +238,8 @@ export function NavLinks({
               <span
                 aria-hidden="true"
                 className={cn(
-                  'pointer-events-none absolute bottom-1 left-1/2 h-[2.5px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#3984ff] via-[#20c5e8] to-[#3984ff] shadow-[0_0_8px_rgba(57,132,255,0.75)] transition-all duration-250',
-                  isHoveringOther ? 'w-7 opacity-100' : 'w-5 opacity-90'
+                  'pointer-events-none absolute bottom-[3px] left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#3984ff] via-[#20c5e8] to-[#3984ff] shadow-[0_0_8px_rgba(57,132,255,0.75)] transition-all duration-250',
+                  isHoveringOther ? 'w-6 opacity-100' : 'w-4.5 opacity-90'
                 )}
               />
             ) : null}

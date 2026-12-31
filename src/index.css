@@ -151,6 +151,7 @@
     line-height: 1.62;
     background-color: #08090b;
     color: var(--color-ink-primary);
+    caret-color: transparent;
     overflow-x: clip;
   }
 
@@ -181,6 +182,13 @@
   textarea,
   select {
     font: inherit;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  [contenteditable=""] {
+    caret-color: var(--color-ink-primary);
   }
 
   :focus-visible {
@@ -453,6 +461,18 @@
 .band-testimonials {
   content-visibility: auto;
   contain-intrinsic-size: auto 640px;
+}
+
+.band-trust,
+.band-why-us,
+.band-footer {
+  contain: layout style;
+}
+
+/* Pause infinite Hero floating hardware animations when scrolled completely off-screen */
+[data-offscreen="true"] .animate-apple-float,
+[data-offscreen="true"] .animate-apple-float-alt {
+  animation-play-state: paused;
 }
 
 .glass-card-hover {

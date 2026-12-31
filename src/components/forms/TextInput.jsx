@@ -51,12 +51,12 @@ export const TextInput = forwardRef(function TextInput(
           aria-invalid={Boolean(error) || undefined}
           aria-describedby={describedBy}
           className={cn(
-            'h-11 w-full rounded-[var(--radius-control)] border bg-[#0b1328]/90 text-[15px] text-white placeholder:text-ink-muted transition-all duration-150',
-            'focus:border-brand-cobalt focus:outline-none focus:ring-2 focus:ring-brand-cobalt/30',
+            'h-11.5 w-full rounded-[var(--radius-control)] border bg-[#10131a]/95 text-[15px] text-[#f5f6fa] placeholder:text-[#8994a5] transition-all duration-150',
+            'focus:border-[#3984ff] focus:bg-[#131824] focus:outline-none focus:ring-2 focus:ring-[#3984ff]/25',
             'disabled:cursor-not-allowed disabled:bg-white/[0.03] disabled:text-ink-muted/70',
             error
               ? 'border-status-error focus:border-status-error focus:ring-status-error/25'
-              : 'border-white/18 hover:border-brand-violet-border',
+              : 'border-[#303744] hover:border-[#4b566a]',
             leftIcon ? 'pl-10' : 'pl-3.5',
             rightElement ? 'pr-10' : 'pr-3.5',
             className
