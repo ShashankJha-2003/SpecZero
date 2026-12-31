@@ -39,7 +39,15 @@ function createExtrudedSlab(width, depth, thickness, radius = 0.06, bevel = 0.01
   return geo;
 }
 
-function makeCanvasTexture(width, height, drawFn, { srgb = true } = {}) {
+// Shared cache for procedurally generated CanvasTextures so identical textures
+// across Shop by Category, Featured Picks, and Just Added are painted once on CPU
+// and uploaded once to GPU memory instead of being rebuilt per model instance.
+const SHARED_TEXTURE_CACHE = new Map();
+
+function makeCanvasTexture(width, height, drawFn, { srgb = true, cacheKey = '' } = {}) {
+  if (cacheKey && SHARED_TEXTURE_CACHE.has(cacheKey)) {
+    return SHARED_TEXTURE_CACHE.get(cacheKey);
+  }
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -49,260 +57,286 @@ function makeCanvasTexture(width, height, drawFn, { srgb = true } = {}) {
   tex.anisotropy = 4;
   if (srgb) tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
+  if (cacheKey) {
+    tex.userData.shared = true;
+    SHARED_TEXTURE_CACHE.set(cacheKey, tex);
+  }
   return tex;
 }
 
 function createScreenTexture(variant = 'laptop') {
-  return makeCanvasTexture(1024, 640, (ctx, w, h) => {
-    const bg = ctx.createLinearGradient(0, 0, w, h);
-    if (variant === 'monitor') {
-      bg.addColorStop(0, '#070c18');
-      bg.addColorStop(0.45, '#11254f');
-      bg.addColorStop(0.75, '#164d7c');
-      bg.addColorStop(1, '#090d16');
-    } else if (variant === 'silver') {
-      bg.addColorStop(0, '#0a1020');
-      bg.addColorStop(0.5, '#1a386d');
-      bg.addColorStop(1, '#0b1426');
-    } else {
-      bg.addColorStop(0, '#060911');
-      bg.addColorStop(0.48, '#102247');
-      bg.addColorStop(1, '#090e1c');
-    }
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle Apple-style luminous silk waves
-    const drawWave = (yBase, amp, colorA, colorB, blur) => {
-      ctx.save();
-      ctx.filter = `blur(${blur}px)`;
-      const grad = ctx.createLinearGradient(0, yBase - 140, w, yBase + 140);
-      grad.addColorStop(0, colorA);
-      grad.addColorStop(0.5, colorB);
-      grad.addColorStop(1, 'rgba(32,197,232,0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      for (let x = 0; x <= w; x += 24) {
-        const t = x / w;
-        const y = yBase + Math.sin(t * Math.PI * 2.1) * amp + Math.cos(t * Math.PI * 3.4) * (amp * 0.45);
-        ctx.lineTo(x, y);
+  return makeCanvasTexture(
+    512,
+    320,
+    (ctx, w, h) => {
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      if (variant === 'monitor') {
+        bg.addColorStop(0, '#070c18');
+        bg.addColorStop(0.45, '#11254f');
+        bg.addColorStop(0.75, '#164d7c');
+        bg.addColorStop(1, '#090d16');
+      } else if (variant === 'silver') {
+        bg.addColorStop(0, '#0a1020');
+        bg.addColorStop(0.5, '#1a386d');
+        bg.addColorStop(1, '#0b1426');
+      } else {
+        bg.addColorStop(0, '#060911');
+        bg.addColorStop(0.48, '#102247');
+        bg.addColorStop(1, '#090e1c');
       }
-      ctx.lineTo(w, h);
-      ctx.closePath();
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle Apple-style luminous silk waves
+      const drawWave = (yBase, amp, colorA, colorB, blur) => {
+        ctx.save();
+        ctx.filter = `blur(${blur}px)`;
+        const grad = ctx.createLinearGradient(0, yBase - 70, w, yBase + 70);
+        grad.addColorStop(0, colorA);
+        grad.addColorStop(0.5, colorB);
+        grad.addColorStop(1, 'rgba(32,197,232,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 16) {
+          const t = x / w;
+          const y =
+            yBase + Math.sin(t * Math.PI * 2.1) * amp + Math.cos(t * Math.PI * 3.4) * (amp * 0.45);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+
+      drawWave(h * 0.56, 36, 'rgba(57,132,255,0.55)', 'rgba(32,197,232,0.52)', 14);
+      drawWave(h * 0.64, 26, 'rgba(36,87,214,0.45)', 'rgba(130,205,255,0.38)', 10);
+
+      // Subtle specular ribbon line
+      ctx.strokeStyle = 'rgba(205,236,255,0.48)';
+      ctx.lineWidth = 1.75;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 12) {
+        const t = x / w;
+        const y = h * 0.54 + Math.sin(t * Math.PI * 2.1) * 31;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Minimalist OS dock silhouette at bottom center
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      const dockW = 120;
+      const dockH = 13;
+      ctx.beginPath();
+      ctx.roundRect((w - dockW) / 2, h - 24, dockW, dockH, 7);
       ctx.fill();
-      ctx.restore();
-    };
-
-    drawWave(h * 0.56, 72, 'rgba(57,132,255,0.55)', 'rgba(32,197,232,0.52)', 26);
-    drawWave(h * 0.64, 52, 'rgba(36,87,214,0.45)', 'rgba(130,205,255,0.38)', 18);
-
-    // Subtle specular ribbon line
-    ctx.strokeStyle = 'rgba(205,236,255,0.48)';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    for (let x = 0; x <= w; x += 16) {
-      const t = x / w;
-      const y = h * 0.54 + Math.sin(t * Math.PI * 2.1) * 62;
-      if (x === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    // Minimalist OS dock silhouette at bottom center
-    ctx.fillStyle = 'rgba(255,255,255,0.12)';
-    const dockW = 240;
-    const dockH = 26;
-    ctx.beginPath();
-    ctx.roundRect((w - dockW) / 2, h - 48, dockW, dockH, 13);
-    ctx.fill();
-  });
+    },
+    { cacheKey: `screen:${variant}` }
+  );
 }
 
 function createKeyboardTexture({ isThinkPad = true, isSilver = false } = {}) {
-  return makeCanvasTexture(1024, 512, (ctx, w, h) => {
-    ctx.fillStyle = isSilver ? '#272b33' : '#111419';
-    ctx.fillRect(0, 0, w, h);
+  return makeCanvasTexture(
+    512,
+    256,
+    (ctx, w, h) => {
+      ctx.fillStyle = isSilver ? '#272b33' : '#111419';
+      ctx.fillRect(0, 0, w, h);
 
-    const rows = [14, 14, 13, 12, 8];
-    const padX = 28;
-    const padY = 24;
-    const gap = 8;
-    const usableH = h - padY * 2;
-    const rowH = (usableH - gap * (rows.length - 1)) / rows.length;
+      const rows = [14, 14, 13, 12, 8];
+      const padX = 14;
+      const padY = 12;
+      const gap = 4;
+      const usableH = h - padY * 2;
+      const rowH = (usableH - gap * (rows.length - 1)) / rows.length;
 
-    rows.forEach((cols, rIdx) => {
-      const y = padY + rIdx * (rowH + gap);
-      const usableW = w - padX * 2;
-      const colW = (usableW - gap * (cols - 1)) / cols;
-      for (let c = 0; c < cols; c += 1) {
-        let kx = padX + c * (colW + gap);
-        let kw = colW;
-        // Spacebar row
-        if (rIdx === 4 && c === 3) {
-          kw = colW * 2.2;
-        } else if (rIdx === 4 && c > 3) {
-          kx += colW * 1.2;
-          if (kx + kw > w - padX) continue;
+      rows.forEach((cols, rIdx) => {
+        const y = padY + rIdx * (rowH + gap);
+        const usableW = w - padX * 2;
+        const colW = (usableW - gap * (cols - 1)) / cols;
+        for (let c = 0; c < cols; c += 1) {
+          let kx = padX + c * (colW + gap);
+          let kw = colW;
+          if (rIdx === 4 && c === 3) {
+            kw = colW * 2.2;
+          } else if (rIdx === 4 && c > 3) {
+            kx += colW * 1.2;
+            if (kx + kw > w - padX) continue;
+          }
+
+          ctx.fillStyle = isSilver ? '#1c2026' : '#1b1f26';
+          ctx.beginPath();
+          ctx.roundRect(kx, y, kw, rowH, 3);
+          ctx.fill();
+
+          ctx.strokeStyle = isThinkPad ? 'rgba(220,232,255,0.22)' : 'rgba(255,255,255,0.20)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
         }
-
-        // Keycap bevel
-        ctx.fillStyle = isSilver ? '#1c2026' : '#1b1f26';
-        ctx.beginPath();
-        ctx.roundRect(kx, y, kw, rowH, 6);
-        ctx.fill();
-
-        // Subtle top backlight key rim
-        ctx.strokeStyle = isThinkPad ? 'rgba(220,232,255,0.22)' : 'rgba(255,255,255,0.20)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      }
-    });
-  });
+      });
+    },
+    { cacheKey: `kb:${isThinkPad ? 'tp' : 'std'}:${isSilver ? 'silver' : 'dark'}` }
+  );
 }
 
 function createHoneycombTexture() {
-  return makeCanvasTexture(512, 1024, (ctx, w, h) => {
-    ctx.fillStyle = '#1e232e';
-    ctx.fillRect(0, 0, w, h);
+  return makeCanvasTexture(
+    256,
+    512,
+    (ctx, w, h) => {
+      ctx.fillStyle = '#1e232e';
+      ctx.fillRect(0, 0, w, h);
 
-    const r = 13;
-    const dx = r * 1.82;
-    const dy = r * 1.58;
-    ctx.fillStyle = '#07090d';
-    ctx.strokeStyle = '#4a556a';
-    ctx.lineWidth = 2.0;
+      const r = 6.5;
+      const dx = r * 1.82;
+      const dy = r * 1.58;
+      ctx.fillStyle = '#07090d';
+      ctx.strokeStyle = '#4a556a';
+      ctx.lineWidth = 1.1;
 
-    for (let row = 0; row < h / dy + 2; row += 1) {
-      for (let col = 0; col < w / dx + 2; col += 1) {
-        const cx = col * dx + (row % 2 ? dx / 2 : 0);
-        const cy = row * dy;
-        ctx.beginPath();
-        for (let i = 0; i < 6; i += 1) {
-          const ang = (Math.PI / 3) * i + Math.PI / 6;
-          const vx = cx + (r - 2.2) * Math.cos(ang);
-          const vy = cy + (r - 2.2) * Math.sin(ang);
-          if (i === 0) ctx.moveTo(vx, vy);
-          else ctx.lineTo(vx, vy);
+      for (let row = 0; row < h / dy + 2; row += 1) {
+        for (let col = 0; col < w / dx + 2; col += 1) {
+          const cx = col * dx + (row % 2 ? dx / 2 : 0);
+          const cy = row * dy;
+          ctx.beginPath();
+          for (let i = 0; i < 6; i += 1) {
+            const ang = (Math.PI / 3) * i + Math.PI / 6;
+            const vx = cx + (r - 1.1) * Math.cos(ang);
+            const vy = cy + (r - 1.1) * Math.sin(ang);
+            if (i === 0) ctx.moveTo(vx, vy);
+            else ctx.lineTo(vx, vy);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
         }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
       }
-    }
-  });
+    },
+    { cacheKey: 'tower:honeycomb' }
+  );
 }
 
 function createNvmePcbTexture() {
-  return makeCanvasTexture(1024, 320, (ctx, w, h) => {
-    ctx.fillStyle = '#0d1822';
-    ctx.fillRect(0, 0, w, h);
+  return makeCanvasTexture(
+    512,
+    160,
+    (ctx, w, h) => {
+      ctx.fillStyle = '#0d1822';
+      ctx.fillRect(0, 0, w, h);
 
-    // Fine copper traces
-    ctx.strokeStyle = 'rgba(56, 132, 198, 0.28)';
-    ctx.lineWidth = 2;
-    for (let i = 0; i < 28; i += 1) {
-      const y = 26 + i * 10;
+      // Fine copper traces
+      ctx.strokeStyle = 'rgba(56, 132, 198, 0.28)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 28; i += 1) {
+        const y = 13 + i * 5;
+        ctx.beginPath();
+        ctx.moveTo(42, y);
+        ctx.lineTo(140 + (i % 6) * 14, y);
+        ctx.lineTo(155 + (i % 6) * 14, y + (i % 2 ? 6 : -6));
+        ctx.lineTo(w - 25, y + (i % 2 ? 6 : -6));
+        ctx.stroke();
+      }
+
+      // Gold M.2 M-key contact pins on left edge
+      ctx.fillStyle = '#d9b25f';
+      for (let i = 0; i < 16; i += 1) {
+        if (i === 11 || i === 12) continue;
+        ctx.fillRect(3, 11 + i * 8.5, 27, 5);
+      }
+
+      // Subtle mounting half-circle notch on right edge
+      ctx.fillStyle = '#d9b25f';
       ctx.beginPath();
-      ctx.moveTo(85, y);
-      ctx.lineTo(280 + (i % 6) * 28, y);
-      ctx.lineTo(310 + (i % 6) * 28, y + (i % 2 ? 12 : -12));
-      ctx.lineTo(w - 50, y + (i % 2 ? 12 : -12));
-      ctx.stroke();
-    }
-
-    // Gold M.2 M-key contact pins on left edge
-    ctx.fillStyle = '#d9b25f';
-    for (let i = 0; i < 16; i += 1) {
-      if (i === 11 || i === 12) continue; // M-key notch gap
-      ctx.fillRect(6, 22 + i * 17, 54, 10);
-    }
-
-    // Subtle mounting half-circle notch on right edge
-    ctx.fillStyle = '#d9b25f';
-    ctx.beginPath();
-    ctx.arc(w - 14, h / 2, 26, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#080b10';
-    ctx.beginPath();
-    ctx.arc(w - 14, h / 2, 16, 0, Math.PI * 2);
-    ctx.fill();
-  });
+      ctx.arc(w - 7, h / 2, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#080b10';
+      ctx.beginPath();
+      ctx.arc(w - 7, h / 2, 8, 0, Math.PI * 2);
+      ctx.fill();
+    },
+    { cacheKey: 'nvme:pcb' }
+  );
 }
 
 function createNvmeStickerTexture() {
-  return makeCanvasTexture(768, 280, (ctx, w, h) => {
-    ctx.fillStyle = '#e8edf5';
-    ctx.fillRect(0, 0, w, h);
+  return makeCanvasTexture(
+    512,
+    186,
+    (ctx, w, h) => {
+      ctx.fillStyle = '#e8edf5';
+      ctx.fillRect(0, 0, w, h);
 
-    // Subtle metallic top stripe
-    ctx.fillStyle = '#182235';
-    ctx.fillRect(0, 0, w, 52);
+      ctx.fillStyle = '#182235';
+      ctx.fillRect(0, 0, w, 35);
 
-    ctx.fillStyle = '#f5f6fa';
-    ctx.font = 'bold 26px sans-serif';
-    ctx.fillText('KIOXIA · NVMe PCIe Gen4 x4', 28, 35);
+      ctx.fillStyle = '#f5f6fa';
+      ctx.font = 'bold 17px sans-serif';
+      ctx.fillText('KIOXIA · NVMe PCIe Gen4 x4', 18, 24);
 
-    ctx.fillStyle = '#0e1420';
-    ctx.font = 'bold 42px sans-serif';
-    ctx.fillText('512GB M.2 2280', 28, 128);
+      ctx.fillStyle = '#0e1420';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('512GB M.2 2280', 18, 86);
 
-    ctx.fillStyle = '#2457d6';
-    ctx.font = 'bold 24px monospace';
-    ctx.fillText('SOLID STATE DRIVE · 3.3V', 28, 178);
+      ctx.fillStyle = '#2457d6';
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText('SOLID STATE DRIVE · 3.3V', 18, 118);
 
-    // Barcode styling along bottom
-    ctx.fillStyle = '#1e2636';
-    for (let x = 28; x < 420; x += 12) {
-      const bw = (x % 24 === 0) ? 6 : 3;
-      ctx.fillRect(x, 210, bw, 42);
-    }
-    ctx.fillStyle = '#475569';
-    ctx.font = '20px monospace';
-    ctx.fillText('SPECZERO VERIFIED', 470, 240);
-  });
+      ctx.fillStyle = '#1e2636';
+      for (let x = 18; x < 280; x += 8) {
+        const bw = x % 16 === 0 ? 4 : 2;
+        ctx.fillRect(x, 140, bw, 28);
+      }
+      ctx.fillStyle = '#475569';
+      ctx.font = '13px monospace';
+      ctx.fillText('SPECZERO VERIFIED', 314, 160);
+    },
+    { cacheKey: 'nvme:sticker' }
+  );
 }
 
 function createRearIoTexture() {
-  return makeCanvasTexture(512, 1024, (ctx, w, h) => {
-    ctx.fillStyle = '#161a21';
-    ctx.fillRect(0, 0, w, h);
+  return makeCanvasTexture(
+    256,
+    512,
+    (ctx, w, h) => {
+      ctx.fillStyle = '#161a21';
+      ctx.fillRect(0, 0, w, h);
 
-    // Exhaust fan vent grill
-    ctx.fillStyle = '#08090c';
-    ctx.beginPath();
-    ctx.arc(w * 0.62, h * 0.26, 98, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#2b313d';
-    ctx.lineWidth = 4;
-    for (let r = 24; r <= 96; r += 22) {
+      ctx.fillStyle = '#08090c';
       ctx.beginPath();
-      ctx.arc(w * 0.62, h * 0.26, r, 0, Math.PI * 2);
-      ctx.stroke();
-    }
+      ctx.arc(w * 0.62, h * 0.26, 49, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#2b313d';
+      ctx.lineWidth = 2;
+      for (let r = 12; r <= 48; r += 11) {
+        ctx.beginPath();
+        ctx.arc(w * 0.62, h * 0.26, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
-    // Motherboard I/O shield
-    ctx.fillStyle = '#232833';
-    ctx.fillRect(54, 130, 118, 280);
-    ctx.fillStyle = '#0b0d12';
-    for (let y = 152; y < 380; y += 34) {
-      ctx.fillRect(74, y, 78, 18);
-    }
+      ctx.fillStyle = '#232833';
+      ctx.fillRect(27, 65, 59, 140);
+      ctx.fillStyle = '#0b0d12';
+      for (let y = 76; y < 190; y += 17) {
+        ctx.fillRect(37, y, 39, 9);
+      }
 
-    // PCIe horizontal expansion slot covers
-    for (let i = 0; i < 6; i += 1) {
-      ctx.fillStyle = '#252a34';
-      ctx.fillRect(60, 480 + i * 44, 240, 26);
-      ctx.fillStyle = '#0a0c10';
-      ctx.fillRect(80, 488 + i * 44, 190, 10);
-    }
+      for (let i = 0; i < 6; i += 1) {
+        ctx.fillStyle = '#252a34';
+        ctx.fillRect(30, 240 + i * 22, 120, 13);
+        ctx.fillStyle = '#0a0c10';
+        ctx.fillRect(40, 244 + i * 22, 95, 5);
+      }
 
-    // Bottom PSU bay
-    ctx.fillStyle = '#0f1218';
-    ctx.fillRect(54, 785, 396, 175);
-    ctx.fillStyle = '#252b36';
-    ctx.fillRect(92, 840, 92, 62);
-  });
+      ctx.fillStyle = '#0f1218';
+      ctx.fillRect(27, 392, 198, 88);
+      ctx.fillStyle = '#252b36';
+      ctx.fillRect(46, 420, 46, 31);
+    },
+    { cacheKey: 'tower:reario' }
+  );
 }
 
 /**
@@ -1072,18 +1106,22 @@ export function createThunderboltDockModel() {
  * 8. GENUINE 3D MECHANICAL KEYBOARD MODEL (75% Compact Aluminum + Red Esc Key)
  */
 function createMechKeyDeckTexture() {
-  return makeCanvasTexture(1024, 440, (ctx, w, h) => {
-    ctx.fillStyle = '#0e1117';
-    ctx.fillRect(0, 0, w, h);
+  return makeCanvasTexture(
+    512,
+    220,
+    (ctx, w, h) => {
+      ctx.fillStyle = '#0e1117';
+      ctx.fillRect(0, 0, w, h);
 
-    // Subtle under-key electric-blue/cyan ambient plate glow
-    const glow = ctx.createLinearGradient(0, 0, w, 0);
-    glow.addColorStop(0, 'rgba(57, 132, 255, 0.28)');
-    glow.addColorStop(0.5, 'rgba(32, 197, 232, 0.24)');
-    glow.addColorStop(1, 'rgba(57, 132, 255, 0.28)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(14, 14, w - 28, h - 28);
-  });
+      const glow = ctx.createLinearGradient(0, 0, w, 0);
+      glow.addColorStop(0, 'rgba(57, 132, 255, 0.28)');
+      glow.addColorStop(0.5, 'rgba(32, 197, 232, 0.24)');
+      glow.addColorStop(1, 'rgba(57, 132, 255, 0.28)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(7, 7, w - 14, h - 14);
+    },
+    { cacheKey: 'mech:deck' }
+  );
 }
 
 export function createMechanicalKeyboardModel() {
@@ -1231,34 +1269,36 @@ export function createMechanicalKeyboardModel() {
  * 9. GENUINE 3D PERFORMANCE DDR4/DDR5 RAM MODULE (Corsair Dominator Style)
  */
 function createRamDecalTexture() {
-  return makeCanvasTexture(768, 220, (ctx, w, h) => {
-    ctx.fillStyle = '#141820';
-    ctx.fillRect(0, 0, w, h);
+  return makeCanvasTexture(
+    512,
+    146,
+    (ctx, w, h) => {
+      ctx.fillStyle = '#141820';
+      ctx.fillRect(0, 0, w, h);
 
-    // Subtle carbon diagonal weave lines
-    ctx.strokeStyle = 'rgba(255,255,255,0.04)';
-    ctx.lineWidth = 2;
-    for (let x = -h; x < w + h; x += 18) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x + h, h);
-      ctx.stroke();
-    }
+      ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+      ctx.lineWidth = 1.5;
+      for (let x = -h; x < w + h; x += 12) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + h, h);
+        ctx.stroke();
+      }
 
-    // Precision silver typography badge
-    ctx.fillStyle = '#e6ecf5';
-    ctx.font = 'bold 42px sans-serif';
-    ctx.fillText('DOMINATOR DDR4', 56, 102);
+      ctx.fillStyle = '#e6ecf5';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('DOMINATOR DDR4', 37, 68);
 
-    ctx.fillStyle = '#3984ff';
-    ctx.font = 'bold 26px monospace';
-    ctx.fillText('32GB (2×16GB) · 3200MHz CL16', 56, 152);
+      ctx.fillStyle = '#3984ff';
+      ctx.font = 'bold 17px monospace';
+      ctx.fillText('32GB (2×16GB) · 3200MHz CL16', 37, 102);
 
-    // Technical corner mark
-    ctx.strokeStyle = '#475569';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(20, 20, w - 40, h - 40);
-  });
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(13, 13, w - 26, h - 26);
+    },
+    { cacheKey: 'ram:decal' }
+  );
 }
 
 export function createRamModuleModel() {
@@ -1410,8 +1450,9 @@ export function disposeObject3D(object) {
       mats.forEach((mat) => {
         if (!mat) return;
         ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap'].forEach((k) => {
-          if (mat[k] && typeof mat[k].dispose === 'function') {
-            mat[k].dispose();
+          const tex = mat[k];
+          if (tex && !tex.userData?.shared && typeof tex.dispose === 'function') {
+            tex.dispose();
           }
         });
         mat.dispose();

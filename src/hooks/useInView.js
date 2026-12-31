@@ -1,14 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Shared single passive scroll coordinator (1 listener for the entire app, rAF-throttled)
-// Ensures reversible elements always reset cleanly even on rapid wheel flings or
-// instant scroll-to-top jumps that move elements directly from above -> below the viewport.
+// Batches all layout reads BEFORE triggering React state updates so rapid scrolls
+// never interleave DOM reads and writes across Reveal elements.
 const scrollSubscribers = new Set();
 let scrollRafId = 0;
 
 function runScrollChecks() {
   scrollRafId = 0;
-  scrollSubscribers.forEach((fn) => fn());
+  const vh = window.innerHeight || 0;
+  const pendingWrites = [];
+
+  // Phase 1: Read all bounding rects in a single layout pass
+  scrollSubscribers.forEach((entry) => {
+    const next = entry.read(vh);
+    if (next !== null) {
+      pendingWrites.push([entry.write, next]);
+    }
+  });
+
+  // Phase 2: Apply state updates cleanly after all layout reads finish
+  for (let i = 0; i < pendingWrites.length; i += 1) {
+    pendingWrites[i][0](pendingWrites[i][1]);
+  }
 }
 
 function handleGlobalScroll() {
@@ -16,14 +30,14 @@ function handleGlobalScroll() {
   scrollRafId = window.requestAnimationFrame(runScrollChecks);
 }
 
-function subscribeScroll(fn) {
+function subscribeScroll(entry) {
   if (typeof window === 'undefined') return () => {};
   if (scrollSubscribers.size === 0) {
     window.addEventListener('scroll', handleGlobalScroll, { passive: true });
   }
-  scrollSubscribers.add(fn);
+  scrollSubscribers.add(entry);
   return () => {
-    scrollSubscribers.delete(fn);
+    scrollSubscribers.delete(entry);
     if (scrollSubscribers.size === 0) {
       window.removeEventListener('scroll', handleGlobalScroll);
       if (scrollRafId) {
@@ -77,23 +91,24 @@ export function useInView({
       setInView(next);
     };
 
-    const syncFromRect = () => {
+    const readNextState = (vh) => {
       const r = node.getBoundingClientRect();
-      if (r.height <= 0) return;
-      const vh = window.innerHeight || 0;
+      if (r.height <= 0) return null;
       if (r.bottom <= 0) {
-        // Already scrolled past above viewport — stay visible
-        setVisible(true);
-      } else if (!currentVisible && r.top < vh - 55 && r.bottom > 20) {
-        setVisible(true);
-      } else if (!once && currentVisible && r.top >= vh - 20) {
-        // Scrolled back up so element moved below the lower reveal line — reverse cleanly
-        setVisible(false);
+        return currentVisible ? null : true;
       }
+      if (!currentVisible && r.top < vh - 55 && r.bottom > 20) {
+        return true;
+      }
+      if (!once && currentVisible && r.top >= vh - 20) {
+        return false;
+      }
+      return null;
     };
 
     // Initial check (immediately reveals elements above the fold or already passed)
-    syncFromRect();
+    const initialNext = readNextState(window.innerHeight || 0);
+    if (initialNext !== null) setVisible(initialNext);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -111,7 +126,9 @@ export function useInView({
     );
 
     observer.observe(node);
-    const unsubscribeScroll = once ? () => {} : subscribeScroll(syncFromRect);
+    const unsubscribeScroll = once
+      ? () => {}
+      : subscribeScroll({ read: readNextState, write: setVisible });
 
     return () => {
       observer.disconnect();

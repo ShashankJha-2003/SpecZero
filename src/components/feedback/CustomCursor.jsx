@@ -62,6 +62,10 @@ export function CustomCursor() {
       }
     };
 
+    let lastTargetEl = null;
+    let lastInteractive = false;
+    let lastTextInput = false;
+
     const handleMove = (event) => {
       if (event.pointerType === 'touch') return;
       targetX = event.clientX;
@@ -73,18 +77,27 @@ export function CustomCursor() {
         haloY = targetY;
         ringX = targetX;
         ringY = targetY;
-        halo.style.opacity = '1';
-        ring.style.opacity = '1';
+        halo.style.opacity = lastTextInput ? '0.25' : '1';
+        ring.style.opacity = lastTextInput ? '0.2' : '1';
       }
 
       const targetEl = event.target instanceof Element ? event.target : null;
-      const isTextInput = Boolean(targetEl?.closest(TEXT_INPUT_SELECTOR));
-      const isInteractive = !isTextInput && Boolean(targetEl?.closest(INTERACTIVE_SELECTOR));
+      if (targetEl !== lastTargetEl) {
+        lastTargetEl = targetEl;
+        const isTextInput = Boolean(targetEl?.closest(TEXT_INPUT_SELECTOR));
+        const isInteractive = !isTextInput && Boolean(targetEl?.closest(INTERACTIVE_SELECTOR));
 
-      halo.classList.toggle('is-interactive', isInteractive);
-      ring.classList.toggle('is-interactive', isInteractive);
-      halo.style.opacity = isTextInput ? '0.25' : '1';
-      ring.style.opacity = isTextInput ? '0.2' : '1';
+        if (isInteractive !== lastInteractive) {
+          lastInteractive = isInteractive;
+          halo.classList.toggle('is-interactive', isInteractive);
+          ring.classList.toggle('is-interactive', isInteractive);
+        }
+        if (isTextInput !== lastTextInput) {
+          lastTextInput = isTextInput;
+          halo.style.opacity = isTextInput ? '0.25' : '1';
+          ring.style.opacity = isTextInput ? '0.2' : '1';
+        }
+      }
 
       startLoop();
     };

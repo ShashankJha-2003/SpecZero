@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 const subscribedNodes = new Set();
+const lastNodeValues = new WeakMap();
 let listenerAttached = false;
 let rafId = null;
 
@@ -24,7 +25,13 @@ function updateAllNodes() {
     const rawProgress = (vh * 0.5 - centerY) / (vh * 0.5 + rect.height * 0.5);
     const p = clamp(rawProgress, -1, 1);
     const enter = clamp((vh - rect.top) / (vh * 0.72), 0, 1);
-    measurements.push([node, p.toFixed(4), enter.toFixed(4)]);
+    const pStr = p.toFixed(4);
+    const enterStr = enter.toFixed(4);
+    const prev = lastNodeValues.get(node);
+    // Skip style writes for clamped off-screen elements whose values have not changed
+    if (prev && prev.p === pStr && prev.enter === enterStr) return;
+    lastNodeValues.set(node, { p: pStr, enter: enterStr });
+    measurements.push([node, pStr, enterStr]);
   });
 
   // Phase 2: Batch all style writes together

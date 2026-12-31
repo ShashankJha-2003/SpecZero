@@ -148,6 +148,37 @@ export default function CircularProductGallery3D({
   }, []);
 
   const [hasRevealed, setHasRevealed] = useState(() => reducedMotion);
+  const [shouldInitWebGL, setShouldInitWebGL] = useState(false);
+  const wakeLoopRef = useRef(null);
+
+  // Defer WebGL context & PMREM shader compilation until the gallery approaches the viewport
+  // (keeps initial Hero load completely free of off-screen WebGL startup work while pre-warming silently)
+  useEffect(() => {
+    if (!webglReady || shouldInitWebGL || count === 0) return undefined;
+    const node = stageRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setShouldInitWebGL(true);
+      return undefined;
+    }
+
+    const r = node.getBoundingClientRect();
+    if (r.top < (window.innerHeight || 900) + 320) {
+      setShouldInitWebGL(true);
+      return undefined;
+    }
+
+    const prewarmObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldInitWebGL(true);
+          prewarmObserver.disconnect();
+        }
+      },
+      { rootMargin: '360px 0px' }
+    );
+    prewarmObserver.observe(node);
+    return () => prewarmObserver.disconnect();
+  }, [webglReady, shouldInitWebGL, count]);
 
   // Mutable animation engine state (zero per-frame React re-renders)
   const engineRef = useRef({
@@ -217,6 +248,7 @@ export default function CircularProductGallery3D({
         direction,
         leavingName: prevName,
       }));
+      wakeLoopRef.current?.();
     },
     [count, products]
   );
@@ -233,7 +265,7 @@ export default function CircularProductGallery3D({
 
   // Core Three.js Circular 3D Orbit Scene
   useEffect(() => {
-    if (!webglReady || !canvasHostRef.current || count === 0) return undefined;
+    if (!webglReady || !shouldInitWebGL || !canvasHostRef.current || count === 0) return undefined;
 
     const host = canvasHostRef.current;
     const eng = engineRef.current;
@@ -280,9 +312,13 @@ export default function CircularProductGallery3D({
 
     const scene = new THREE.Scene();
 
-    // Realistic PBR Studio Reflections via RoomEnvironment
+    // Realistic PBR Studio Reflections via RoomEnvironment (128px cubemap is 4x faster to
+    // generate & blur with identical soft diffuse reflections; dispose scratch targets immediately)
+    const roomEnv = new RoomEnvironment();
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    const envTarget = pmrem.fromScene(roomEnv, 0.04, 0.1, 100, { size: 128 });
+    roomEnv.dispose();
+    pmrem.dispose();
     scene.environment = envTarget.texture;
     if ('environmentIntensity' in scene) {
       scene.environmentIntensity = 0.82;
@@ -385,7 +421,10 @@ export default function CircularProductGallery3D({
         slot.modelRig.add(object3d);
       })
     ).then(() => {
-      if (!disposed) setModelsLoaded(true);
+      if (!disposed) {
+        setModelsLoaded(true);
+        wakeLoopRef.current?.();
+      }
     });
 
     // Responsive sizing & section-specific orbital geometry parameters
@@ -393,6 +432,12 @@ export default function CircularProductGallery3D({
       width: host.clientWidth || 960,
       height: host.clientHeight || 480,
       ...preset.desktop,
+    };
+
+    let cachedDomRect = null;
+    const refreshDomRect = () => {
+      cachedDomRect = renderer.domElement.getBoundingClientRect();
+      return cachedDomRect;
     };
 
     const updateSize = () => {
@@ -412,17 +457,39 @@ export default function CircularProductGallery3D({
       layout.camY = cfg.camY;
       camera.fov = cfg.fov;
 
-      const maxDpr = isMobile ? 1.5 : 2;
+      // Adaptive DPR ceiling reduces GPU fill-rate on high-DPI mobile/desktop displays with crisp AA
+      const maxDpr = isMobile ? 1.25 : 1.75;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       shadowPlane.position.z = layout.radiusZ;
+      cachedDomRect = null;
+      wakeLoopRef.current?.();
     };
 
     updateSize();
     const resizeObserver = new ResizeObserver(updateSize);
     resizeObserver.observe(host);
+
+    // Demand-driven animation loop controls (0 rAF callbacks when off-screen or hidden)
+    let rafId = 0;
+    let prevTime = performance.now();
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (disposed || rafId || eng.isTabHidden) return;
+      prevTime = performance.now();
+      rafId = window.requestAnimationFrame(animate);
+    };
+
+    wakeLoopRef.current = startLoop;
 
     // Pause WebGL render loop cleanly when scrolled far off-screen or tab hidden
     // (generous 240px margin keeps smooth reverse glide-out animating as user scrolls up)
@@ -430,8 +497,13 @@ export default function CircularProductGallery3D({
       (entries) => {
         const entry = entries[0];
         eng.isVisible = Boolean(entry?.isIntersecting);
-        if (eng.isVisible && eng.hasRevealed) {
-          eng.lastAutoStep = performance.now();
+        if (eng.isVisible) {
+          if (eng.hasRevealed) {
+            eng.lastAutoStep = performance.now();
+          }
+          startLoop();
+        } else {
+          stopLoop();
         }
       },
       { rootMargin: '240px 0px' }
@@ -453,6 +525,7 @@ export default function CircularProductGallery3D({
       eng.lastAutoStep = nowTs + REVEAL_DURATION_MS;
       updateSize();
       setHasRevealed(true);
+      startLoop();
     };
 
     const reverseReveal = () => {
@@ -460,9 +533,11 @@ export default function CircularProductGallery3D({
       eng.hasRevealed = false;
       eng.revealStartTime = performance.now();
       setHasRevealed(false);
+      startLoop();
     };
 
     const onScrollRevealCheck = () => {
+      cachedDomRect = null;
       if (!stageRef.current || reducedMotion) return;
       const r = stageRef.current.getBoundingClientRect();
       if (r.height <= 0) return;
@@ -477,8 +552,12 @@ export default function CircularProductGallery3D({
 
     if (!reducedMotion && stageRef.current && typeof IntersectionObserver !== 'undefined') {
       const initialRect = stageRef.current.getBoundingClientRect();
-      if (initialRect.height > 0 && initialRect.bottom <= 0) {
-        // User loaded/returned below this section — never leave hidden above viewport
+      if (
+        initialRect.height > 0 &&
+        (initialRect.bottom <= 0 ||
+          (initialRect.top < (window.innerHeight || 900) - 55 && initialRect.bottom > 40))
+      ) {
+        // Already in view or scrolled past when WebGL lazily initialized — reveal immediately
         triggerReveal();
       }
       revealObserver = new IntersectionObserver(
@@ -502,8 +581,11 @@ export default function CircularProductGallery3D({
 
     const onVisibilityChange = () => {
       eng.isTabHidden = document.hidden;
-      if (!document.hidden) {
+      if (document.hidden) {
+        stopLoop();
+      } else {
         eng.lastAutoStep = performance.now();
+        if (eng.isVisible) startLoop();
       }
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
@@ -513,8 +595,13 @@ export default function CircularProductGallery3D({
     const pointerVec = new THREE.Vector2();
     const dom = renderer.domElement;
 
+    const onPointerEnter = () => {
+      refreshDomRect();
+    };
+
     const onPointerDown = (event) => {
       if (event.button !== undefined && event.button !== 0 && event.pointerType === 'mouse') return;
+      refreshDomRect();
       eng.isDragging = true;
       eng.dragStartX = event.clientX;
       eng.dragStartY = event.clientY;
@@ -524,11 +611,12 @@ export default function CircularProductGallery3D({
       eng.pauseUntil = performance.now() + INTERACTION_RESUME_DELAY_MS;
       setIsInspecting(true);
       dom.setPointerCapture?.(event.pointerId);
+      startLoop();
     };
 
     const onPointerMove = (event) => {
-      const rect = dom.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
+      const rect = cachedDomRect || refreshDomRect();
+      if (rect && rect.width > 0 && rect.height > 0) {
         eng.pointerNormX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
         eng.pointerNormY = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
       }
@@ -552,6 +640,7 @@ export default function CircularProductGallery3D({
         setHasInteracted(true);
       }
       eng.pauseUntil = performance.now() + INTERACTION_RESUME_DELAY_MS;
+      startLoop();
     };
 
     const onPointerUp = (event) => {
@@ -563,7 +652,7 @@ export default function CircularProductGallery3D({
 
       // Short tap/click (< 7px movement): raycast to orbit side product or open active product details
       if (eng.dragDistance < 7) {
-        const rect = dom.getBoundingClientRect();
+        const rect = refreshDomRect();
         pointerVec.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
         pointerVec.y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
         raycaster.setFromCamera(pointerVec, camera);
@@ -594,20 +683,20 @@ export default function CircularProductGallery3D({
       eng.pointerNormY = 0;
     };
 
+    dom.addEventListener('pointerenter', onPointerEnter, { passive: true });
     dom.addEventListener('pointerdown', onPointerDown);
     dom.addEventListener('pointermove', onPointerMove, { passive: true });
     dom.addEventListener('pointerup', onPointerUp);
     dom.addEventListener('pointercancel', onPointerUp);
     dom.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
-    // Animation Loop (paused automatically when off-screen or hidden)
-    let rafId = 0;
-    let prevTime = performance.now();
+    // Demand-driven animation loop (stops scheduling rAF completely when off-screen or hidden)
+    function animate(now) {
+      rafId = 0;
+      if (disposed || eng.isTabHidden) return;
 
-    const animate = (now) => {
-      rafId = window.requestAnimationFrame(animate);
-      if (!eng.isVisible || eng.isTabHidden) {
-        prevTime = now;
+      const hasPendingReveal = !reducedMotion && slots.some((s) => (eng.hasRevealed ? s.revealLinear < 1 : s.revealLinear > 0));
+      if (!eng.isVisible && !hasPendingReveal) {
         return;
       }
 
@@ -755,18 +844,36 @@ export default function CircularProductGallery3D({
       shadowMat.opacity = (0.68 - activeBob * 0.06) * heroReveal;
 
       renderer.render(scene, camera);
-    };
 
-    rafId = window.requestAnimationFrame(animate);
+      // Keep scheduling next frame only while actively visible or finishing a transition
+      const activeInspect = eng.inspectAngles[eng.activeIndex];
+      const hasInertia =
+        activeInspect &&
+        (Math.abs(activeInspect.velYaw) > 0.0005 || Math.abs(activeInspect.velPitch) > 0.0005);
+      const stillSettling =
+        eng.animatingOrbit ||
+        eng.isDragging ||
+        hasInertia ||
+        (!reducedMotion &&
+          slots.some((s) => (eng.hasRevealed ? s.revealLinear < 1 : s.revealLinear > 0)));
+
+      if (!reducedMotion ? eng.isVisible || stillSettling : stillSettling) {
+        rafId = window.requestAnimationFrame(animate);
+      }
+    }
+
+    startLoop();
 
     return () => {
       disposed = true;
-      window.cancelAnimationFrame(rafId);
+      wakeLoopRef.current = null;
+      stopLoop();
       resizeObserver.disconnect();
       io.disconnect();
       revealObserver?.disconnect();
       window.removeEventListener('scroll', onScrollRevealCheck);
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      dom.removeEventListener('pointerenter', onPointerEnter);
       dom.removeEventListener('pointerdown', onPointerDown);
       dom.removeEventListener('pointermove', onPointerMove);
       dom.removeEventListener('pointerup', onPointerUp);
@@ -778,13 +885,12 @@ export default function CircularProductGallery3D({
       shadowMat.dispose();
       shadowTex.dispose();
       envTarget.dispose();
-      pmrem.dispose();
       renderer.dispose();
       if (dom.parentNode === host) {
         host.removeChild(dom);
       }
     };
-  }, [products, count, preset, webglReady, reducedMotion, navigate, stepToIndex, getItemLink]);
+  }, [products, count, preset, webglReady, shouldInitWebGL, reducedMotion, navigate, stepToIndex, getItemLink]);
 
   const activeProduct = products[activeIndex] || products[0] || null;
   if (!activeProduct) return null;
@@ -825,6 +931,7 @@ export default function CircularProductGallery3D({
       {/* Genuine 3D WebGL Circular Orbit Stage (Scroll-Revealed Slide-In) */}
       {webglReady ? (
         <div
+          style={{ contain: 'layout style' }}
           className={cn(
             'reveal-transition reveal-fade-up relative mx-auto w-full',
             preset.stageClass,
@@ -833,7 +940,7 @@ export default function CircularProductGallery3D({
           )}
         >
           <div ref={canvasHostRef} className="h-full w-full" />
-          {!modelsLoaded ? (
+          {shouldInitWebGL && !modelsLoaded ? (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
               <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#303744] border-t-[#3984ff]" />
             </div>

@@ -58,11 +58,20 @@ export function ScrollBackdrop() {
 
     let rafId = null;
     let lastProgress = -1;
+    let cachedMaxScroll = 1;
+    let cachedEnableParallax = false;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    const refreshBounds = () => {
+      cachedMaxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      cachedEnableParallax = !reducedMotion && window.innerWidth >= 1024;
+    };
 
     const applyProgress = (progress) => {
       const s = sampleStops(progress);
-      const enableParallax = !reducedMotion && window.innerWidth >= 1024;
 
       linearEl.style.opacity = s.linearOp.toFixed(3);
       radialEl.style.opacity = s.radialOp.toFixed(3);
@@ -70,17 +79,15 @@ export function ScrollBackdrop() {
         ? 'translate3d(18vw, -14vh, 0)'
         : `translate3d(${s.rX.toFixed(2)}vw, ${s.rY.toFixed(2)}vh, 0)`;
 
-      const parallaxOffset = enableParallax ? -progress * 40 : 0;
+      const parallaxOffset = cachedEnableParallax ? -progress * 40 : 0;
       gridEl.style.transform = `translate3d(0, ${parallaxOffset.toFixed(1)}px, 0)`;
     };
 
     const update = () => {
       rafId = null;
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      const progress = reducedMotion ? 0 : Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const progress = reducedMotion
+        ? 0
+        : Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
       if (Math.abs(progress - lastProgress) < 0.0008) return;
       lastProgress = progress;
       applyProgress(progress);
@@ -92,15 +99,27 @@ export function ScrollBackdrop() {
       }
     };
 
+    const handleResize = () => {
+      refreshBounds();
+      lastProgress = -1;
+      scheduleUpdate();
+    };
+
+    refreshBounds();
     scheduleUpdate();
     if (reducedMotion) return undefined;
 
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+    resizeObserver?.observe(document.documentElement);
+
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
+      resizeObserver?.disconnect();
       window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('resize', handleResize);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, []);
